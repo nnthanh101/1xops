@@ -43,3 +43,6 @@
 	url = https://github.com/anthropics/commerce-agents.git
 	branch = main
 	ignore = untracked
+[submodule "upstream/claude-quickstarts"]
+	path = upstream/claude-quickstarts
+	url = https://github.com/anthropics/claude-quickstarts.git
