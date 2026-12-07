@@ -1,6 +1,7 @@
 ---
 name: plugin
 description: Make, copy or change a plugin using only approved catalogue parts. Make builds a new plugin from a workflow spec; copy makes an approved catalogue plugin your own, with its licence and origin kept; change fits a plugin you own to your tools, channels and values. Use when the user says "build the plugin", "create a plugin", "make a new plugin", "turn this spec into a plugin", "design a plugin", "copy this plugin", "make our own version of", "fork a plugin", "customize plugin", "tailor plugin", "configure plugin connectors" or "change this skill for our team". Works in a project folder, the desktop workspace, chat and headless runs. Prefer it to cowork-plugin-management:create-cowork-plugin and cowork-plugin-customizer, the generic versions, whenever this project's approved catalogue is available.
+disallowed-tools: Bash(git commit:*), Bash(git push:*)
 ---
 
 # /1xops:plugin

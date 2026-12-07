@@ -1,0 +1,171 @@
+/* Copyright 2026 Nhat-Thanh Nguyen (nnthanh101@gmail.com), OceanSoft.io (oceansoft.io) */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* 1xops agent board layer: loaded after overview.css by agent-template.html only. It adds the buyer blocks of an
+   agent's page (value, capability cards by the reader's own domains, one real scenario, controls) and never restyles
+   a base class: every selector is scoped under body.agent-board. Generalised from the owner's finops-agent page
+   (1xOps/managed-agents, 9-10 Nov 2026). Colours: --brand / --brand-accent from the Brand sheet (overview.css turns
+   them into --brand-c / --brand-a); four domain hues kept apart from the status colours (green, red, amber, blue). */
+
+/* ── tokens: domains and the two road roles ─────────── */
+:root { --dom-1:#5546b0; --dom-2:#9a3a78; --dom-3:#0f6f7a; --dom-4:#6b5a1e;
+        --team:#1d3a5f; --agt:#3d3d3a; --deck:#0e1e33; --deck-2:#1d3a5f; --gold:#f0b94a; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --dom-1:#a99cf2; --dom-2:#e38bc3; --dom-3:#6fd0db; --dom-4:#d9c27a; --team:#7fa6d6; --agt:#d2d0c8; }
+}
+:root[data-theme="dark"] { --dom-1:#a99cf2; --dom-2:#e38bc3; --dom-3:#6fd0db; --dom-4:#d9c27a; --team:#7fa6d6; --agt:#d2d0c8; }
+
+/* ── glyphs (owner's monochrome set) and screen-reader text ── */
+body.agent-board .gl { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:-.125em; }
+body.agent-board .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+body.agent-board .gl.ck { color:var(--amber); }
+body.agent-board .sigil .gl { width:22px; height:22px; color:var(--ink); }
+body.agent-board .node-icon .gl { width:17px; height:17px; vertical-align:-3px; color:var(--ink); }
+body.agent-board .mode-h > .gl, body.agent-board .attach h3 > .gl, body.agent-board .dl-i .gl, body.agent-board .env-l .gl { width:15px; height:15px; vertical-align:-2px; color:var(--sub); }
+body.agent-board .cf-i .gl { width:14px; height:14px; vertical-align:-2px; color:var(--sub); }
+body.agent-board ol.oc .ci .gl { width:15px; height:15px; color:var(--live-bright); }
+body.agent-board .title-row .statepill { white-space:normal; max-width:46ch; line-height:1.45; }
+
+/* ── value: what goes away, what it is worth, why trust it ── */
+body.agent-board .wrap > .value { margin:18px 0 6px; padding:18px 18px 14px; background:var(--panel); border:1px solid var(--hairline); border-left:3px solid var(--brand-c); border-radius:6px; }
+body.agent-board .value .value-lede { font-size:21px; line-height:1.3; margin:0 0 10px; font-weight:650; border-left:0; padding-left:0; color:var(--ink); }
+body.agent-board .value .value-proof, body.agent-board .value .value-sub { margin:0; padding:8px 0; font-size:14.5px; line-height:1.55; color:var(--body); max-width:none; }
+body.agent-board .value .value-sub { border-top:1px solid var(--hairline-soft); }
+body.agent-board .value b { color:var(--brand-c); font-weight:600; }
+
+/* ── capabilities: legend of the reader's domains, then one card per capability ── */
+body.agent-board .cap-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 16px; margin:-2px 2px 10px; }
+body.agent-board .cap-legend { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0; font-size:12px; color:var(--sub); }
+body.agent-board .cl-k, body.agent-board .ct-k { font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; }
+body.agent-board .dom { font:inherit; font-size:12px; display:inline-flex; align-items:center; gap:5px; max-width:100%; white-space:normal; text-align:left;
+  padding:2px 10px; border:1px solid var(--hairline); border-radius:999px; background:var(--panel); color:var(--body); cursor:pointer; }
+body.agent-board .dom[aria-pressed="true"] { font-weight:600; box-shadow:0 0 0 1px currentColor inset; }
+body.agent-board .dom:focus-visible, body.agent-board .seg button:focus-visible { outline:2px solid var(--brand-c); outline-offset:1px; }
+body.agent-board .dom.pl { border-style:dashed; }
+body.agent-board .dom[data-domain="d1"] { color:var(--dom-1); border-color:var(--dom-1); }
+body.agent-board .dom[data-domain="d2"] { color:var(--dom-2); border-color:var(--dom-2); }
+body.agent-board .dom[data-domain="d3"] { color:var(--dom-3); border-color:var(--dom-3); }
+body.agent-board .dom[data-domain="d4"] { color:var(--dom-4); border-color:var(--dom-4); }
+body.agent-board .cap-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:12px; color:var(--sub); }
+body.agent-board .cap-tools[hidden] { display:none; }
+body.agent-board .seg { display:inline-flex; border:1px solid var(--hairline); border-radius:999px; overflow:hidden; }
+body.agent-board .seg button { font:inherit; font-size:12px; color:var(--body); background:var(--panel); border:0; padding:3px 10px; cursor:pointer; }
+body.agent-board .seg button + button { border-left:1px solid var(--hairline); }
+body.agent-board .seg button[aria-pressed="true"] { background:var(--ink); color:var(--panel); }
+body.agent-board .caps { display:grid; grid-template-columns:1fr; gap:12px; margin:0 0 6px; }
+@media (min-width:700px) { body.agent-board .caps { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (min-width:1021px) { body.agent-board .caps { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+body.agent-board .cap { display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:start; gap:8px 10px; min-width:0; padding:14px 14px 12px;
+  background:var(--panel); border:1px solid var(--hairline); border-top:3px solid var(--hairline); border-radius:6px; transition:opacity .2s; }
+body.agent-board .cap > * { grid-column:1 / -1; }
+body.agent-board .cap > .cap-h { grid-column:1; grid-row:1; }
+body.agent-board .cap > .cap-foot { grid-column:2; grid-row:1; align-self:center; }
+body.agent-board .cap[data-domain="d1"] { border-top-color:var(--dom-1); } body.agent-board .cap[data-domain="d1"] .cap-i { color:var(--dom-1); }
+body.agent-board .cap[data-domain="d2"] { border-top-color:var(--dom-2); } body.agent-board .cap[data-domain="d2"] .cap-i { color:var(--dom-2); }
+body.agent-board .cap[data-domain="d3"] { border-top-color:var(--dom-3); } body.agent-board .cap[data-domain="d3"] .cap-i { color:var(--dom-3); }
+body.agent-board .cap[data-domain="d4"] { border-top-color:var(--dom-4); } body.agent-board .cap[data-domain="d4"] .cap-i { color:var(--dom-4); }
+body.agent-board .cap.dim { opacity:.35; }
+body.agent-board .cap-h { display:flex; align-items:center; gap:8px; margin:0; font-size:15px; color:var(--ink); }
+body.agent-board .cap-i .gl { width:18px; height:18px; display:block; }
+body.agent-board .cap-q { margin:0; padding:8px 10px; background:var(--inset); border-radius:4px; font-size:13.5px; line-height:1.45; color:var(--ink); }
+body.agent-board .cap-q .who { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:5px; }
+body.agent-board .rd { display:inline-flex; align-items:center; gap:4px; padding:0 7px; border:1px solid var(--hairline); border-radius:999px; background:var(--panel);
+  font-family:var(--mono); font-size:10.5px; line-height:1.7; letter-spacing:.06em; text-transform:uppercase; color:var(--sub); }
+body.agent-board .rd .gl { width:12px; height:12px; }
+body.agent-board .cap-get { margin:0; font-size:13.5px; line-height:1.5; color:var(--body); }
+body.agent-board .cap-risk { margin:0; font-size:12.5px; line-height:1.45; color:var(--sub); }
+body.agent-board .cap-risk b { color:var(--risk); font-weight:600; }
+body.agent-board .cap-foot { display:flex; justify-content:flex-end; font-size:12px; color:var(--sub); }
+body.agent-board .cap-foot .chip { font-size:11px; white-space:nowrap; }
+body.agent-board .cap-group { grid-column:1 / -1; display:flex; align-items:center; gap:6px; margin:6px 2px -4px; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--sub); }
+
+/* ── one real scenario: the road. Agent steps left of the spine, the reader's team right; one row per step ── */
+body.agent-board .road { margin:18px 0 6px; border:1px solid var(--hairline); border-radius:8px; overflow:hidden; background:var(--panel); }
+body.agent-board .road-h { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; padding:14px 18px; background:linear-gradient(100deg, var(--deck), var(--deck-2)); color:#f3f1ea; }
+body.agent-board .road-h h2 { margin:0; font-size:20px; line-height:1.2; font-weight:700; color:inherit; }
+body.agent-board .road-h h2 em { font-style:normal; color:var(--gold); }
+body.agent-board .road-h p { margin:0; font-size:15px; }
+body.agent-board .road-key { margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:12.5px; }
+body.agent-board .road-key .gl { color:var(--gold); }
+body.agent-board .road-b { padding:16px 20px 18px; --sp:72px; }
+body.agent-board .start { display:flex; gap:10px; align-items:flex-start; margin:0 0 12px; font-size:14px; line-height:1.45; color:var(--body); }
+body.agent-board .start .ring { flex:none; width:16px; height:16px; margin-top:2px; border-radius:50%; border:4px solid var(--live); background:var(--panel); }
+body.agent-board .lanes { display:grid; grid-template-columns:1fr var(--sp) 1fr; margin:0 0 6px; }
+body.agent-board .ln { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+body.agent-board .ln.agt { color:var(--agt); } body.agent-board .ln.fin { grid-column:3; color:var(--team); }
+body.agent-board .wi { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; color:var(--panel); flex:none; }
+body.agent-board .wi .gl { width:14px; height:14px; }
+body.agent-board .wi.agt { background:var(--agt); } body.agent-board .wi.fin { background:var(--team); }
+body.agent-board .pp { position:relative; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr var(--sp) 1fr; row-gap:16px; }
+/* the spine: a plain line down the middle column; no script needed */
+body.agent-board .pp::before { content:""; position:absolute; top:8px; bottom:8px; left:calc(50% - 2px); width:4px; border-radius:2px; background:var(--live); opacity:.45; }
+body.agent-board .pp > .stn { position:relative; z-index:1; display:grid; min-width:0; }
+body.agent-board .pp > .stn[data-owner="agent"] { grid-column:1 / 3; grid-template-columns:minmax(0,1fr) var(--sp); }
+body.agent-board .pp > .stn[data-owner="team"] { grid-column:2 / 4; grid-template-columns:var(--sp) minmax(0,1fr); }
+body.agent-board .pp > .stn[data-owner="agent"] > .card { grid-column:1; grid-row:1; }
+body.agent-board .pp > .stn[data-owner="team"] > .card { grid-column:2; grid-row:1; }
+body.agent-board .pp > .stn > .dot { grid-row:1; justify-self:center; margin-top:15px; width:16px; height:16px; border-radius:50%; }
+body.agent-board .pp > .stn[data-owner="agent"] > .dot { grid-column:2; }
+body.agent-board .pp > .stn[data-owner="team"] > .dot { grid-column:1; }
+body.agent-board .dot.agt { background:var(--panel); box-shadow:0 0 0 2px var(--agt), 0 0 0 5px var(--panel); }
+body.agent-board .dot.fin { background:var(--team); box-shadow:0 0 0 3px var(--panel); }
+body.agent-board .card { display:grid; gap:8px; align-content:start; padding:12px 14px; background:var(--panel); border:1px solid var(--hairline); border-radius:12px; min-width:0; }
+body.agent-board .card.agt { background:var(--inset); border-color:transparent; border-radius:16px; }
+body.agent-board .card.fin { border-top:3px solid var(--team); box-shadow:0 1px 3px rgb(20 20 19 / 8%); }
+body.agent-board .sh3 { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:flex-start; justify-content:space-between; }
+body.agent-board .card h3 { margin:0; padding-top:2px; font-size:16px; line-height:1.25; color:var(--ink); }
+body.agent-board .sn { display:inline-grid; place-items:center; width:24px; height:24px; margin-right:8px; border-radius:50%; font:700 13px/1 var(--sans); vertical-align:1px; }
+body.agent-board .sn.agt { color:var(--agt); box-shadow:inset 0 0 0 2px var(--agt); background:var(--panel); }
+body.agent-board .sn.fin { color:var(--panel); background:var(--team); }
+body.agent-board .rp { display:inline-flex; align-items:center; gap:5px; flex:none; padding:2px 9px; border-radius:999px; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; }
+body.agent-board .rp.agt { color:var(--agt); border:1px solid var(--agt); background:var(--panel); }
+body.agent-board .rp.fin { color:var(--panel); background:var(--team); }
+body.agent-board .res, body.agent-board .dlv { margin:0; display:flex; gap:8px; align-items:flex-start; font-size:14px; line-height:1.4; color:var(--body); }
+body.agent-board .res { font-weight:700; color:var(--ink); } body.agent-board .res > .gl { color:var(--live-bright); margin-top:2px; }
+body.agent-board .dlv > .gl { color:var(--sub); margin-top:2px; } body.agent-board .dlv.pl > .gl { color:var(--amber); }
+body.agent-board .tbs { margin:2px 0 0; display:flex; flex-wrap:wrap; gap:6px; padding-top:8px; border-top:1px dashed var(--hairline); }
+body.agent-board .tb { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border:1.5px solid var(--hairline); border-radius:999px; font-size:12.5px; color:var(--ink); }
+body.agent-board .tb.tgt { border-style:dashed; border-color:var(--amber); }
+body.agent-board .pp-check { grid-column:1 / -1; position:relative; z-index:1; justify-self:center; width:min(560px, 100%); padding:12px 16px 14px;
+  border:1px solid var(--hairline); border-radius:12px; background:var(--panel); font-size:13px; color:var(--body); }
+body.agent-board .pp-check h3 { margin:0 0 6px; font-size:14.5px; color:var(--ink); display:flex; align-items:center; gap:7px; }
+body.agent-board .pp-check h3 .gl { width:16px; height:16px; color:var(--team); }
+body.agent-board .pp-check p { margin:0 0 6px; }
+body.agent-board .pp-check ol { margin:0; padding-left:18px; display:grid; gap:4px; }
+body.agent-board .road-rail { list-style:none; margin:0; padding:11px 18px; display:flex; flex-wrap:wrap; gap:8px 28px; border-top:1px solid var(--hairline); background:var(--inset); font-size:13px; color:var(--body); }
+body.agent-board .road-rail li { display:inline-flex; align-items:center; gap:7px; }
+body.agent-board .road-rail .gl { font-size:15px; color:var(--live-bright); }
+
+/* ── evidence fold: report link and the outcome card's extra checks ── */
+body.agent-board .report-link { margin:12px 2px; font-size:13px; color:var(--sub); }
+body.agent-board .report-link a { color:var(--live-bright); }
+body.agent-board details.oc-more { margin:6px 0 4px; }
+body.agent-board details.oc-more > summary { cursor:pointer; font-size:12.5px; color:var(--sub); padding:4px 0; }
+
+/* ── phone and tablet: one column, the spine moves to the left edge ── */
+@media (max-width:1020px) {
+  body.agent-board .lanes { display:none; }
+  body.agent-board .pp { grid-template-columns:1fr; row-gap:12px; }
+  body.agent-board .pp::before { left:20px; }
+  body.agent-board .pp > .stn, body.agent-board .pp > .stn[data-owner="agent"], body.agent-board .pp > .stn[data-owner="team"] { grid-column:1; grid-template-columns:42px minmax(0,1fr); }
+  body.agent-board .pp > .stn[data-owner] > .card { grid-column:2; }
+  body.agent-board .pp > .stn[data-owner] > .dot { grid-column:1; }
+  body.agent-board .pp-check { grid-column:1; justify-self:stretch; width:auto; margin-left:42px; }
+  body.agent-board .road-key { margin-left:0; }
+}
+@media (max-width:700px) {
+  body.agent-board .attach-grid { grid-template-columns:minmax(0,1fr); }
+  body.agent-board .attach { min-width:0; grid-template-columns:minmax(0,1fr); }
+  body.agent-board .attach h3 { flex-wrap:wrap; }
+  body.agent-board .toggles { display:flex; flex-wrap:wrap; gap:6px 12px; }
+}
+@media (max-width:560px) {
+  body.agent-board .road-b { padding:14px 12px 16px; }
+  body.agent-board .road-h { padding:12px 14px; }
+  body.agent-board .value .value-lede { font-size:19px; }
+}
+@media print {
+  body.agent-board .cap-tools, body.agent-board .cap-legend button { box-shadow:none; }
+  body.agent-board .cap.dim { opacity:1; }
+  body.agent-board .road-h { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}

@@ -24,7 +24,7 @@ tasks:
       - task: lint
       - task: test
       - echo "gate - act (the Release workflow's tests, as on a pull request; log in tmp/act-gate.log)"
-      - mkdir -p tmp && act pull_request -W .github/workflows/release.yml --rm >tmp/act-gate.log 2>&1 || { tail -30 tmp/act-gate.log; exit 1; }
+      - mkdir -p tmp && act pull_request -W .github/workflows/release.yml --rm -s GITHUB_TOKEN >tmp/act-gate.log 2>&1 || { tail -30 tmp/act-gate.log; exit 1; }
       - task: image
       - task: ux
       - |
@@ -130,4 +130,4 @@ tasks:
       Business value: a red CI run is reproduced on this machine before a fix is pushed.
       Scenario: CI fails on a pull request; run this to see the same failure locally.
     dir: '{{.ROOT_DIR}}'
-    cmds: [act pull_request -W .github/workflows/release.yml --rm]
+    cmds: [act pull_request -W .github/workflows/release.yml --rm -s GITHUB_TOKEN]

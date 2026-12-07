@@ -46,3 +46,8 @@
 [submodule "upstream/claude-quickstarts"]
 	path = upstream/claude-quickstarts
 	url = https://github.com/anthropics/claude-quickstarts.git
+[submodule "upstream/tools-for-devops-agent"]
+	path = upstream/tools-for-devops-agent
+	url = https://github.com/aws/tools-for-devops-agent
+	branch = main
+	ignore = untracked

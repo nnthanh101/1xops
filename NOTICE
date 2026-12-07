@@ -18,9 +18,8 @@ third-party component needs the maintainer's approval first.
 
 Upstream (git submodule, upstream/knowledge-work-plugins; plugins/operations links to it)
   knowledge-work-plugins   https://github.com/anthropics/knowledge-work-plugins   Apache-2.0
-  The 1xops plugin declares 12 of its plugins as dependencies, installed from that marketplace, not copied:
-  operations, cowork-plugin-management, customer-support, data, engineering, enterprise-search, finance,
-  human-resources, marketing, product-management, sales, small-business.
+  The 1xops plugin declares none of its plugins as dependencies. A build installs, from that marketplace and after a
+  person's yes, only the parts its approved plan names; nothing is copied unless a person copies it.
 
 Upstream library (git submodule, upstream/agent-toolkit-for-aws; never shipped, a source to copy from)
   agent-toolkit-for-aws    https://github.com/aws/agent-toolkit-for-aws          Apache-2.0
@@ -45,6 +44,10 @@ Upstream libraries approved by the maintainer on 2026-11-20 (git submodules unde
   commerce-agents          https://github.com/anthropics/commerce-agents         Apache-2.0   plugins/commerce-builder (v0.1.0)
   A plugin copied from it keeps this licence and NOTICE line. Reviewed 2026-11-20: no MCP server, hook or connector, no cloud
   call; its commands may clone the reference repository, write project files and run pip or npm installs for the scaffold, after a person's yes. Its sample data is fictional.
+  tools-for-devops-agent   https://github.com/aws/tools-for-devops-agent         Apache-2.0   upstream/tools-for-devops-agent; approved by the maintainer on 2026-12-07, pinned at 03e7c24, no link in plugins/ yet
+  Copyright Amazon.com, Inc. or its affiliates. Skills, custom agents, connector definitions and templates to copy from; a part
+  copied from it keeps this licence and this NOTICE line. Not reviewed yet: review every skill, server or template that can
+  change things before copying it.
 
 Runtime dependencies of the command line (installed from PyPI, not bundled)
   rich 15.0.0              https://github.com/Textualize/rich                     MIT

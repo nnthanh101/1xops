@@ -27,7 +27,7 @@ Read from `SKILL.md` when the person wants a new plugin for a job. Paths below a
    - Start with one skill per job.
    - Add agents or hooks only when the person asks and the spec needs them. A hook runs without being asked, so it needs the administrator's yes.
    - A team of agents fits when the spec has jobs a reviewer judges separately, for example collecting evidence and checking dependencies. The lead is the command the person runs; it hands each job to one agent and keeps the decision with a named person. Then rejected results and model cost can be counted per agent. Leave runs of many helpers off unless the volume needs them, and say why.
-   - Get a yes before building.
+   - Get a yes before building. In a headless run the yes must be in the brief in so many words ("build it"); without it, write the plan, stop, and list the missing yes.
    - After the yes, install only the parts the plan names that are not installed yet: show each line first, then `claude plugin marketplace add <owner>/<repo>` when its marketplace is missing and `claude plugin install <part>@<marketplace> --scope project`. Run `/reload-plugins` so they load without a restart (outside Claude Code, say "restart the session"), then confirm each part's commands are listed. A part from a private or unapproved marketplace is never installed: copy what is needed with its origin kept (`references/copy.md`), or stop and say who must approve it.
 4. **Design.**
    - Each skill:

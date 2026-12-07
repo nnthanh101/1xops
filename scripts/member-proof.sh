@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # member-proof.sh [VERSION] - prove a published release the way a new member meets it, after verify-release.sh proved
-# the registries. A fresh settings folder installs 1xops vVERSION from GitHub (with its 12 library plugins); a fresh
+# the registries. A fresh settings folder installs 1xops vVERSION from GitHub (it depends on no other plugin); a fresh
 # clone of the tag gets synthetic inputs (tests/member-proof); then discover, plugin copy, plugin make and
 # check setup runs headless with only those installed plugins and no user or project settings, and the release
 # check is tried with a listed link and a listed copy. Model runs on your sign-in (they cost money). Evidence stays in
