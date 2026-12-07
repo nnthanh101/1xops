@@ -152,8 +152,9 @@ Merged from every plugin's `CONNECTORS.md`. A plugin names a category (`~~chat`)
 fills it, and 1xops checks that tool's identity.
 
 <details>
-<summary><b>Sources and sync check</b> (13 plugin files)</summary>
+<summary><b>Sources and sync check</b> (14 plugin files)</summary>
 
+[1ops](plugins/1ops/CONNECTORS.md) ·
 [customer-support](plugins/customer-support/CONNECTORS.md) ·
 [data](plugins/data/CONNECTORS.md) ·
 [design](plugins/design/CONNECTORS.md) ·
@@ -221,6 +222,8 @@ grep -h '^|' plugins/*/CONNECTORS.md | grep -o '`~~[^`]*`' | sort -u | while rea
 | HRIS · ATS | `~~HRIS` `~~ATS` | — | Workday, BambooHR, Greenhouse | SAML | read-only report user | 🔜 (W3) |
 | ERP · procurement | `~~erp` `~~procurement` | — | NetSuite, SAP, Coupa | SAML | read-only | ➖ |
 | E-signature · CLM | `~~e-signature` `~~CLM` | — | DocuSign, Ironclad | SAML | read-only | 🔜 (W3) |
+| Security posture | — | — | Wiz | the vendor's own sign-in | read-only key | ➖ |
+| Operations tooling | — | — | Celonis, Cloudaware, LaunchDarkly, Neo4j, Terraform | the vendor's own sign-in | read-only key or scope | ➖ |
 
 ---
 

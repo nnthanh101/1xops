@@ -21,6 +21,23 @@ The page is the outcome of a build: one place where the buyer sees what they now
 
 They all live in the plugin's own folder; the workbook may also stay in `workflows/<job>/` where `/1xops:discover` wrote it. Before the first write, show the paths and ask for a yes. Write nothing else. Never touch `marketplace.json`.
 
+## The page is built, never edited by hand
+
+Each page has a source in the plugin's `pages/` folder: a layout (the page's HTML with every `data-slot` left empty) and
+one data file per page (what goes into each slot). `scripts/pages.py` (Python, standard library only) builds the page
+from them, so the same source always gives the same page and a reviewer reads the change as a diff.
+
+| To | Do |
+|---|---|
+| Change what a page says | edit its data file in `pages/`, then `python3 scripts/pages.py build <plugin folder>` |
+| Change how every page of one kind is laid out | edit the layout in `pages/`, then build |
+| Check nobody edited a page by hand | `python3 scripts/pages.py check <plugin folder>` (exit 1 names the first line that differs) |
+| Bring an existing page under the script | `pages.py layout <page> <layout>`, then `pages.py extract <page> <layout> <data file>` |
+
+`extract` writes a data file only when its build gives the page back byte for byte, and names the first line that sits
+outside a slot when it cannot. Several pages share one layout when they have the same slots (the review pages of one
+plugin do). Write the facts into the data file, build, then show the page.
+
 ## Keep the workbook and the plugin in sync
 
 Both sides can be edited. Before refreshing, compare them with `references/sync.md`: show every difference, apply a one-sided change after a yes, let the person pick when both changed, and finish with `../discover/scripts/workbook.py fit` until it prints `workbook: ok`.

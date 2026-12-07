@@ -28,7 +28,7 @@ Read from `SKILL.md` when the person wants a new plugin for a job. Paths below a
    - Add agents or hooks only when the person asks and the spec needs them. A hook runs without being asked, so it needs the administrator's yes.
    - A team of agents fits when the spec has jobs a reviewer judges separately, for example collecting evidence and checking dependencies. The lead is the command the person runs; it hands each job to one agent and keeps the decision with a named person. Then rejected results and model cost can be counted per agent. Leave runs of many helpers off unless the volume needs them, and say why.
    - Get a yes before building. In a headless run the yes must be in the brief in so many words ("build it"); without it, write the plan, stop, and list the missing yes.
-   - After the yes, install only the parts the plan names that are not installed yet: show each line first, then `claude plugin marketplace add <owner>/<repo>` when its marketplace is missing and `claude plugin install <part>@<marketplace> --scope project`. Run `/reload-plugins` so they load without a restart (outside Claude Code, say "restart the session"), then confirm each part's commands are listed. A part from a private or unapproved marketplace is never installed: copy what is needed with its origin kept (`references/copy.md`), or stop and say who must approve it.
+   - After the yes, install only the parts the plan names that are not installed yet: show each line first, then `claude plugin marketplace add <owner>/<repo>` when its marketplace is missing and `claude plugin install <part>@<marketplace> --scope project`. Run `/reload-plugins` so they load without a restart (where that command does not exist, say "restart the session"), then confirm each part's commands are listed. A part from a private or unapproved marketplace is never installed: copy what is needed with its origin kept (`references/copy.md`), or stop and say who must approve it.
 4. **Design.**
    - Each skill:
      - its trigger phrases, from the words in the spec's evidence
@@ -71,8 +71,8 @@ Create, in this order:
 8. `README.md`: what it does, who approves what, the connectors and how to sign in, and what has not been proven yet. Plus two sections a buyer needs before anything else:
    - **Install**: the exact lines, in order: `claude plugin marketplace add <owner>/<repo>` for each marketplace a dependency comes from, then `claude plugin install <dependency>@<marketplace>` for each dependency, then the plugin itself. A plugin whose dependency is missing loads nothing and says nothing, so these lines are not optional.
    - **Where it runs**, one line per surface, from what its skills need:
-     - Claude Code: every skill (it needs the folder, the shell and the command-line tools named in the skills);
-     - Cowork and claude.ai: only the skills that read and advise without a shell, or "not supported" when none do (plugin dependencies, local scripts and command-line tools are not available there);
+     - Project folder (terminal, IDE): every skill (it needs the folder, the shell and the command-line tools named in the skills);
+     - Desktop workspace and chat: only the skills that read and advise without a shell, or "not supported" when none do (plugin dependencies, local scripts and command-line tools are not available there);
      - Managed Agents and the API: "not as a plugin" (skills are uploaded one by one, with limited network).
    The page's `Plugin.host` slot says the same.
 9. `CHANGELOG.md`, starting with `0.1.0` and one line per change a person would notice.

@@ -150,7 +150,7 @@ Present findings grouped by severity (Critical, Warning, Info) with:
 | ------------------ | ------------------------------- |
 | `PreToolUse`       | Before a tool call executes     |
 | `PostToolUse`      | After a tool call completes     |
-| `Stop`             | When Claude finishes a response |
+| `Stop`             | When the assistant finishes a response |
 | `SubagentStop`     | When a subagent finishes        |
 | `SessionStart`     | When a session begins           |
 | `SessionEnd`       | When a session ends             |
@@ -298,7 +298,7 @@ Some MCP directory entries have no `url` because the endpoint is dynamic. Plugin
 
 ## Commands (Legacy)
 
-> **Prefer `skills/*/SKILL.md` for new plugins.** The Cowork UI now presents commands and skills as a single "Skills" concept. The `commands/` format still works, but only use it if you specifically need the single-file format with `$ARGUMENTS`/`$1` substitution and inline bash execution.
+> **Prefer `skills/*/SKILL.md` for new plugins.** The desktop workspace now presents commands and skills as a single "Skills" concept. The `commands/` format still works, but only use it if you specifically need the single-file format with `$ARGUMENTS`/`$1` substitution and inline bash execution.
 
 **Location**: `commands/command-name.md`
 **Format**: Markdown with optional YAML frontmatter
@@ -333,7 +333,7 @@ Provide specific line numbers, severity ratings, and remediation suggestions.
 
 ### Key Rules
 
-- Commands are instructions FOR Claude, not messages for the user. Write them as directives.
+- Commands are instructions FOR the assistant, not messages for the user. Write them as directives.
 - `$ARGUMENTS` captures all arguments as a single string; `$1`, `$2`, `$3` capture positional arguments.
 - `@path` syntax includes file contents in the command context.
 - `!` backtick syntax executes bash inline for dynamic context (e.g., `` !`git diff --name-only` ``).
@@ -388,7 +388,7 @@ Check ~~project tracker for open tickets assigned to the user.
 Post a summary to ~~chat in the team channel.
 ```
 
-During customization (via the cowork-plugin-customizer skill), these get replaced with specific tool names.
+During customization (via `/1xops:plugin change`), these get replaced with specific tool names.
 
 ## README.md
 

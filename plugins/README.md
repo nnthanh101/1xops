@@ -6,6 +6,7 @@ This folder is the catalogue. It holds a link to each selected free, open-source
 |---|---|---|
 | **Library** | a link into `upstream/<vendor>/` (`knowledge-work-plugins`, `agent-toolkit-for-aws`, `shopify-ai-toolkit`, `vercel-plugin`, `hashicorp-agent-skills`, `superpowers`, `claude-plugins-official`, `anthropic-skills`, `commerce-agents`; more vendors to come), each pinned | never: a part to build from |
 | **Worked example** | a folder: `1xops` | yes: it is listed in [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) |
+| **Built from a library** | a folder: `1ops`, AWS's open operations library copied unchanged (`fork.sh --library`), with a switch that turns each part on or off | not yet: it is not listed in `marketplace.json` |
 | **Your own** | a folder you built from the library, under your own name | only after review, once you list it in your `marketplace.json` |
 
 **1xops is the worked example.** It is built from this same catalogue, with the same parts and steps you use, so it proves the path end to end. Build your own 1xops-like plugin the same way.

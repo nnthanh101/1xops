@@ -41,10 +41,12 @@ if [ "$py" != "$V" ] || [ "$js" != "$V" ] || [ "$pl" != "$V" ]; then
   node -e 'const f=process.argv[1],fs=require("fs");fs.writeFileSync(f,fs.readFileSync(f,"utf8").replace(/"version": "[^"]+"/,`"version": "${process.argv[2]}"`))' packages/npm/package.json "$V"
   # the plugin version too: Claude Code updates an installed plugin only when this number changes
   node -e 'const f=process.argv[1],fs=require("fs");fs.writeFileSync(f,fs.readFileSync(f,"utf8").replace(/"version": "[^"]+"/,`"version": "${process.argv[2]}"`))' plugins/1xops/.claude-plugin/plugin.json "$V"
+  # the README status line too: it stayed at 0.4.4 through two releases when nothing set it
+  sed -i.bak -E "s/^(> \*\*Status:\*\* v)[0-9]+\.[0-9]+\.[0-9]+/\1$V/" README.md && rm README.md.bak
   uv lock --project packages/python -q
   git --no-pager diff --stat
   echo "release: version $py -> $V, committed and pushed to develop"
-  git commit -q -m "chore: release v$V${STORY:+ (Refs #$STORY)}" packages/python/pyproject.toml packages/python/uv.lock packages/npm/package.json plugins/1xops/.claude-plugin/plugin.json
+  git commit -q -m "chore: release v$V${STORY:+ (Refs #$STORY)}" packages/python/pyproject.toml packages/python/uv.lock packages/npm/package.json plugins/1xops/.claude-plugin/plugin.json README.md
   git push -q origin develop
 fi
 

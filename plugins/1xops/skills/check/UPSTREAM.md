@@ -15,7 +15,7 @@ The readiness part of `/1xops:check` is 1xops's own. The setup mode was `/1xops:
 
 - Renamed by outcome; SKILL.md rewritten: recommends only from the approved catalogue, settings templates and approved connectors, each marked Tested, Approved or Not approved; anything else is a proposal for the owner. Works on a described project in chat.
 - Platform notes added; the incomplete connector command replaced by one with transport and address.
-- `references/hooks-patterns.md`: notification examples marked macOS only. Other references kept as copied.
+- `references/hooks-patterns.md`: notification examples marked macOS only. In every reference the assistant is no longer called by its product name (2026-12-08); commands, file names and addresses are as copied.
 
 ## Review before it ships
 

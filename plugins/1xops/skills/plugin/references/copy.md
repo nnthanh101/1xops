@@ -10,7 +10,7 @@ Read from `SKILL.md` when one approved catalogue plugin already does most of the
    - Never a vendor's name, the edition or a version number.
    - Confirm it once.
 3. **Copy.**
-   - In a project folder, run: `sh "${CLAUDE_SKILL_DIR}/scripts/fork.sh" plugins/<source> <new-name>` (`CLAUDE_SKILL_DIR` is this skill's folder; outside Claude Code, use the folder that holds this `references/` folder). Add `--notice NOTICE` after the person says yes to the NOTICE line.
+   - In a project folder, run: `sh "${CLAUDE_SKILL_DIR}/scripts/fork.sh" plugins/<source> <new-name>` (`CLAUDE_SKILL_DIR` is this skill's folder; where it is not set, use the folder that holds this `references/` folder). Add `--notice NOTICE` after the person says yes to the NOTICE line.
    - What the script does:
      - copies the files, following the catalogue link; stops if a link inside the plugin leaves it, or a file name holds a control character
      - renames only the plugin's own `name`

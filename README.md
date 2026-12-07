@@ -6,7 +6,7 @@
 the people who own the job, builds a plugin your team runs with one command, and hands the board one page and each role
 one sheet. Nothing is published, merged or changed without a yes.
 
-> **Status:** v0.4.4 on [PyPI](https://pypi.org/project/1xops/), [npm](https://www.npmjs.com/package/1xops), [Docker Hub](https://hub.docker.com/r/nnthanh101/1xops) and [ghcr.io](https://github.com/users/nnthanh101/packages/container/package/1xops).
+> **Status:** v0.4.7 on [PyPI](https://pypi.org/project/1xops/), [npm](https://www.npmjs.com/package/1xops), [Docker Hub](https://hub.docker.com/r/nnthanh101/1xops) and [ghcr.io](https://github.com/users/nnthanh101/packages/container/package/1xops).
 
 ## Why I built 1xops
 
@@ -138,7 +138,8 @@ The read-only container check is described in [setup](docs/setup.md).
 
 ## Contributing
 
-Ideas and bugs: [open an issue](https://github.com/nnthanh101/1xops/issues). To contribute code, start with [setup](docs/setup.md).
+Ideas and bugs: [open an issue](https://github.com/nnthanh101/1xops/issues). To contribute code, read [CONTRIBUTING.md](CONTRIBUTING.md);
+everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 

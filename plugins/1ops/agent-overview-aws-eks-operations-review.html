@@ -1,0 +1,349 @@
+<!doctype html>
+<!-- No Brand sheet values: neutral defaults. Every slot is filled from the agent's own files, or says "not yet" or "open". -->
+<html lang="en" data-slot="Brand.colours">
+<head>
+<meta charset="utf-8">
+<!-- Agent board template from 1xops /1xops:overview. Copyright 2026 Nhat-Thanh Nguyen (nnthanh101@gmail.com), OceanSoft.io.
+     Apache-2.0; buyer shape generalised from the owner's 1xOps/managed-agents agent pages (see UPSTREAM.md). -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title data-slot="Brand.title">EKS operations review · 1ops</title>
+<!-- overview.css and agent.css are copied once next to this page; links stay relative, never inline a <style> block -->
+<link rel="stylesheet" href="overview.css">
+<link rel="stylesheet" href="agent.css">
+<script>
+  /* theme: system by default; the switch stores the reader's choice for this page only */
+  (function () { try { var t = localStorage.getItem('agent-overview-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+</head>
+<body class="agent-board">
+<!-- One page per agent: an agent that runs on its own, or one agent inside a plugin (then the file is
+     agent-overview-[agent].html, next to plugin-overview.html, and the plugin page's Agents card links to it).
+     A buyer page answers four questions: what problem goes away, what it is worth, why they can trust it, and how to
+     use it well: when to ask, what to give it, and which skills, commands and connectors it works with.
+     Above the closed evidence fold: no file, tool, model or scaffold names, no status words, no session IDs or build dates.
+     Planned items carry the clock glyph and "Planned:" for screen readers. Every block stays under 40 words. -->
+<!-- glyphs: the owner's monochrome set (landing-zone/adlc/plans, Apache-2.0, same owner) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/><path d="M10 12.3l1.4 1.4 2.8-2.9"/></symbol><symbol id="g-users" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="9.5" r="2.2"/><circle cx="19" cy="9.5" r="2.2"/><path d="M6.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M1.5 19c0-2.3 1.6-4.2 3.6-4.2M22.5 19c0-2.3-1.6-4.2-3.6-4.2"/></symbol><symbol id="g-doc" viewBox="0 0 24 24"><path d="M6 2.5h8.5l4 4V21.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6M9 9h3"/></symbol><symbol id="g-shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6l-8-3z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></symbol><symbol id="g-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4"/><path d="M14.5 10h4"/><path d="M14.5 13.5h3"/></symbol><symbol id="g-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8A6 6 0 0 0 6.6 9 4.8 4.8 0 0 0 7 18.5z"/></symbol><symbol id="g-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.3c-.6-.8-1.6-1.3-2.7-1.3-1.5 0-2.6.8-2.6 2s1 1.7 2.7 2.1c1.7.4 2.7 1 2.7 2.2s-1.1 2-2.7 2c-1.2 0-2.2-.5-2.9-1.4M12 6.4V8m0 8v1.6"/></symbol><symbol id="g-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16V5"/></symbol><symbol id="g-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></symbol><symbol id="g-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></symbol><symbol id="g-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol><symbol id="g-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 19h19l-2-4h-15z"/></symbol><symbol id="g-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol><symbol id="g-chain" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="8" height="7" rx="3.5"/><rect x="13.5" y="8.5" width="8" height="7" rx="3.5"/><path d="M8 12h8"/></symbol><symbol id="g-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></symbol><symbol id="g-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></symbol><symbol id="g-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="g-hex" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="m3.8 7.4 8.2 4.7 8.2-4.7M12 12.1v9.2"/></symbol><symbol id="g-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2"/></symbol><symbol id="g-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></symbol><symbol id="g-medal" viewBox="0 0 24 24"><path d="M8 2.5h3l1 4.5M16 2.5h-3l-1 4.5"/><circle cx="12" cy="14.5" r="7"/><circle cx="12" cy="14.5" r="3.5"/></symbol><symbol id="g-road" viewBox="0 0 24 24"><path d="M8 3 4 21"/><path d="m16 3 4 18"/><path d="M12 4v3"/><path d="M12 10.5v3"/><path d="M12 17v3"/></symbol><symbol id="g-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol><symbol id="g-undo" viewBox="0 0 24 24"><path d="M9 4 4.5 8.5 9 13"/><path d="M5 8.5h9a5.5 5.5 0 0 1 0 11h-2"/></symbol><symbol id="g-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol><symbol id="g-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol></svg>
+<div class="wrap">
+
+  <!-- ── approved header: identity, state, four stat cells (model, trigger, agent, spend cap) ── -->
+  <div class="topbar">
+    <div class="ident">
+      <div class="sigil brand-mark" data-slot="Brand.logo"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg></div>
+      <div>
+        <div class="title-row">
+          <h1 data-slot="Agent.name">EKS operations review</h1>
+          <span class="statepill live" data-slot="Agent.state" title="Same state as the plugin: its files passed strict validation on 2026-12-07. No review has run on a real account, so nothing is proven yet."><span class="led live"></span>VALIDATED</span>
+        </div>
+        <div class="byline"><a class="up" href="plugin-overview.html" data-slot="Plugin.name"><span class="brand-name" data-slot="Brand.name">1ops</span></a> · <span data-slot="Agent.owner">Head of Platform</span> · <span data-slot="Agent.domain">Cloud operations</span></div>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-choice="" aria-pressed="true">auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">dark</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-k">Model</div><div class="stat-v" data-slot="Agent.model" title="The review names no model of its own; it uses the one the team's workspace is set to.">the workspace's own</div></div>
+      <div class="stat"><div class="stat-k">Trigger</div><div class="stat-v" data-slot="Agent.trigger">when a person asks</div></div>
+      <div class="stat"><div class="stat-k">Agent</div><div class="stat-v" data-slot="Agent.id" title="On in the plugin's own record. No approving role is recorded: the default rule turned it on because it only reads.">on <span class="dim">· default rule</span></div></div>
+      <div class="stat"><div class="stat-k">Spend cap</div><div class="stat-v" data-slot="Agent.spend_cap" title="No file sets a spend cap for this review.">not set</div></div>
+    </div>
+  </div>
+
+  <!-- ── value: the reader's outcome, then what goes away, what it is worth, why trust it ── -->
+  <div class="value">
+    <p class="value-lede" data-slot="Job.value">One graded review of one Amazon EKS cluster against AWS's best-practice checks: what passes, what fails, what could not be assessed, and what to fix first.</p>
+    <p class="value-sub" data-slot="Job.problem"><b>What goes away:</b> not knowing which risks, gaps or misconfigurations a cluster carries, or whether it is ready for production or an upgrade. Every check gets pass, fail or not assessed, with the evidence it was read from.</p>
+    <p class="value-proof" data-slot="Job.worth"><b>What it is worth:</b> nothing is measured yet. One read-only review of one real cluster, a sample of its verdicts compared line by line with the cluster's own record, will measure it. Free to use and change; running cost not yet measured.</p>
+    <p class="value-sub" data-slot="Job.trust"><b>Why trust it:</b> it reads and reports. Writing or editing a file is blocked. AWS's own instructions, used word for word, limit it to reading commands, forbid fetching a Secret value, and make every fix a proposal a person approves and runs.</p>
+    <p class="value-sub" data-slot="Job.use"><b>Use it well:</b> ask before a launch or an upgrade, not during an incident. Name the cluster and its Region every time. It needs a kubectl sign-in that can read the whole cluster. AWS marks it sample code: try non-production first.</p>
+  </div>
+
+  <!-- ── capabilities: grouped by the reader's own domains, each with the reader's question ── -->
+  <p class="lane-label">Capabilities</p>
+  <div class="cap-head">
+    <p class="cap-legend" data-slot="Caps.domains"><span class="cl-k">What it answers</span><button type="button" class="dom" data-domain="d1" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-chart"/></svg>Where the cluster stands</button><button type="button" class="dom" data-domain="d2" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-gear"/></svg>What to fix first</button><button type="button" class="dom" data-domain="d3" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>Can we rely on it</button></p>
+    <div class="cap-tools" hidden><span class="ct-k">Group by</span><span class="seg" role="group" aria-label="Group by"><button type="button" data-group="domain" aria-pressed="true"><svg class="gl" aria-hidden="true"><use href="#g-chart"/></svg> Domain</button><button type="button" data-group="reader" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg> Reader</button></span></div>
+  </div>
+  <div class="caps" data-slot="Caps.cards">
+    <div class="cap" data-domain="d1">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-chart"/></svg></span>Graded scorecards</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>Head of Platform</span></span>"Where does this cluster fall short of AWS's best practices?"</p>
+      <p class="cap-get">Pass, fail or not assessed for every check, in nine areas: operations, resilience, security, scalability, performance, observability, networking, cost and control plane.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+    <div class="cap" data-domain="d1">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-chart"/></svg></span>One area only</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg>Operations team</span></span>"Can we review one area this time, not all nine?"</p>
+      <p class="cap-get">Name an area and only that one is graded, with the AWS-side evidence it depends on.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+    <div class="cap" data-domain="d1">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-chart"/></svg></span>Upgrade readiness</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>Head of Platform</span></span>"Is this cluster safe to upgrade?"</p>
+      <p class="cap-get">Upgrade checks are added when you ask about an upgrade or the cluster is on Extended Support. Windows, hybrid and GPU checks are added only when the cluster has such nodes.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+    <div class="cap" data-domain="d2">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-gear"/></svg></span>A prioritised action plan</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg>Operations team</span></span>"What do we fix first, and how exactly?"</p>
+      <p class="cap-get">Every failure ranked Critical to Low. Each has ordered steps naming the resource and field, a way to confirm the fix, and a link to AWS or Kubernetes documentation.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+    <div class="cap" data-domain="d2">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-gear"/></svg></span>What changed since last time</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>Head of Platform</span></span>"What is new, worse or resolved since last month's review?"</p>
+      <p class="cap-get">Paste an earlier report: findings are marked new, regressed, persisting, resolved or unverified. Reports you supply can also be compared across clusters.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+    <div class="cap" data-domain="d3">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg></span>What was not assessed</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>Security lead</span></span>"Did it pass, or could the review not see it?"</p>
+      <p class="cap-get">A check that cannot be read stays in the report as not assessed, with the exact reason. Empty output is never counted as a pass.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+  </div>
+
+  <!-- ── one scenario: agent steps left of the spine (thinking partner), the reader's team right (decides) ── -->
+  <section class="road" aria-labelledby="road-h">
+    <div class="road-h"><h2 id="road-h" data-slot="Scenario.title">A full cluster review <em>start to finish</em></h2><p data-slot="Scenario.line">As AWS's instructions describe it; no real case is recorded yet. You check any verdict against the cluster's own record; your team makes every change.</p></div>
+    <div class="road-b">
+      <p class="start" data-slot="Scenario.standards"><span class="ring" aria-hidden="true"></span><span><strong>Built on:</strong> AWS's published checks for Amazon EKS, read with <a href="library/custom-agents/aws-eks-operations-review/README.md">AWS's published instructions for this review</a>, unchanged.</span></p>
+      <div class="lanes" aria-hidden="true"><span class="ln agt"><span class="wi agt"><svg class="gl"><use href="#g-chip"/></svg></span>Agent · thinking partner</span><span class="ln fin"><span class="wi fin"><svg class="gl"><use href="#g-person"/></svg></span>Your team · decides</span></div>
+      <ol class="pp" data-slot="Scenario.stations">
+        <li class="stn" data-owner="team"><span class="dot fin" aria-hidden="true"></span><div class="card fin">
+          <div class="sh3"><h3><span class="sn fin">1</span>Ask for the review</h3><span class="rp fin"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg>Operations team</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>"Run the operations review on cluster [name] in [Region]."</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>One cluster per request. It never lists or reviews your other clusters.</p>
+          <p class="tbs"><span class="tb">before a launch or an upgrade</span></p></div></li>
+        <li class="stn" data-owner="agent"><span class="dot agt" aria-hidden="true"></span><div class="card agt">
+          <div class="sh3"><h3><span class="sn agt">2</span>Confirms the target and its access</h3><span class="rp agt"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg>Agent</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>A few small reads confirm the cluster and the identity it signs in with.</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>It stops and says why if the cluster is not found, kubectl is missing or access fails.</p>
+          <p class="tbs"><span class="tb">same request</span></p></div></li>
+        <li class="stn" data-owner="agent"><span class="dot agt" aria-hidden="true"></span><div class="card agt">
+          <div class="sh3"><h3><span class="sn agt">3</span>Collects the evidence</h3><span class="rp agt"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg>Agent</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>The cluster's objects are read area by area; seven days of usage, logs and alarms are read from AWS.</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>No Secret value is fetched. A missing signal becomes "not assessed", never a guess.</p>
+          <p class="tbs"><span class="tb">same request</span></p></div></li>
+        <li class="stn" data-owner="agent"><span class="dot agt" aria-hidden="true"></span><div class="card agt">
+          <div class="sh3"><h3><span class="sn agt">4</span>Grades, then checks itself</h3><span class="rp agt"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg>Agent</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>Each check is graded against AWS's definitions, one area at a time.</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>A completeness check must pass before anything is reported: no check missing, none without evidence.</p>
+          <p class="tbs"><span class="tb">same request</span></p></div></li>
+        <li class="stn" data-owner="agent"><span class="dot agt" aria-hidden="true"></span><div class="card agt">
+          <div class="sh3"><h3><span class="sn agt">5</span>Reports</h3><span class="rp agt"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg>Agent</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>A summary with the action plan, then one report for each area graded.</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>If it ran short of time, it names what was skipped and why.</p>
+          <p class="tbs"><span class="tb">same request</span></p></div></li>
+        <li class="stn" data-owner="team"><span class="dot fin" aria-hidden="true"></span><div class="card fin">
+          <div class="sh3"><h3><span class="sn fin">6</span>Decides and acts</h3><span class="rp fin"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg>Head of Platform</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>People make every change</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>Start with the summary; approve and run each fix, Critical first.</p>
+          <p class="tbs"><span class="tb">their own change process</span></p></div></li>
+        <li class="pp-check" aria-labelledby="chk-h" data-slot="Scenario.check"><h3 id="chk-h"><svg class="gl" aria-hidden="true"><use href="#g-eye"/></svg>Check it yourself</h3>
+          <p>Compare the report with the cluster's own record, reading only:</p>
+          <ol><li>Open the cluster in the Amazon EKS console and compare its Kubernetes version, node groups, add-ons and access settings with the report's cluster snapshot.</li><li>Or, with the read-only sign-in, run AWS's own commands: <code>aws eks describe-cluster --name [cluster] --region [Region]</code> and <code>aws eks list-insights --cluster-name [cluster] --region [Region]</code>.</li><li>Pick one failed check and run the reading command its evidence quotes. The value should equal the one in the report.</li></ol></li>
+      </ol>
+    </div>
+    <ul class="road-rail" aria-label="Controls that hold for every step" data-slot="Scenario.controls"><li><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>Reads only; every fix is a proposal for a person</li><li><svg class="gl" aria-hidden="true"><use href="#g-id"/></svg>Read-only role and reading commands, never a person's own login</li><li><svg class="gl" aria-hidden="true"><use href="#g-cloud"/></svg>Runs in your team's workspace; the reports come back in the reply</li><li><svg class="gl" aria-hidden="true"><use href="#g-coin"/></svg>Spend cap: not set</li></ul>
+  </section>
+
+  <!-- ── system schema, visible: Trigger → Agent → Deliverable, then the agent's parts | Outcome ── -->
+  <p class="lane-label">System schema</p>
+  <div class="schema3">
+    <p class="col-title s-t1">Trigger</p>
+    <p class="col-title s-t2">Agent</p>
+    <p class="col-title s-t3">Deliverable &amp; outcome</p>
+
+    <div class="s-a1 node key">
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-bolt"/></svg></span><h2 data-slot="Agent.trigger_title">A person asks</h2></div>
+      <div class="node-body" data-slot="Agent.trigger_modes">
+        <div class="mode">
+          <div class="mode-h"><svg class="gl" aria-hidden="true"><use href="#g-laptop"/></svg> In the team's workspace <span class="chip good">on</span></div>
+          <dl class="kv"><dt>starts</dt><dd>an operations person asks for the review and names one cluster and its Region</dd><dt>reads</dt><dd>Amazon EKS, CloudWatch, EC2 and CloudTrail with the read-only role named by <code>AWS_OPERATIONS_PROFILE</code>; the cluster itself with <code>kubectl</code>, reading verbs only</dd></dl>
+        </div>
+        <div class="mode">
+          <div class="mode-h"><svg class="gl" aria-hidden="true"><use href="#g-clock"/></svg> On a schedule <span class="chip warn">not here</span></div>
+          <dl class="kv"><dt>schedule</dt><dd>AWS's own hosted service can run this review on a schedule. 1ops has no schedules.</dd></dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="joint s-j1" aria-hidden="true"><span class="pulse"></span></div>
+
+    <div class="s-a2">
+      <div class="node key">
+        <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg></span><h2>Agent · <span data-slot="Agent.name">aws-eks-operations-review</span></h2><span class="node-meta" data-slot="Agent.version">on · default rule</span></div>
+        <div class="node-body">
+          <div class="field"><div class="field-k">What it does</div>
+            <p class="job" data-slot="Agent.description">Runs a full read-only operations review of one Amazon EKS cluster and returns a summary plus one report for each area graded. It never changes the cluster; every fix is written out for a person to approve and run.</p></div>
+          <div class="field"><div class="field-k">How it works</div>
+            <div class="steps" data-slot="Agent.steps"><span class="chip">confirm one cluster and its Region</span><span class="chip">check access and identity</span><span class="chip">read the cluster in 49 discovery areas</span><span class="chip">gather 7 days of usage, logs and alarms</span><span class="chip">grade one area at a time against AWS's definitions</span><span class="chip">pass the completeness check</span><span class="chip">write the summary and one report per area</span></div></div>
+          <div class="field"><div class="field-k">Never</div>
+            <div class="chips" data-slot="Agent.never"><span class="chip never">write or edit a file · blocked</span><span class="chip never">change the cluster or the AWS account · by instruction</span><span class="chip never">fetch a Secret value · by instruction</span><span class="chip never">list or review a second cluster in one run</span><span class="chip never">grade a check without observed evidence</span><span class="chip never">report before the completeness check passes</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-e env-band" data-slot="Agent.environment">
+      <div class="node-foot env-foot">
+        <div class="env-l"><svg class="gl" aria-hidden="true"><use href="#g-hex"/></svg>&nbsp;Runs in the team's own workspace, outside AWS's hosted service</div>
+        <div class="env-l"><span class="env-k">processed</span>the reports are returned in the reply; there is no artifacts page</div>
+        <div class="env-l"><span class="env-k">connects</span>Amazon EKS, CloudWatch, EC2 and CloudTrail through the AWS command line and the tenant's read-only role; the cluster's own API through <code>kubectl</code></div>
+      </div>
+    </div>
+
+    <div class="joint s-j2" aria-hidden="true"><span class="pulse"></span></div>
+
+    <div class="s-a3 node">
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-share"/></svg></span><h2>Deliverable</h2><span class="node-meta" data-slot="Deliverable.meta">a summary and one report per area · in the reply</span></div>
+      <div class="node-body" data-slot="Deliverables.items">
+        <div class="field-k">operations team · Head of Platform</div>
+        <div class="dl"><span class="dl-i"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><div class="dl-b"><div class="dl-h"><b>EKS Operations Review — [cluster] — Summary</b></div><div class="dl-s"><span class="who">read first</span> · executive summary, cluster snapshot, prioritised action plan, index of Critical and High findings</div><div class="dl-s"><span class="who">coverage</span> · applicable alarms, what was not assessed, and one line of checks graded against checks expected</div></div></div>
+        <div class="dl"><span class="dl-i"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><div class="dl-b"><div class="dl-h"><b>EKS Operations Review — [cluster] — [area]</b></div><div class="dl-s"><span class="who">one per area graded</span> · scorecard: every check with its verdict and one line of evidence</div><div class="dl-s"><span class="who">findings</span> · full detail for Critical and High, shorter for Medium and Low</div></div></div>
+      </div>
+    </div>
+
+    <div class="s-b2">
+      <div class="attach-grid" data-slot="Agent.parts">
+        <div class="attach"><h3><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg> Skills · 1<span class="where w-box">on · reads</span></h3>
+          <ul class="plist"><li><b>aws-eks-operations-review</b><span class="sub">AWS's method for the review: its nine steps, 49 discovery areas, the list of 288 core checks, thresholds, the completeness check and the fix for each failure. AWS marks it sample code. Loads as <code>1ops:aws-eks-operations-review</code>.</span></li></ul></div>
+        <div class="attach"><h3><svg class="gl" aria-hidden="true"><use href="#g-bolt"/></svg> Commands · questions<span class="where w-box">a person asks</span></h3>
+          <ul class="plist"><li><b>"Run the operations review on cluster [name] in [Region]."</b><span class="sub">the full review (the form of AWS's own sample request). The cluster must be named: 1ops sets no default cluster.</span></li><li><b>Name one area</b><span class="sub">only that area is graded</span></li><li><b>"Here is last month's review of [cluster]. Re-run the review and show what changed."</b><span class="sub">findings marked new, regressed, persisting, resolved or unverified</span></li><li><b>/1ops:setup</b><span class="sub">shows whether this review is on; turns it off or on only after a recorded yes <span class="chip change">change · approver: Head of Platform</span></span></li></ul></div>
+        <div class="attach"><h3><svg class="gl" aria-hidden="true"><use href="#g-chain"/></svg> Connectors · 0 servers<span class="where w-plat">AWS command line · kubectl</span></h3>
+          <ul class="plist"><li><b>AWS</b><span class="sub">Amazon EKS, CloudWatch metrics and logs, EC2 and CloudTrail, read through the AWS command line with the ReadOnlyAccess role named by <code>AWS_OPERATIONS_PROFILE</code>; <code>1xops doctor</code> checks it before the first call</span></li><li><b>The cluster</b><span class="sub"><code>kubectl</code> with <code>get</code>, <code>describe</code>, <code>logs</code>, <code>version</code>, <code>config current-context</code>, <code>cluster-info</code>, <code>top</code> and <code>get --raw</code> only. The buyer adds this sign-in; without it AWS's guide says the review is almost entirely not assessed.</span></li><li><b>Needs</b><span class="sub">per AWS's guide: a cluster authentication mode that includes the EKS API, and an access entry with <code>AmazonEKSAdminViewPolicy</code> at Cluster scope for full coverage. That policy can read every object, Secrets included: approve it deliberately, or use <code>AmazonAIOpsAssistantPolicy</code> and accept some checks not assessed. Not yet checked on a real cluster.</span></li><li><b>Metrics and logs outside CloudWatch</b><span class="sub">the checks that depend on them are marked not assessed; every partner connector is off</span></li></ul></div>
+        <div class="attach"><h3><svg class="gl" aria-hidden="true"><use href="#g-code"/></svg> Built-in tools<span class="where w-box">reading tools</span></h3>
+          <div class="toggles"><span class="tg">Read</span><span class="tg">Grep</span><span class="tg">Glob</span><span class="tg">Bash</span><span class="tg">Skill</span><span class="tg off">Write</span><span class="tg off">Edit</span><span class="tg off">NotebookEdit</span></div>
+          <ul class="plist"><li><b>Bash</b><span class="sub">runs the AWS command line and <code>kubectl</code>. What a command can do is bounded by the read-only role and the cluster's access entry, not by this list.</span></li><li><b>Not here</b><span class="sub">AWS's guide also lists tools of its hosted service: topology maps, traces, Trusted Advisor, claim checking and helpers for sub-tasks. 1ops provides none of them; how the review runs without them is not yet tested.</span></li></ul></div>
+        <div class="attach ghost"><h3><svg class="gl" aria-hidden="true"><use href="#g-undo"/></svg> Memory store<span class="where w-none">not used</span></h3>
+          <ul class="plist"><li class="empty"><b>none</b><span class="sub">1ops has no memories; a step that needs one is skipped and the review says so</span></li></ul></div>
+        <div class="attach ghost"><h3><svg class="gl" aria-hidden="true"><use href="#g-lock"/></svg> Vaults<span class="where w-none">not used</span></h3>
+          <ul class="plist"><li class="empty"><b>none</b><span class="sub">no key is stored; the read-only sign-in stays with the tenant</span></li></ul></div>
+      </div>
+    </div>
+
+    <div class="s-b3 node key">
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-medal"/></svg></span><h2>Outcome</h2><span class="node-meta">definition of done</span></div>
+      <div class="node-body" data-slot="Outcome.groups">
+        <div class="og">The review, as AWS's instructions define it</div>
+        <ol class="oc">
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>One summary</b></span><span class="cd">with the action plan and the coverage line</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>One report per area graded</b></span><span class="cd">every check listed once, with verdict and evidence</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>Every failure</b></span><span class="cd">ordered steps, a way to confirm the fix, a documentation link</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>Not assessed</b></span><span class="cd">listed with the exact reason, never dropped</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>Cut short</b></span><span class="cd">says which areas were skipped and why</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-x"/></svg></span><span class="cn"><b>Never</b></span><span class="cd">changes the cluster or reads a Secret value</span></li>
+        </ol>
+        <div class="cfoot" data-slot="Outcome.method"><span class="cf-i"><svg class="gl" aria-hidden="true"><use href="#g-medal"/></svg></span><span>Pass mark: not yet set. First measure: one read-only review of one real cluster, with a sample of its verdicts compared line by line with the cluster's own record.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── evidence for reviewers: one closed fold ── -->
+  <details class="appendix">
+    <summary>Evidence for reviewers · how it is graded and the latest runs</summary>
+    <p class="report-link" data-slot="Proof.report">No status page or graded run is kept for this review in 1ops yet. State, read 2026-12-07: strict validation of the plugin passed (<code>tmp/1ops/validate.log</code>, "Validation passed"); it shows the files are well formed, not that the review works. Copy check: <code>drift: ok (0 compared)</code>, so it compared nothing. The plugin folder is not committed to git and is not in <code>marketplace.json</code>.</p>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><h2>Evals</h2><span class="lane-meta" data-slot="Proof.count">0 cases for this review · 27 AWS's own cases for its skill, not run here</span></div>
+      <div class="lane-body">
+        <div class="lastgrade" data-slot="Proof.grade"><div class="lg-k">latest grade</div><div class="lg-v">not yet</div><div class="lg-s">No eval exists for this review in 1ops. AWS's skill folder holds 27 recorded test cases (<code>library/skills/aws-eks-operations-review/evals/evals.json</code>) and 14 trigger queries (<code>eval_queries.json</code>); none was run here and no score is claimed for them.</div></div>
+        <div class="overflow"><table>
+          <thead><tr><th>Case</th><th>Brief</th><th>Known-good answer</th><th>Verified by</th><th>Last verdict</th></tr></thead>
+          <tbody data-slot="Proof.evals"><tr><td class="mono">not yet</td><td>one read-only review of one real Amazon EKS cluster</td><td>the cluster's own record, compared line by line with a sample of the verdicts</td><td>not yet</td><td><span class="tag">not yet</span></td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg></span><h2>Sessions · run log</h2><span class="lane-meta">newest run per case</span></div>
+      <div class="lane-body"><div class="overflow"><table>
+        <thead><tr><th>When</th><th>Case</th><th>Session</th><th>Agent version</th><th>Verdict</th><th>Note</th></tr></thead>
+        <tbody data-slot="Proof.runs"><tr><td>not yet</td><td class="mono">not yet</td><td class="mono">not yet</td><td>not yet</td><td><span class="tag">not yet</span></td><td class="sub">No run on a real account yet: the read-only AWS sign-in is signed out. Running cost not yet measured.</td></tr></tbody>
+      </table></div></div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-road"/></svg></span><h2>What comes next</h2><span class="lane-meta">the version rail</span></div>
+      <div class="lane-body">
+        <div class="rail" data-slot="Next.rail">
+          <div class="ver now"><div class="ver-tag">now</div><div class="ver-what">On, reading only, started by a person; AWS's instructions (1.0.0) and skill (1.10.0) unchanged</div><div class="ver-why">No real case yet. Not available outside AWS's hosted service: schedules, the artifacts page, memories, updating an earlier report in place, and the hosted tools and sub-task helpers AWS's instructions call on.</div><div class="ver-how">plugin 0.1.0, strict validation passed</div></div>
+          <div class="ver"><div class="ver-tag">next</div><div class="ver-what">The first real case: one read-only review of one real, non-production cluster</div><div class="ver-why">It gives the first measured result and running cost, and shows how much of the review is assessed with the tools 1ops has and the access the cluster grants</div><div class="ver-how">the Head of Platform approves the read-only sign-in and the cluster access entry; a sample of verdicts is compared line by line with the cluster's own record</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><h2>Where each statement comes from</h2><span class="lane-meta">read 2026-12-07</span></div>
+      <div class="lane-body"><div class="overflow"><table>
+        <thead><tr><th>Statement</th><th>Source</th></tr></thead>
+        <tbody data-slot="Proof.sources">
+          <tr><td>One cluster per run, named in the request; the steps; the summary and per-area reports; evidence rules; the completeness check; what a finding contains; cut-short runs declared</td><td class="mono">agents/aws-eks-operations-review.md · library/custom-agents/aws-eks-operations-review/SYSTEM_PROMPT.md (same text)</td></tr>
+          <tr><td>Reading tools only; Write, Edit and NotebookEdit removed; kubectl reading verbs; changes written out for a person</td><td class="mono">agents/aws-eks-operations-review.md (tools, disallowedTools, the 1ops note)</td></tr>
+          <tr><td>On, reads, one skill, no approving role recorded; needs AWS and kubectl</td><td class="mono">switch.json (helper and skill aws-eks-operations-review) · SKILLS.md</td></tr>
+          <tr><td>When to use it and when not; nine areas; 49 discovery areas and 288 core checks; one area only; upgrade, Windows, hybrid and GPU checks; stop rules; seven-day signals; Secret values never fetched</td><td class="mono">library/skills/aws-eks-operations-review/SKILL.md</td></tr>
+          <tr><td>Sample code note; what changed since an earlier report; comparing supplied reports; access entry and policy choice</td><td class="mono">library/skills/aws-eks-operations-review/README.md</td></tr>
+          <tr><td>The sample request; cluster access as the most common cause of an unassessed review; IAM reads; metrics and logs outside CloudWatch; the hosted tools and memory stores; schedules in AWS's own service</td><td class="mono">library/custom-agents/aws-eks-operations-review/README.md</td></tr>
+          <tr><td>Read-only role, no connector servers, every partner connector off</td><td class="mono">CONNECTORS.md · .mcp.json</td></tr>
+          <tr><td>Reports in the reply; no schedules, memories, approval cards or artifacts page</td><td class="mono">README.md · UPSTREAM.md ("What 1ops changed")</td></tr>
+          <tr><td>Owner, domain, approver, price</td><td>the owner's answers for this page</td></tr>
+          <tr><td>Which identity holds the cluster access entry in a team's own workspace</td><td>open: AWS's guide grants it to its hosted service's role; no 1ops file names the identity <code>kubectl</code> signs in with here</td></tr>
+          <tr><td>How the review runs without AWS's hosted tools and sub-task helpers</td><td>open: AWS's instructions hand discovery, grading and the completeness check to helpers; the tools this review has in 1ops include none for starting one, and no run has shown the result</td></tr>
+          <tr><td>Whether the tenant's read-only role covers every AWS read the review makes, log queries included</td><td>open: not yet checked on a real account</td></tr>
+        </tbody>
+      </table></div></div>
+    </div>
+  </details>
+  <footer class="brand-foot"><span data-slot="Brand.legal">Built from AWS's open-source Tools for AWS Ops Agent (Apache-2.0). Not an AWS product; not affiliated with or endorsed by AWS.</span><span>made with 1xops</span></footer>
+  <!-- source of truth for builders: the agent's own files and the plugin's on/off record; kept in sync by /1xops:overview -->
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, buttons = document.querySelectorAll('[data-theme-choice]');
+    function show(choice) {
+      if (choice) root.dataset.theme = choice; else delete root.dataset.theme;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice)); });
+      try { choice ? localStorage.setItem('agent-overview-theme', choice) : localStorage.removeItem('agent-overview-theme'); } catch (e) {}
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.themeChoice); }); });
+    show(root.dataset.theme || '');
+
+    /* capabilities: a domain chip outlines its cards and dims the rest (nothing hidden); group by domain or by reader */
+    var grid = document.querySelector('.caps'), bar = document.querySelector('.cap-tools');
+    if (!grid) return;
+    var cards = [].slice.call(grid.querySelectorAll('.cap')), doms = document.querySelectorAll('.dom[data-domain]');
+    doms.forEach(function (d) { d.addEventListener('click', function () {
+      var on = d.getAttribute('aria-pressed') !== 'true';
+      doms.forEach(function (x) { x.setAttribute('aria-pressed', String(on && x === d)); });
+      cards.forEach(function (c) { c.classList.toggle('dim', on && c.dataset.domain !== d.dataset.domain); });
+    }); });
+    if (!bar) return;
+    function render(group) {
+      grid.querySelectorAll('.cap-group').forEach(function (h) { h.remove(); });
+      if (group !== 'reader') { cards.forEach(function (c) { grid.appendChild(c); }); return; }
+      var keys = [], by = {};
+      cards.forEach(function (c) {
+        var rd = c.querySelector('.who .rd'), k = rd ? rd.textContent.trim() : '';
+        if (!by[k]) { by[k] = { rd: rd, cs: [] }; keys.push(k); }
+        by[k].cs.push(c);
+      });
+      keys.forEach(function (k) {
+        var h = document.createElement('p'); h.className = 'cap-group';
+        if (by[k].rd) h.appendChild(by[k].rd.cloneNode(true));
+        h.appendChild(document.createTextNode(' · ' + by[k].cs.length));
+        grid.appendChild(h); by[k].cs.forEach(function (c) { grid.appendChild(c); });
+      });
+    }
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-group]'); if (!b) return;
+      bar.querySelectorAll('button[data-group]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render(b.dataset.group);
+    });
+    bar.hidden = false;
+  })();
+</script>
+</body>
+</html>
