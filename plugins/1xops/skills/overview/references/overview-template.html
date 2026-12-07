@@ -3,7 +3,7 @@
 <html lang="en" data-slot="Brand.colours">
 <head>
 <meta charset="utf-8">
-<!-- Plugin overview template from 1xops /1xops:overview. Copyright 2026 Nhat-Thanh Nguyen (nnthanh101@gmail.com), OceanSoft.io.
+<!-- Plugin board page from 1xops /1xops:overview. Copyright 2026 Nhat-Thanh Nguyen (nnthanh101@gmail.com), OceanSoft.io.
      Apache-2.0; design derived from 1xOps/managed-agents and Anthropic's reference skill (see UPSTREAM.md). -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -17,10 +17,12 @@
 </head>
 <body>
 <!-- Every fact on this page comes from plugin.xlsx (sheet · column named in each data-slot) or a plugin file.
-     A slot with no source says "not yet" or "open"; never a guess. Edit slots in place; never rewrite the page. -->
+     A slot with no source says "not yet" or "open"; never a guess. Edit slots in place; never rewrite the page.
+     Order: the business case and the decision first, then how it works (visible), then where it runs, who approves and
+     what comes next. Evidence for reviewers is the one closed section at the end. -->
 <div class="wrap">
 
-  <!-- ── top bar: identity, state, four stat cells ── -->
+  <!-- ── 1 · identity, state, four stat cells ── -->
   <div class="topbar">
     <div class="ident">
       <div class="sigil brand-mark" data-slot="Brand.logo"><img src="assets/logo.png" alt="" onerror="this.replaceWith('🧩')"></div>
@@ -29,6 +31,8 @@
           <h1 data-slot="Plugin.name">[Plugin name]</h1>
           <!-- state: PLANNED · BUILT · VALIDATED · PROVEN · LISTED; .live from VALIDATED on; title = the one-line reason -->
           <span class="statepill planned" data-slot="Plugin.state" title="[one-line reason]"><span class="led planned"></span>[STATE]</span>
+          <!-- copy check in plain words; .chip.never with the count when a shared rule has a copy; delete the chip when the check compared nothing -->
+          <span class="chip good" data-slot="Plugin.copies">[rules kept in one place · n copied rules]</span>
         </div>
         <div class="byline"><span class="brand-name" data-slot="Brand.name">[Display name]</span> · <span data-slot="Job.owner">[Owner role]</span> · <span data-slot="Job.domain">[Business domain]</span> · updated <span data-slot="Plugin.updated">[date]</span></div>
       </div>
@@ -40,181 +44,57 @@
     </div>
     <div class="stats">
       <div class="stat"><div class="stat-k">Version</div><div class="stat-v" data-slot="Plugin.version">[version]</div></div>
-      <div class="stat"><div class="stat-k">Proven in</div><div class="stat-v" data-slot="Plugin.surfaces">[n of 4 places] <span class="dim">· [not yet]</span></div></div>
-      <div class="stat"><div class="stat-k">Changes your systems</div><div class="stat-v" data-slot="Access.count_change">[no · after a named yes]</div></div>
-      <div class="stat"><div class="stat-k">Status</div><div class="stat-v" data-slot="Plugin.listed">[in use · ready to review · draft]</div></div>
+      <div class="stat"><div class="stat-k">Runs in</div><div class="stat-v" data-slot="Plugin.surfaces">[where it is proven]</div></div>
+      <div class="stat"><div class="stat-k">Can change things</div><div class="stat-v" data-slot="Access.count_change">[0 · n after a yes · n open]</div></div>
+      <div class="stat"><div class="stat-k">Shipped</div><div class="stat-v" data-slot="Plugin.listed">[draft · ready to review · listed]</div></div>
     </div>
   </div>
 
-  <!-- reader bar: the key, and a view per reader that outlines its sections; nothing is hidden -->
-  <div class="reader" role="group" aria-label="Reader view">
-    <p class="reader-key"><b>Key</b> 🟢 proven on a real case · 🟡 built, not proven · 🔵 planned · <i>not yet measured</i> means no source holds it yet</p>
-    <div class="reader-views"><span class="reader-l">View for</span><button type="button" data-view="leadership" aria-pressed="false">Leadership</button><button type="button" data-view="finance" aria-pressed="false">Finance</button><button type="button" data-view="engineering" aria-pressed="false">Engineering</button><button type="button" data-view="data" aria-pressed="false">Data</button><button type="button" data-view="security" aria-pressed="false">Security</button><button type="button" data-view="all" aria-pressed="true">All</button></div>
-    <p class="reader-out" aria-live="polite">All sections, in page order.</p>
-  </div>
-
-  <!-- The page answers the board first, in plain words, then the people who run the job. How it is built (parts, tools,
-       agents) is for reviewers, in the closed section at the end. Never name the builder, a tool or a model above it. -->
+  <!-- ── 2 · the value: the reader's question answered in the owner's words, then what it never does ── -->
   <div class="value">
-    <p class="value-lede" data-slot="Job.value">[The outcome, in the owner's own words]</p>
-    <p class="value-sub" data-slot="Job.personas">[Who it serves, and the people who run it]</p>
-  </div>
-  <div class="owr" data-for="leadership finance">
-    <div class="owr-c"><div class="owr-k">Outcome</div><div class="owr-v" data-slot="Job.outcome">[the result, measurable, from the Job sheet]</div></div>
-    <div class="owr-c"><div class="owr-k">Win</div><div class="owr-v" data-slot="Job.win">[what the business gains when it works]</div></div>
-    <div class="owr-c risk"><div class="owr-k">Risk if not</div><div class="owr-v" data-slot="Job.risk">[what the business loses or risks without it]</div></div>
+    <p class="value-lede" data-slot="Job.value">[The question it answers and the outcome, in the owner's own words]</p>
+    <!-- where it fits: three chips from the Job sheet; "open" for a blank one -->
+    <div class="chips fit" data-slot="Job.fit"><span class="chip">[kind of job: helps one person · runs a whole process · part of what we sell]</span><span class="chip">[who uses it]</span><span class="chip human">[pilot measure, or "pilot measure: open"]</span></div>
+    <!-- the three questions every board asks, one line each: what is true today, then what is open -->
+    <p class="value-sub" data-slot="Access.summary"><b>Trust.</b> [What it reads, what it writes, and what it never does without a person]</p>
+    <p class="value-sub" data-slot="Plugin.fit"><b>Fit.</b> [Where it runs and what it connects to, in the buyer's words]</p>
+    <p class="value-sub" data-slot="Job.cost"><b>Goals.</b> [What it is for; what it costs to adopt and to run: the stated price or "free to use and change", the measured running cost or "not yet measured"; the measure a pilot is judged by]</p>
   </div>
 
-  <!-- ── what changes for the buyer (Job and Proof sheets): ONE row, only figures a sheet holds (measured or the owner's
-       own); never estimated, never converted. A figure with no source is not a tile: it goes into the one "Not proven
-       yet" line. Leave out a cell rather than show "not yet" in it; with no figure at all, leave out this whole block and
-       say the gap once in Proof.summary below. ── -->
-  <div data-for="leadership finance">
-  <p class="lane-label">What changes</p>
+  <!-- ── 3 · business case (Job and Proof sheets): baseline, target, measured; only figures a sheet holds, each with its
+       source. Never estimated, never converted. A figure with no source is not a tile; with no figure at all, leave out
+       the label and this block and say the gap once in Proof.summary below. ── -->
+  <p class="lane-label" data-slot="Job.case_label">Business case · [scope], real record</p>
   <div class="figures" data-slot="Job.case">
-    <div class="figure"><div class="figure-v">[today, owner's figure]</div><div class="figure-k">Today</div><div class="figure-src">[who said it]</div></div>
-    <div class="figure"><div class="figure-v">[with the plugin, measured]</div><div class="figure-k">With the plugin</div><div class="figure-src">[the run that measured it]</div></div>
+    <div class="figure"><div class="figure-v">[baseline] <span class="dim">[unit]</span></div><div class="figure-k">Baseline: [what was measured, and over what]</div><div class="figure-src">[source file or who said it]</div></div>
+    <div class="figure"><div class="figure-v">[target] <span class="dim">[unit]</span></div><div class="figure-k">Target, set by [role]</div><div class="figure-src">Job · target</div></div>
+    <div class="figure"><div class="figure-v">[measured]</div><div class="figure-k">Measured: [what the plugin produced on the real case]</div><div class="figure-src">[run id · file]</div></div>
   </div>
-  <div class="cfoot" data-slot="Proof.not_yet"><span class="cf-i">⏳</span><span>Not proven yet: [one line, every open figure together]</span></div>
-  </div>
-  <div class="lane decision" data-for="leadership finance">
+
+  <!-- ── 4 · the decision asked, who reviewed it, what is proven and what is not ── -->
+  <div class="lane decision">
     <div class="lane-head"><span class="node-icon">🧭</span><h2>Decision asked</h2><span class="lane-meta" data-slot="Job.reviewed">reviewed by: [role · date · not yet]</span></div>
     <div class="lane-body">
       <p class="value-proof" data-slot="Job.decision"><b>[The decision asked of the board]</b></p>
-      <div class="cfoot" data-slot="Proof.summary"><span class="cf-i">🎯</span><span>[What is proven, and what is not yet]</span></div>
+      <!-- pilot terms: one chip each; a term nobody gave says "open" and the role that settles it -->
+      <div class="chips" data-slot="Job.pilot_terms"><span class="chip">[team and job]</span><span class="chip">[owner · reviewer]</span><span class="chip">[length · rounds]</span><span class="chip">[spend limit]</span><span class="chip human">[who checks every result]</span></div>
+      <!-- two lines, each 40 words at most -->
+      <div class="cfoot" data-slot="Proof.proven"><span class="cf-i">🎯</span><span>Proven: [what, on which real case].</span></div>
+      <div class="cfoot" data-slot="Proof.not_yet"><span class="cf-i">⏳</span><span>Not yet: [every open item together].</span></div>
     </div>
   </div>
 
-  <!-- ── what's inside (Components sheet, plugin folder): every part, grouped Agents → Commands → Skills → Connectors, each
-       in one line: who it serves and what it does for them, in business words. No tool names, versions or licences here. ── -->
-  <div class="lane" data-for="leadership engineering finance data security">
-    <div class="lane-head"><span class="node-icon">🧩</span><h2>What's inside</h2><span class="lane-meta" data-slot="Components.count">[n] agents · [n] commands · [n] skills · [n] connectors</span></div>
-    <div class="lane-body"><div class="overflow">
-      <table>
-        <thead><tr><th>Part</th><th>Serves</th><th>What it does for them</th></tr></thead>
-        <tbody data-slot="Components.inside">
-          <tr><td colspan="3" class="og">Agents</td></tr>
-          <tr><td><b>[agent]</b></td><td>[role it helps]</td><td>[the outcome it gives, one line]</td></tr>
-          <tr><td colspan="3" class="og">Commands</td></tr>
-          <tr><td class="mono">[/plugin:command]</td><td>[who runs it]</td><td>[what they get]</td></tr>
-          <tr><td colspan="3" class="og">Skills</td></tr>
-          <tr><td><b>[skill]</b></td><td>[role]</td><td>[what it does for them]</td></tr>
-          <tr><td colspan="3" class="og">Connectors</td></tr>
-          <tr><td><b>[connector]</b></td><td>[role]</td><td>[what it lets the plugin read or do]</td></tr>
-        </tbody>
-      </table>
-    </div></div>
+  <!-- ── 4b · what you can build from: ONLY for a plugin that builds other plugins from a catalogue folder; otherwise delete
+       this label and block. Counts are the lines catalogue-count.sh printed, never from memory. ── -->
+  <p class="lane-label" data-slot="Catalogue.label">What you can build from · [n] plugins from [n] sources, counted [date]</p>
+  <div class="figures" data-slot="Catalogue.kinds">
+    <div class="figure"><div class="figure-v">[n] <span class="dim">skills</span></div><div class="figure-k">[What a skill does for the buyer: a way of doing one job, written down once]</div><div class="figure-src">in [n] plugins</div></div>
+    <div class="figure"><div class="figure-v">[n] <span class="dim">agents</span></div><div class="figure-k">[What an agent does for the buyer]</div><div class="figure-src">in [n] plugins</div></div>
+    <div class="figure"><div class="figure-v">[n] <span class="dim">connectors</span></div><div class="figure-k">[What a connector does for the buyer; each needs its own sign-in and review]</div><div class="figure-src">in [n] plugins</div></div>
   </div>
 
-  <!-- ── who decides what: the cards below only when a part can publish, spend or change records (an operations
-       plugin). Otherwise replace the cards with the one line in Roles.line. ── -->
-  <!-- ── who decides what (the role sheets): one card per role, so no one person makes every decision ── -->
-  <div data-for="leadership engineering security">
-  <p class="lane-label">Who decides what</p>
-  <p class="value-sub" data-slot="Roles.line">[only when nothing can publish, spend or change records: who approves, in one line]</p>
-  <div class="roles" data-slot="Roles.cards">
-    <div class="role">
-      <div class="role-h">[n] · Owns [what this role decides]</div>
-      <div class="role-d">[the decisions: e.g. thresholds, exclusions, savings assumptions, confidence]</div>
-      <div class="role-w">👤🤖 With [person role] · [agent, if one helps] · a person approves [what]</div>
-      <div class="role-m">Measured by [metric]: [value · not yet measured]</div>
-      <div class="role-n"><b>Next step</b> [action]. If not, [what the business risks].</div>
-      <div class="figure-src">[sheet] · reviewed by [name · not yet]</div>
-    </div>
-  </div>
-  </div>
-
-  <!-- ── does it work (Proof sheet, the spec's pass mark, 1xops doctor): one row per question, each with its evidence ── -->
-  <div class="lane" data-for="leadership engineering">
-    <div class="lane-head"><span class="node-icon">🎯</span><h2>Does it work</h2><span class="lane-meta" data-slot="Proof.count">[n] cases · [n] runs</span></div>
-    <div class="lane-body"><div class="overflow">
-      <table>
-        <thead><tr><th>Question</th><th>Answer</th><th>Evidence</th></tr></thead>
-        <tbody data-slot="Proof.board_rows">
-          <tr><td>Does it reproduce the last real run closely enough to use?</td><td><span class="tag">[yes · no · not yet]</span></td><td>[the pass mark and the case]</td></tr>
-          <tr><td>Where has it been proven?</td><td>[project folder 🟢 · desktop workspace 🟡 · chat 🟡 · hosted runs 🔵]</td><td>[the case per place]</td></tr>
-          <tr><td>Are its connections ready?</td><td><span class="tag">[ready · n need action]</span></td><td>[1xops doctor, date]</td></tr>
-          <tr><td>Is it built only from approved parts?</td><td><span class="tag">[yes · n open]</span></td><td>[the approved list it was checked against]</td></tr>
-          <tr><td>Can another person run it the same way?</td><td><span class="tag">[yes · not yet]</span></td><td>[a second run by someone else, or not yet]</td></tr>
-        </tbody>
-      </table>
-    </div></div>
-  </div>
-
-  <!-- ── what data it uses (Integrations sheet): sources, scope, period, the standard it is read in, where results go and stay ── -->
-  <div class="lane" data-for="data security engineering">
-    <div class="lane-head"><span class="node-icon">🗂️</span><h2>What data it uses</h2><span class="lane-meta">Integrations sheet</span></div>
-    <div class="lane-body"><div class="overflow">
-      <table>
-        <thead><tr><th>Source</th><th>What it reads</th><th>Scope</th><th>Period</th><th>Standard</th><th>Results go to</th><th>Data stays in</th></tr></thead>
-        <tbody data-slot="Integrations.data">
-          <tr><td><b>[source]</b></td><td>[what it reads]</td><td>[accounts, masked]</td><td>[time range]</td><td>[format or standard · none]</td><td>[destination]</td><td>[folder, region or tenant]</td></tr>
-        </tbody>
-      </table>
-    </div></div>
-  </div>
-
-  <!-- ── who can access what (Access and Integrations sheets): people sign in as themselves; the service reads as its own identity ── -->
-  <div class="lane" data-for="security data">
-    <div class="lane-head"><span class="node-icon">🔐</span><h2>Who can access what</h2><span class="lane-meta">Access sheet</span></div>
-    <div class="lane-body"><div class="overflow">
-      <table>
-        <thead><tr><th>Connector</th><th>Used for</th><th>People sign in</th><th>Assistant signs in as</th><th>Ready now</th><th>Reads or changes</th><th>Available</th></tr></thead>
-        <tbody data-slot="Integrations.signins">
-          <!-- People sign in: the status symbol as CONNECTORS.md writes it (✅ 🔑 🛠️ ⏳ ➖), then how. Ready now: 1xops doctor's word; "can change things" is .tag.fail -->
-          <tr><td><b>[connector]</b></td><td>[source it reads]</td><td>[symbol] [how people sign in]</td><td>[read-only role or scope]</td><td><span class="tag">[ready · check · signed out · missing]</span></td><td><span class="tag">[reads · changes after a yes]</span></td><td>[now · planned]</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="cfoot" data-slot="Access.revoke"><span class="cf-i">🔐</span><span>[How access is withdrawn, and where each run records which identity read which account]</span></div>
-    </div>
-    <div class="lane-body"><p class="og">approvals</p></div>
-    <div class="lane-body"><div class="overflow">
-      <table>
-        <thead><tr><th>Operation</th><th>Permission</th><th>Approver</th><th>Where it lands</th><th>Enforced by</th></tr></thead>
-        <tbody data-slot="Access.rows">
-          <!-- Enforced by: ask rule · tools list · host prompt · identity · written only (written only is shown as .tag.warn) -->
-          <tr><td>[operation]</td><td><span class="tag">[read · draft · after a yes · never]</span></td><td>[approver]</td><td>[destination]</td><td><span class="tag">[how the yes is enforced]</span></td></tr>
-        </tbody>
-      </table>
-    </div></div>
-  </div>
-
-  <!-- ── evals and runs (Proof sheet) ── -->
-  <div class="lane" data-for="engineering finance">
-    <div class="lane-head"><span class="node-icon">🧪</span><h2>Results on real cases</h2><span class="lane-meta" data-slot="Proof.count">[n] cases · [n] runs</span></div>
-    <div class="lane-body"><div class="overflow">
-      <table>
-        <thead><tr><th>Case</th><th>Input</th><th>Known-good answer</th><th>Verdict</th></tr></thead>
-        <tbody data-slot="Proof.evals">
-          <tr><td class="mono">case-01</td><td>[real input, redacted]</td><td>[known-good answer]</td><td><span class="tag">not run</span></td></tr>
-        </tbody>
-      </table>
-    </div></div>
-  </div>
-
-  <!-- ── version rail (Next sheet) and open questions ── -->
-  <div class="lane" data-for="leadership engineering">
-    <div class="lane-head"><span class="node-icon">🧭</span><h2>Next versions</h2><span class="lane-meta">open: <span data-slot="Next.open_count">[n]</span></span></div>
-    <div class="lane-body">
-      <div class="rail" data-slot="Next.rail">
-        <div class="ver now"><div class="ver-tag">v0 · now</div><div class="ver-what">[what]</div><div class="ver-why">[why not more yet]</div><div class="ver-how">[how]</div></div>
-      </div>
-      <div class="cfoot" data-slot="Next.open"><span class="cf-i">❓</span><span>Open: [questions, each with its role]</span></div>
-    </div>
-  </div>
-  <!-- ── how it is built: for reviewers (the parts, what each can use, the team of agents). Closed by default; left out of print ── -->
-  <details class="appendix" data-for="engineering security">
-    <summary>How it is built · for reviewers</summary>
-  <!-- ── schema: how it starts → what it does → what it hands over; then the parts | the proof ── -->
-  <!-- ── evidence behind the claims: one note per figure or claim above, naming its source and date ── -->
-  <div class="lane evidence" data-for="engineering security">
-    <div class="lane-head"><span class="node-icon">🧾</span><h2>Evidence behind the claims</h2><span class="lane-meta" data-slot="Proof.evidence_date">re-read [date]</span></div>
-    <div class="lane-body" data-slot="Proof.evidence">
-      <details><summary>[claim, as it appears above]</summary><p>[source file or command, and its date; or: not yet measured, because no source holds it]</p></details>
-    </div>
-  </div>
-  <p class="lane-label">How it works</p>
+  <!-- ── 5 · how it works, visible: how it starts → what it does → what it hands over; then the parts | the proof ── -->
+  <p class="lane-label">How it works · for the CTO</p>
   <div class="schema3">
     <p class="col-title s-t1">Starts</p>
     <p class="col-title s-t2">Plugin</p>
@@ -225,7 +105,7 @@
       <div class="node-body">
         <!-- one .mode per way it starts (Components sheet: kind = command | skill | hook) -->
         <div class="mode">
-          <div class="mode-h">💬 Command <span class="chip good">v0</span></div>
+          <div class="mode-h">💬 Command <span class="chip good">[version]</span></div>
           <dl class="kv">
             <dt>runs</dt><dd><code data-slot="Components.trigger">/[plugin]:[command]</code></dd>
             <dt>when</dt><dd data-slot="Job.trigger">[trigger and frequency]</dd>
@@ -242,7 +122,7 @@
           <div class="field"><div class="field-k">What it does</div>
             <p class="job" data-slot="Job.description">[What it does, from the Job sheet]</p></div>
           <div class="field"><div class="field-k">How · Business rules sheet</div>
-            <div class="steps" data-slot="Rules.steps"><span class="chip">[stage]</span><span class="chip">[stage]</span></div></div>
+            <div class="steps" data-slot="Rules.steps"><span class="chip">[stage]</span><span class="chip">[stage]</span><span class="chip">a person decides</span></div></div>
           <div class="field"><div class="field-k">Never · Access sheet</div>
             <div class="chips" data-slot="Access.never"><span class="chip never">[never]</span></div></div>
           <p class="note proof" data-slot="Access.stop"><b>[Where it stops.]</b> [Who decides what leaves.]</p>
@@ -252,11 +132,9 @@
 
     <div class="s-e env-band">
       <div class="node-foot env-foot">
-        <div class="env-l"><span class="env-k">runs</span><span data-slot="Plugin.host">[where it runs]</span></div>
+        <div class="env-l"><span class="env-k">runs</span><span data-slot="Plugin.host">[where it runs, and where run output stays]</span></div>
         <div class="env-l"><span class="env-k">reads</span><span data-slot="Integrations.reads">[sources]</span></div>
         <div class="env-l"><span class="env-k">identity</span><span data-slot="Integrations.identity">[identity, checked by 1xops doctor]</span></div>
-        <!-- places: 🟢 proven there · 🟡 built, not proven · 🔵 planned -->
-        <div class="env-l wide"><span class="env-k">places</span><span data-slot="Plugin.places">[project folder 🟢 · desktop workspace 🟡 · chat 🟡 · hosted runs 🔵]</span></div>
       </div>
     </div>
     <div class="joint s-j2" aria-hidden="true"><span class="pulse"></span></div>
@@ -264,16 +142,17 @@
     <div class="s-a3 node">
       <div class="node-head"><span class="node-icon">📤</span><h2>Deliverables</h2></div>
       <div class="node-body" data-slot="Job.deliverables">
-        <div class="dl"><span class="dl-i">📄</span><div class="dl-b"><div class="dl-h"><b>[Deliverable]</b><span class="dests"><span class="dest">[format]</span></span></div><div class="dl-s">for [role]</div></div></div>
+        <div class="dl"><span class="dl-i">📄</span><div class="dl-b"><div class="dl-h"><b>[Deliverable]</b><span class="dests"><span class="dest">[format]</span></span></div><div class="dl-s">[what it says] · [role who uses it]</div></div></div>
       </div>
     </div>
 
-    <!-- six component cards (Components sheet). An unused kind is .attach.ghost. Anything that can change things gets .chip.change and its approver. -->
+    <!-- six component cards (Components sheet). An unused kind is .attach.ghost. Light per part: 🟢 proven · 🟡 built · 🔵 planned.
+         Anything that can change things gets .chip.change and its approver. -->
     <div class="s-b2">
       <div class="attach-grid">
         <div class="attach">
-          <h3>📄 Skills<span class="where w-box">in the assistant</span></h3>
-          <ul class="plist stack" data-slot="Components.skills"><li><span class="lgs"></span><b>[skill]</b><span class="sub">[what it may change]</span></li></ul>
+          <h3>📄 Skills<span class="where w-box">[n]</span></h3>
+          <ul class="plist stack" data-slot="Components.skills"><li><span class="lgs">🟡</span><b>[skill]</b><span class="sub">[what it does · read · draft]</span></li></ul>
           <div class="cfoot"><span class="cf-i">🧪</span><span>Replay the evals before a new version ships</span></div>
         </div>
         <div class="attach ghost">
@@ -281,9 +160,9 @@
           <ul class="plist stack" data-slot="Components.commands"><li class="empty"><span class="lgs"></span><b>not used</b></li></ul>
         </div>
         <div class="attach">
-          <h3>🔌 Connectors<span class="where w-plat">sign in in the host</span></h3>
+          <h3>🔌 Connectors<span class="where w-plat">[how they sign in]</span></h3>
           <ul class="plist stack" data-slot="Integrations.connectors">
-            <li><span class="lgs"></span><b>[connector]</b><span class="sub">[read · draft · after a yes] <span class="chip change">approver: [role]</span></span></li>
+            <li><span class="lgs">🟡</span><b>[connector]</b><span class="sub">[read · draft · after a yes] <span class="chip change">approver: [role]</span></span></li>
           </ul>
           <div class="cfoot"><span class="cf-i">✋</span><span>Every write waits for a person</span></div>
         </div>
@@ -297,61 +176,178 @@
         </div>
         <div class="attach">
           <h3>🧭 Origin<span class="where w-box">licence kept</span></h3>
-          <ul class="plist stack" data-slot="Origin.parts"><li><span class="lgs"></span><b>[part]</b><span class="sub">[origin · pinned commit · licence]</span></li></ul>
+          <ul class="plist stack" data-slot="Origin.parts"><li><span class="lgs"></span><b>[part]</b><span class="sub">[origin · pinned commit · licence] → [what it became]</span></li></ul>
           <div class="cfoot"><span class="cf-i">📜</span><span>Copied parts keep their licence, NOTICE line and pinned commit</span></div>
         </div>
       </div>
       <p class="lights-legend" aria-label="Status lights"><span>🟢 proven on a real case</span><span>🟡 built, not proven</span><span>🔵 planned</span></p>
     </div>
 
-    <!-- proof: the spec's pass mark as checks (Proof sheet), each pass / fail / not run -->
+    <!-- proof: readiness from 1xops doctor, then the spec's pass mark as checks (Proof sheet), each pass / fail / not run -->
     <div class="s-b3 node key">
       <div class="node-head"><span class="node-icon">🎯</span><h2>Proof</h2><span class="node-meta">pass mark</span></div>
       <div class="node-body">
         <div class="og">ready</div>
         <div data-slot="Readiness.rows">
-          <div class="ready-row"><span aria-hidden="true">🟡</span><div><b>[check]</b><div class="fix">[exact fix from 1xops doctor]</div></div></div>
+          <div class="ready-row"><span aria-hidden="true">🟡</span><div><b>[sign-in or connector]</b><div class="fix">[1xops doctor's word, or the exact fix]</div></div></div>
         </div>
         <div class="og">checks</div>
         <ol class="oc" data-slot="Proof.checks">
-          <li><span class="ci">✅</span><span class="cn"><b>Strict validation</b><span class="st">[passed · failed · not run]</span></span><span class="cd">claude plugin validate --strict</span></li>
-          <li class="key"><span class="ci">🎯</span><span class="cn"><b>Pass mark</b><span class="st">not run</span></span><span class="cd">[pass mark from the spec]</span></li>
+          <li><span class="ci">✅</span><span class="cn"><b>Strict validation</b><span class="st">[passed · failed · not run]</span></span><span class="cd">claude plugin validate --strict · [date]</span></li>
+          <li><span class="ci">✅</span><span class="cn"><b>Copy check</b><span class="st">[the check's last line, as printed]</span></span><span class="cd">plugin/scripts/drift-check.sh · [date]</span></li>
+          <li class="key"><span class="ci">🎯</span><span class="cn"><b>Pass mark</b><span class="st">[n of m · not run]</span></span><span class="cd">[pass mark from the spec, on which real case, runs each]</span></li>
         </ol>
         <div class="cfoot"><span class="cf-i">🧾</span><span>Proof comes from a real case, never made-up data</span></div>
       </div>
     </div>
   </div>
 
-  <!-- ── what each part can use (Components sheet, filled from the plugin folder): built-in tools, connectors, the plugin's own tools ── -->
+  <!-- ── 6 · architecture: one picture of the data flow, for the head of architecture. Inline SVG, currentColor only, with
+       a <title> and <desc>. Keep the lane only when the plugin has more than one moving part (a script, a record, an
+       agent); otherwise delete it. ── -->
+  <p class="lane-label">Architecture · for the head of architecture</p>
   <div class="lane">
-    <div class="lane-head"><span class="node-icon">🧰</span><h2>What each part can use</h2><span class="lane-meta">Components sheet · from the plugin folder</span></div>
+    <div class="lane-head"><span class="node-icon">🗺️</span><h2 data-slot="Arch.title">[From the input to the decision that is kept]</h2><span class="lane-meta" data-slot="Arch.record">[design record · not yet]</span></div>
+    <div class="lane-body">
+      <div class="overflow">
+        <svg viewBox="0 0 960 220" role="img" aria-labelledby="arch-t arch-d" style="display:block;min-width:720px;width:100%;height:auto;color:var(--ink);font-family:var(--sans)">
+          <title id="arch-t">[Plugin name] data flow</title>
+          <desc id="arch-d">[One sentence per step: what is read, what decides, what is handed over, who decides.]</desc>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor" opacity=".55"/></marker></defs>
+          <g fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.2">
+            <rect x="8" y="46" width="208" height="150" rx="10"/><rect x="250" y="46" width="208" height="150" rx="10"/><rect x="492" y="46" width="208" height="150" rx="10"/><rect x="734" y="46" width="208" height="150" rx="10"/>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#ah)"><path d="M216 121H248"/><path d="M458 121H490"/><path d="M700 121H732"/></g>
+          <g fill="currentColor" font-size="11" opacity=".6" style="font-family:var(--mono);letter-spacing:.06em"><text x="8" y="32">1 · READ</text><text x="250" y="32">2 · DECIDE BY RULE</text><text x="492" y="32">3 · REPORT AND DRAFT</text><text x="734" y="32">4 · A PERSON</text></g>
+          <g fill="currentColor" font-size="14" font-weight="600"><text x="22" y="72">[sources]</text><text x="264" y="72">[rules or script]</text><text x="506" y="72">[assistant]</text><text x="748" y="72">Decides</text></g>
+          <g fill="currentColor" font-size="12" opacity=".8"><text x="22" y="96">[what is read]</text><text x="264" y="96">[what it counts]</text><text x="506" y="96">[what it drafts]</text><text x="748" y="96">[what the person does]</text></g>
+          <g font-size="11" style="font-family:var(--mono);fill:var(--live-bright)"><text x="22" y="184">read-only identity</text><text x="506" y="184">drafts stay local</text></g>
+        </svg>
+      </div>
+      <div class="cfoot" data-slot="Arch.note"><span class="cf-i">🧱</span><span>[What the product holds and what each customer or tenant holds; what adding one changes]</span></div>
+    </div>
+  </div>
+
+  <!-- ── 7 · where it runs: one row per place; 🟢 only when a case passed there ── -->
+  <div class="lane">
+    <div class="lane-head"><span class="node-icon">🖥️</span><h2>Where it runs</h2><span class="lane-meta">one plugin, four places · state on [date]</span></div>
     <div class="lane-body"><div class="overflow">
       <table>
-        <thead><tr><th>Part</th><th>Does</th><th>Gives you</th><th>Built-in tools</th><th>Connectors</th><th>Own tools</th><th>Can change</th><th>Approved by</th></tr></thead>
-        <tbody data-slot="Components.tools">
-          <!-- an agent with no tools list inherits every tool: "every tool" as .tag.fail. A skill or command without allowed-tools: "any tool, the host asks" (plain); .tag.fail when allowed-tools lets a change run without asking -->
-          <tr><td><b>[part]</b><div class="dim">[skill · command · agent · hook]</div></td><td>[what it does]</td><td>[what it gives the owner]</td><td><code>[Read, Grep]</code></td><td>[connector · none]</td><td>[script · none]</td><td><span class="tag">[nothing · after a yes]</span></td><td>[role · open]</td></tr>
+        <thead><tr><th>Place</th><th>What runs there</th><th>Sign-in and record</th><th>State</th></tr></thead>
+        <tbody data-slot="Plugin.surfaces_rows">
+          <tr><td>Claude Code, project folder</td><td>[commands, scripts]</td><td>[sign-ins; where the record is kept]</td><td><span class="tag">[proven · built · not yet]</span></td></tr>
+          <tr><td>Chat and desktop, no shell</td><td>[skills on pasted or uploaded input]</td><td>[no sign-in; the person supplies the input]</td><td><span class="tag">[proven · built · not yet]</span></td></tr>
+          <tr><td>Hosted agent</td><td>[agent and skills in a managed sandbox]</td><td>[read-only roles; record mounted read-only]</td><td><span class="tag">[proven · built · not yet]</span></td></tr>
         </tbody>
       </table>
     </div></div>
   </div>
 
-  <!-- ── team of agents: keep this lane only when the plugin has agents; otherwise delete it ── -->
+  <!-- ── 8 · who approves what (Access sheet): read · draft · after a yes · never; and how each yes is enforced ── -->
   <div class="lane">
-    <div class="lane-head"><span class="node-icon">🤝</span><h2>Team of agents</h2><span class="lane-meta">who hands work to whom</span></div>
-    <div class="lane-body">
-      <div class="steps" data-slot="Components.team"><span class="chip">[lead: the command]</span><span class="chip">[agent]</span><span class="chip">[agent]</span><span class="chip human">[the person who decides]</span></div>
-      <div class="overflow"><table>
-        <thead><tr><th>Agent</th><th>Its job</th><th>Hands work to</th><th>Tools</th><th>Results rejected</th><th>Model cost per run</th></tr></thead>
-        <tbody data-slot="Components.agents_rows">
-          <tr><td><b>[agent]</b></td><td>[job]</td><td>[agent · nobody]</td><td><code>[tools]</code></td><td>[n of m · not yet]</td><td>[amount · not yet]</td></tr>
+    <div class="lane-head"><span class="node-icon">✋</span><h2>Who approves what</h2><span class="lane-meta">Access sheet · [approver role]</span></div>
+    <div class="lane-body"><div class="overflow">
+      <table>
+        <thead><tr><th>Operation</th><th>Permission</th><th>Approver</th><th>Where it lands</th><th>Enforced by</th></tr></thead>
+        <tbody data-slot="Access.rows">
+          <!-- Permission: read .good · draft plain · after a yes .warn · never .fail. Enforced by: ask rule · an agent's tools list · host prompt, while the permission mode asks · identity · written only (.tag.warn). A skill's allowed-tools is not enforcement -->
+          <tr><td>[operation]</td><td><span class="tag">[read · draft · after a yes · never]</span></td><td>[approver · —]</td><td>[destination · —]</td><td><span class="tag">[how the yes is enforced]</span></td></tr>
         </tbody>
-      </table></div>
-      <div class="cfoot" data-slot="Components.team_settings"><span class="cf-i">⚙️</span><span>Runs of many helpers: [off · on, and why]. Advisor: [none · where it applies, not proven]</span></div>
+      </table>
+    </div></div>
+  </div>
+
+  <!-- ── 9 · version rail (Next sheet) and open questions, each with the role that answers it ── -->
+  <div class="lane">
+    <div class="lane-head"><span class="node-icon">🧭</span><h2>Next versions</h2><span class="lane-meta">open: <span data-slot="Next.open_count">[n]</span></span></div>
+    <div class="lane-body">
+      <div class="rail" data-slot="Next.rail">
+        <div class="ver now"><div class="ver-tag">[version] · now</div><div class="ver-what">[what]</div><div class="ver-why">[why not more yet]</div><div class="ver-how">[how]</div></div>
+        <div class="ver"><div class="ver-tag">[next version]</div><div class="ver-what">[what]</div><div class="ver-why">[what it waits for]</div><div class="ver-how">[how]</div></div>
+      </div>
+      <div class="cfoot" data-slot="Next.open"><span class="cf-i">❓</span><span>Open: [question (role)] · [question (role)]</span></div>
     </div>
   </div>
 
+  <!-- ── 10 · evidence for reviewers: closed by default, left out of print ── -->
+  <details class="appendix">
+    <summary>Evidence for reviewers <span>· evals, runs, data, access and what each part can use</span></summary>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon">🧪</span><h2>Evals and runs</h2><span class="lane-meta" data-slot="Proof.count">[n] replay cases · [n] runs</span></div>
+      <div class="lane-body"><div class="overflow">
+        <table>
+          <thead><tr><th>Case</th><th>Input</th><th>Known-good answer</th><th>Verdict</th></tr></thead>
+          <tbody data-slot="Proof.evals">
+            <tr><td class="mono">case-01</td><td>[real input, redacted]</td><td>[known-good answer]</td><td><span class="tag">not run</span></td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <!-- one note per figure or claim above, naming its source and date -->
+    <div class="lane evidence">
+      <div class="lane-head"><span class="node-icon">🧾</span><h2>Evidence behind the claims</h2><span class="lane-meta" data-slot="Proof.evidence_date">re-read [date]</span></div>
+      <div class="lane-body" data-slot="Proof.evidence">
+        <details><summary>[claim, as it appears above]</summary><p>[source file or command, and its date; or: not yet measured, because no source holds it]</p></details>
+      </div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon">🗂️</span><h2>What data it uses</h2><span class="lane-meta">Integrations sheet</span></div>
+      <div class="lane-body"><div class="overflow">
+        <table>
+          <thead><tr><th>Source</th><th>What it reads</th><th>Scope</th><th>Period</th><th>Standard</th><th>Results go to</th><th>Data stays in</th></tr></thead>
+          <tbody data-slot="Integrations.data">
+            <tr><td><b>[source]</b></td><td>[what it reads]</td><td>[accounts, masked]</td><td>[time range]</td><td>[format or standard · none]</td><td>[destination]</td><td>[folder, region or tenant]</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon">🔐</span><h2>Who can access what</h2><span class="lane-meta">Access sheet</span></div>
+      <div class="lane-body"><div class="overflow">
+        <table>
+          <thead><tr><th>Connector</th><th>Used for</th><th>People sign in</th><th>Assistant signs in as</th><th>Ready now</th><th>Reads or changes</th></tr></thead>
+          <tbody data-slot="Integrations.signins">
+            <!-- People sign in: the status symbol as CONNECTORS.md writes it (✅ 🔑 🛠️ ⏳ ➖), then how. Ready now: 1xops doctor's word; "can change things" is .tag.fail -->
+            <tr><td><b>[connector]</b></td><td>[source it reads]</td><td>[symbol] [how people sign in]</td><td>[read-only role or scope]</td><td><span class="tag">[ready · check · signed out · missing]</span></td><td><span class="tag">[reads · changes after a yes]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cfoot" data-slot="Access.revoke"><span class="cf-i">🔐</span><span>[How access is withdrawn, and where each run records which identity read which account]</span></div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon">🧰</span><h2>What each part can use</h2><span class="lane-meta">from the plugin folder</span></div>
+      <div class="lane-body"><div class="overflow">
+        <table>
+          <thead><tr><th>Part</th><th>Does</th><th>Built-in tools</th><th>Connectors</th><th>Own tools</th><th>Can change</th><th>Approved by</th></tr></thead>
+          <tbody data-slot="Components.tools">
+            <!-- an agent with no tools list inherits every tool: "every tool" as .tag.fail. A skill or command without allowed-tools: "any tool, the host asks" (plain); .tag.fail when allowed-tools lets a change run without asking -->
+            <tr><td><b>[part]</b><div class="dim">[skill · command · agent · hook]</div></td><td>[what it does]</td><td><code>[Read, Grep]</code></td><td>[connector · none]</td><td>[script · none]</td><td><span class="tag">[nothing · after a yes]</span></td><td>[role · open]</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <!-- team of agents: keep only when the plugin has agents; otherwise delete this lane -->
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon">🤝</span><h2>Team of agents</h2><span class="lane-meta">who hands work to whom</span></div>
+      <div class="lane-body">
+        <div class="steps" data-slot="Components.team"><span class="chip">[lead: the command]</span><span class="chip">[agent]</span><span class="chip human">[the person who decides]</span></div>
+        <div class="overflow"><table>
+          <thead><tr><th>Agent</th><th>Its job</th><th>Hands work to</th><th>Tools</th><th>Results rejected</th><th>Model cost per run</th></tr></thead>
+          <tbody data-slot="Components.agents_rows">
+            <tr><td><b>[agent]</b></td><td>[job]</td><td>[agent · nobody]</td><td><code>[tools]</code></td><td>[n of m · not yet]</td><td>[amount · not yet]</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
   </details>
+
   <footer class="brand-foot"><span data-slot="Brand.legal">[Legal line]</span><span>made with 1xops</span></footer>
   <!-- source of truth for builders: plugin.xlsx (one sheet per role) and the plugin folder; kept in sync by /1xops:overview -->
 </div>
@@ -365,17 +361,6 @@
     }
     buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.themeChoice); }); });
     show(root.dataset.theme || '');
-    var views = document.querySelectorAll('[data-view]'), out = document.querySelector('.reader-out');
-    views.forEach(function (b) { b.addEventListener('click', function () {
-      var v = b.dataset.view, n = 0;
-      views.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      document.querySelectorAll('[data-for]').forEach(function (el) {
-        var hit = v !== 'all' && (' ' + el.dataset.for + ' ').indexOf(' ' + v + ' ') >= 0;
-        el.classList.toggle('for-hit', hit); if (hit) n++;
-      });
-      if (v === 'all') { delete document.body.dataset.view; out.textContent = 'All sections, in page order.'; }
-      else { document.body.dataset.view = v; out.textContent = b.textContent + ' view: ' + n + ' sections outlined; the others are dimmed, nothing is hidden.'; }
-    }); });
   })();
 </script>
 </body>

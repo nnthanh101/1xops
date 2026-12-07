@@ -1,6 +1,7 @@
 ---
 name: overview
 description: Show a plugin you built or copied as one page a CEO, a CTO or a security lead can read, covering what it does, what it is built from, who approves what, what is proven and what comes next. Then refresh it after every change, and close a session with a recap. Use when the user says "overview", "show me the plugin", "plugin page", "wrap up", "where does my plugin stand" or "share the plugin", and at the end of /1xops:plugin. Works in a project folder, the desktop workspace, chat and headless runs.
+disallowed-tools: Bash(git commit:*), Bash(git push:*)
 ---
 
 # /1xops:overview
@@ -14,10 +15,11 @@ The page is the outcome of a build: one place where the buyer sees what they now
 | File | For | What |
 |---|---|---|
 | `plugin.xlsx` | the people who own the rules | data first: one sheet per role (Job, Business rules, Integrations, Access, Proof, Next), plus Components filled from the folder, a hidden `_sync` sheet and a hidden `_agents` sheet (the rules layer, below). Template: `../discover/references/plugin-template.xlsx` |
-| `plugin-overview.html` | CEO, CTO, CFO, security lead, approver | one page from the same facts (template `references/overview-template.html`), light and dark, readable on a phone, printable |
-| `overview.css` | the page | copied once from `references/overview.css`, linked and never inlined, never edited in the plugin |
+| `plugin-overview.html` | CEO, CTO, CFO, security lead, approver | the plugin board from the same facts (template `references/overview-template.html`), light and dark, readable on a phone, printable |
+| `agent-overview.html` | a buyer choosing a hosted agent | only when the plugin ships an agent that runs on its own: the agent page (template `references/agent-template.html`, plus `agent.css` copied once) |
+| `overview.css` | both pages | copied once from `references/overview.css`, linked and never inlined, never edited in the plugin |
 
-All three live in the plugin's own folder; the workbook may also stay in `workflows/<job>/` where `/1xops:discover` wrote it. Before the first write, show the paths and ask for a yes. Write nothing else. Never touch `marketplace.json`.
+They all live in the plugin's own folder; the workbook may also stay in `workflows/<job>/` where `/1xops:discover` wrote it. Before the first write, show the paths and ask for a yes. Write nothing else. Never touch `marketplace.json`.
 
 ## Keep the workbook and the plugin in sync
 
@@ -33,20 +35,21 @@ Rules:
 - **Facts only.** A field with no source shows `not yet` (or `open`), never a guess.
 - **No timings, money or volumes** unless the spec states them. Quote the owner's own words for the job and the value.
 - **Mask account numbers** (`****1234`). Never name a customer or a person the spec does not name.
-- **Plain words only.** Above the closed section, write for the board and the people who run the job: outcomes, money, proof, data and access. Translate a part into what it means for them ("reads billing data with a read-only identity; changes nothing"), never a tool list. The rules layer stays off the page.
+- **Plain words only.** Above "How it works", write for the board and the people who run the job: outcomes, money, proof, data and access. Translate a part into what it means for them ("reads billing data with a read-only identity; changes nothing"), never a tool list. The rules layer stays off the page.
 
 The hidden `_agents` sheet and the plugin's `references/agent-rules.md` are for agents and builders only (`references/rules-layer.md`); the page never shows their labels.
 
 ## 2. Write or refresh the page
 
+- **Pick the layout** with `references/page.md`: the plugin board for a plugin people run, the agent page for an agent that runs on its own. Never mix the two or invent a third.
 - **First time:**
-  - Copy `references/overview.css` next to the page.
-  - Write `plugin-overview.html` from the template. Fill each `data-slot` (named `Sheet.field`) from the workbook or the plugin files, and delete the example content.
+  - Copy `references/overview.css` next to the page (and `references/agent.css` for the agent page).
+  - Write the page from its template. Fill each `data-slot` (named `Sheet.field`) from the workbook or the plugin files, and delete the example content.
   - Keep the template's structure, its light and dark modes, the theme switch and its print styles.
 - **Later:** Edit only the slots whose facts changed. Never rewrite the whole page.
-- **Who the page is for.** The board first (chief executive, technology, finance, data and security officers), then the people who run the job (for example a platform engineer, a FinOps lead, a head of platform, a security administrator). The builder is not the audience: never name the builder, a tool or a model above the closed section at the end, and say what a part means for the business, not how it is built.
-- **Order, brand and state:** follow `references/page.md`: ten sections in the order the board asks its questions, the buyer's own brand from the Brand sheet (never an invented one), and one state pill (`PLANNED`, `BUILT`, `VALIDATED`, `PROVEN`, `LISTED`) with its one-line reason.
-- **Drift**, beside the pill: run `sh "${CLAUDE_SKILL_DIR}/../plugin/scripts/drift-check.sh" <plugin>` and show its last line (`drift: ok`, or the number of copies). A copy of a shared file means a skill may read an old rule: show it in red with the files it names.
+- **Who the page is for.** The board first (chief executive, technology, finance, data and security officers), then the people who run the job (for example a platform engineer, a FinOps lead, a head of platform, a security administrator). The builder is not the audience: never name the builder, a tool or a model above "How it works" (or the agent page's system), and say what a part means for the business, not how it is built.
+- **Order, brand and state:** follow `references/page.md`: the sections in the order the reader asks their questions, the buyer's own brand from the Brand sheet (never an invented one), and one state pill (`PLANNED`, `BUILT`, `VALIDATED`, `PROVEN`, `LISTED`) with its one-line reason.
+- **Copy check**, beside the pill: run `sh "${CLAUDE_SKILL_DIR}/../plugin/scripts/drift-check.sh" <plugin>`. Beside the pill say the result in plain words (`references/page.md`); its last line, as printed, goes in the proof checks. A copy of a shared file means a skill may read an old rule: show it in red with the files it names.
 - Mark every skill, command, connector or hook that can change things with the `change` chip and its approver. Anything above "read" with no approver shows `approver: open` in red.
 
 ## 3. Show it

@@ -1,0 +1,299 @@
+<!doctype html>
+<!-- Brand sheet: when the buyer gave colours, set them as style="--brand:#…; --brand-accent:#…" on <html> (never an inline style block); lang from the locale. Every [bracket] is a slot: fill it from the build sheet or the agent's files, or write "not yet". -->
+<html lang="en" data-slot="Brand.colours">
+<head>
+<meta charset="utf-8">
+<!-- Agent board template from 1xops /1xops:overview. Copyright 2026 Nhat-Thanh Nguyen (nnthanh101@gmail.com), OceanSoft.io.
+     Apache-2.0; buyer shape generalised from the owner's 1xOps/managed-agents agent pages (see UPSTREAM.md). -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title data-slot="Brand.title">[Agent name] · [Display name]</title>
+<!-- overview.css and agent.css are copied once next to this page; links stay relative, never inline a <style> block -->
+<link rel="stylesheet" href="overview.css">
+<link rel="stylesheet" href="agent.css">
+<script>
+  /* theme: system by default; the switch stores the reader's choice for this page only */
+  (function () { try { var t = localStorage.getItem('agent-overview-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+</head>
+<body class="agent-board">
+<!-- A buyer page answers three questions: what problem goes away, what it is worth, why they can trust it.
+     Above the closed evidence fold: no file, tool, model or scaffold names, no status words, no session IDs or build dates.
+     Planned items carry the clock glyph and "Planned:" for screen readers. Every block stays under 40 words. -->
+<!-- glyphs: the owner's monochrome set (landing-zone/adlc/plans, Apache-2.0, same owner) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/><path d="M10 12.3l1.4 1.4 2.8-2.9"/></symbol><symbol id="g-users" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="9.5" r="2.2"/><circle cx="19" cy="9.5" r="2.2"/><path d="M6.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M1.5 19c0-2.3 1.6-4.2 3.6-4.2M22.5 19c0-2.3-1.6-4.2-3.6-4.2"/></symbol><symbol id="g-doc" viewBox="0 0 24 24"><path d="M6 2.5h8.5l4 4V21.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6M9 9h3"/></symbol><symbol id="g-shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6l-8-3z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></symbol><symbol id="g-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4"/><path d="M14.5 10h4"/><path d="M14.5 13.5h3"/></symbol><symbol id="g-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8A6 6 0 0 0 6.6 9 4.8 4.8 0 0 0 7 18.5z"/></symbol><symbol id="g-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.3c-.6-.8-1.6-1.3-2.7-1.3-1.5 0-2.6.8-2.6 2s1 1.7 2.7 2.1c1.7.4 2.7 1 2.7 2.2s-1.1 2-2.7 2c-1.2 0-2.2-.5-2.9-1.4M12 6.4V8m0 8v1.6"/></symbol><symbol id="g-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16V5"/></symbol><symbol id="g-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></symbol><symbol id="g-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></symbol><symbol id="g-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol><symbol id="g-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 19h19l-2-4h-15z"/></symbol><symbol id="g-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol><symbol id="g-chain" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="8" height="7" rx="3.5"/><rect x="13.5" y="8.5" width="8" height="7" rx="3.5"/><path d="M8 12h8"/></symbol><symbol id="g-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></symbol><symbol id="g-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></symbol><symbol id="g-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="g-hex" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="m3.8 7.4 8.2 4.7 8.2-4.7M12 12.1v9.2"/></symbol><symbol id="g-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2"/></symbol><symbol id="g-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></symbol><symbol id="g-medal" viewBox="0 0 24 24"><path d="M8 2.5h3l1 4.5M16 2.5h-3l-1 4.5"/><circle cx="12" cy="14.5" r="7"/><circle cx="12" cy="14.5" r="3.5"/></symbol><symbol id="g-road" viewBox="0 0 24 24"><path d="M8 3 4 21"/><path d="m16 3 4 18"/><path d="M12 4v3"/><path d="M12 10.5v3"/><path d="M12 17v3"/></symbol><symbol id="g-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol><symbol id="g-undo" viewBox="0 0 24 24"><path d="M9 4 4.5 8.5 9 13"/><path d="M5 8.5h9a5.5 5.5 0 0 1 0 11h-2"/></symbol><symbol id="g-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol><symbol id="g-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol></svg>
+<div class="wrap">
+
+  <!-- ── approved header: identity, state, four stat cells (model, trigger, agent, spend cap) ── -->
+  <div class="topbar">
+    <div class="ident">
+      <div class="sigil brand-mark" data-slot="Brand.logo"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg></div>
+      <div>
+        <div class="title-row">
+          <h1 data-slot="Agent.name">[Agent name]</h1>
+          <!-- state: PLANNED · BUILT · VALIDATED · PROVEN · LISTED; .live from VALIDATED on; title = the one-line reason -->
+          <span class="statepill planned" data-slot="Agent.state" title="[one-line reason, with its evidence]"><span class="led planned"></span>[STATE]</span>
+        </div>
+        <div class="byline"><span class="brand-name" data-slot="Brand.name">[Display name]</span> · <span data-slot="Agent.owner">[Owner role]</span> · <span data-slot="Agent.domain">[Business domain]</span></div>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-choice="" aria-pressed="true">auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">dark</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-k">Model</div><div class="stat-v" data-slot="Agent.model" title="[how the model is chosen]">[picked at launch · model family]</div></div>
+      <div class="stat"><div class="stat-k">Trigger</div><div class="stat-v" data-slot="Agent.trigger">[on demand · schedule]</div></div>
+      <div class="stat"><div class="stat-k">Agent</div><div class="stat-v" data-slot="Agent.id" title="[created at the first hosted session, or its version]">[version · not created yet]</div></div>
+      <div class="stat"><div class="stat-k">Spend cap</div><div class="stat-v" data-slot="Agent.spend_cap" title="[where the cap is set and how it is enforced]">[amount <span class="dim">per hosted run</span> · not set]</div></div>
+    </div>
+  </div>
+
+  <!-- ── value: the reader's outcome, then what goes away, what it is worth, why trust it ── -->
+  <div class="value">
+    <p class="value-lede" data-slot="Job.value">[The outcome, in the reader's own words]</p>
+    <p class="value-sub" data-slot="Job.problem"><b>[What goes away:]</b> [the problem the reader no longer has]</p>
+    <p class="value-proof" data-slot="Job.worth"><b>[What it is worth:]</b> [a measured figure with its source, or the owner's own words]</p>
+    <p class="value-sub" data-slot="Job.trust"><b>[Why trust it:]</b> [the control stated as an outcome, e.g. advice, never action]</p>
+  </div>
+
+  <!-- ── capabilities: grouped by the reader's own domains (e.g. a published framework), each with the reader's question ── -->
+  <p class="lane-label">Capabilities</p>
+  <div class="cap-head">
+    <!-- one chip per domain, in the reader's order; up to four (d1-d4). A planned domain adds class="pl", the clock glyph and "Planned:" -->
+    <p class="cap-legend" data-slot="Caps.domains"><span class="cl-k">[Domain set name]</span><button type="button" class="dom" data-domain="d1" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-chart"/></svg>[Domain 1]</button><button type="button" class="dom" data-domain="d2" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-gear"/></svg>[Domain 2]</button><button type="button" class="dom pl" data-domain="d3" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>[Domain 3]<svg class="gl ck" aria-hidden="true"><use href="#g-clock"/></svg><span class="vh">Planned: </span></button></p>
+    <div class="cap-tools" hidden><span class="ct-k">Group by</span><span class="seg" role="group" aria-label="Group by"><button type="button" data-group="domain" aria-pressed="true"><svg class="gl" aria-hidden="true"><use href="#g-chart"/></svg> Domain</button><button type="button" data-group="reader" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg> Reader</button></span></div>
+  </div>
+  <div class="caps" data-slot="Caps.cards">
+    <!-- one card per capability, in domain order then business value; data-domain matches a legend chip -->
+    <div class="cap" data-domain="d1">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-chart"/></svg></span>[Capability]</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>[Reader role]</span></span>"[The reader's question, in their words]"</p>
+      <p class="cap-get">[What they get, in one line]</p>
+      <p class="cap-risk"><b>Without it:</b> [what goes wrong today]</p>
+      <div class="cap-foot"><span class="chip">[when]</span></div>
+    </div>
+    <div class="cap" data-domain="d2">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-gear"/></svg></span>[Capability]</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg>[Reader role]</span></span>"[The reader's question, in their words]"</p>
+      <p class="cap-get">[What they get, in one line]</p>
+      <p class="cap-risk"><b>Without it:</b> [what goes wrong today]</p>
+      <div class="cap-foot"><span class="chip">[when]</span></div>
+    </div>
+    <div class="cap" data-domain="d3">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg></span>[Capability]</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>[Reader role]</span></span>"[The reader's question, in their words]"</p>
+      <p class="cap-get">[What they get, in one line]</p>
+      <p class="cap-risk"><b>Without it:</b> [what goes wrong today]</p>
+      <div class="cap-foot"><span class="chip"><svg class="gl ck" aria-hidden="true"><use href="#g-clock"/></svg><span class="vh">Planned: </span>[when]</span></div>
+    </div>
+  </div>
+
+  <!-- ── one real scenario: agent steps left of the spine (thinking partner), the reader's team right (decides) ── -->
+  <section class="road" aria-labelledby="road-h">
+    <div class="road-h"><h2 id="road-h" data-slot="Scenario.title">[Scenario] <em>[in two words]</em></h2><p data-slot="Scenario.line">[One line: what the reader can check; who makes every change]</p><span class="road-key"><svg class="gl" aria-hidden="true"><use href="#g-clock"/></svg>planned</span></div>
+    <div class="road-b">
+      <p class="start" data-slot="Scenario.standards"><span class="ring" aria-hidden="true"></span><span><strong>Built on:</strong> [the published standard or framework the reader already trusts, linked]</span></p>
+      <div class="lanes" aria-hidden="true"><span class="ln agt"><span class="wi agt"><svg class="gl"><use href="#g-chip"/></svg></span>Agent · thinking partner</span><span class="ln fin"><span class="wi fin"><svg class="gl"><use href="#g-person"/></svg></span>Your team · decides</span></div>
+      <ol class="pp" data-slot="Scenario.stations">
+        <!-- one <li class="stn"> per step, in order; data-owner="agent" or "team". Each: who, one result, what you get, when -->
+        <li class="stn" data-owner="agent"><span class="dot agt" aria-hidden="true"></span><div class="card agt">
+          <div class="sh3"><h3><span class="sn agt">1</span>[Agent step]</h3><span class="rp agt"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg>Agent</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>[The result, checkable]</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>[What the reader gets]</p>
+          <p class="tbs"><span class="tb">[when]</span></p></div></li>
+        <li class="stn" data-owner="team"><span class="dot fin" aria-hidden="true"></span><div class="card fin">
+          <div class="sh3"><h3><span class="sn fin">2</span>[Team step]</h3><span class="rp fin"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>[Reader role]</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>[The decision the person makes]</p>
+          <p class="dlv pl"><svg class="gl ck" aria-hidden="true"><use href="#g-clock"/></svg><span class="vh">Planned: </span>[a later deliverable]</p>
+          <p class="tbs"><span class="tb">[when]</span></p></div></li>
+        <li class="stn" data-owner="agent"><span class="dot agt" aria-hidden="true"></span><div class="card agt">
+          <div class="sh3"><h3><span class="sn agt">3</span>[Agent step]</h3><span class="rp agt"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg>Agent</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>[The result, checkable]</p>
+          <p class="tbs"><span class="tb">[when]</span></p></div></li>
+        <li class="stn" data-owner="team"><span class="dot fin" aria-hidden="true"></span><div class="card fin">
+          <div class="sh3"><h3><span class="sn fin">4</span>[Approves]</h3><span class="rp fin"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg>[Approver role]</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>People make every change</p>
+          <p class="tbs"><span class="tb">[their own change process]</span></p></div></li>
+        <li class="pp-check" aria-labelledby="chk-h" data-slot="Scenario.check"><h3 id="chk-h"><svg class="gl" aria-hidden="true"><use href="#g-eye"/></svg>Check it yourself</h3>
+          <p>[Where the reader checks the result in their own system:]</p>
+          <ol><li>[step]</li><li>[step]</li></ol></li>
+      </ol>
+    </div>
+    <ul class="road-rail" aria-label="Controls that hold for every step" data-slot="Scenario.controls"><li><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>[Reads only; changes nothing]</li><li><svg class="gl" aria-hidden="true"><use href="#g-id"/></svg>[What never reaches the AI]</li><li><svg class="gl" aria-hidden="true"><use href="#g-cloud"/></svg>[Where it runs]</li><li><svg class="gl" aria-hidden="true"><use href="#g-coin"/></svg>[Spend cap per run]</li></ul>
+  </section>
+
+  <!-- ── system schema, visible: Trigger → Agent → Deliverable, then the agent's parts | Outcome ── -->
+  <p class="lane-label">System schema</p>
+  <div class="schema3">
+    <p class="col-title s-t1">Trigger</p>
+    <p class="col-title s-t2">Agent</p>
+    <p class="col-title s-t3">Deliverable &amp; outcome</p>
+
+    <div class="s-a1 node key">
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-bolt"/></svg></span><h2 data-slot="Agent.trigger_title">[How it starts]</h2></div>
+      <div class="node-body" data-slot="Agent.trigger_modes">
+        <!-- one .mode per way it starts: copilot session, hosted session, scheduled deployment -->
+        <div class="mode">
+          <div class="mode-h"><svg class="gl" aria-hidden="true"><use href="#g-laptop"/></svg> [Copilot session] <span class="chip good">v0</span></div>
+          <dl class="kv"><dt>starts</dt><dd>[who asks, for what]</dd><dt>reads</dt><dd>[sources, with a read-only identity]</dd></dl>
+        </div>
+        <div class="mode">
+          <div class="mode-h"><svg class="gl" aria-hidden="true"><use href="#g-clock"/></svg> [Scheduled deployment] <span class="chip warn">v1</span></div>
+          <dl class="kv"><dt>schedule</dt><dd>[when, set at launch]</dd></dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="joint s-j1" aria-hidden="true"><span class="pulse"></span></div>
+
+    <div class="s-a2">
+      <div class="node key">
+        <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg></span><h2>Agent · <span data-slot="Agent.name">[Agent name]</span></h2><span class="node-meta" data-slot="Agent.version">[version · not created yet]</span></div>
+        <div class="node-body">
+          <div class="field"><div class="field-k">What it does</div>
+            <p class="job" data-slot="Agent.description">[What it does for the reader, and what it never does]</p></div>
+          <div class="field"><div class="field-k">How it works</div>
+            <div class="steps" data-slot="Agent.steps"><span class="chip">[step]</span><span class="chip">[step]</span><span class="chip">[step]</span></div></div>
+          <div class="field"><div class="field-k">Never</div>
+            <div class="chips" data-slot="Agent.never"><span class="chip never">[never]</span><span class="chip never">[never]</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-e env-band" data-slot="Agent.environment">
+      <div class="node-foot env-foot">
+        <div class="env-l"><svg class="gl" aria-hidden="true"><use href="#g-hex"/></svg>&nbsp;[Where it runs: sandbox, network, or the engineer's machine]</div>
+        <div class="env-l"><span class="env-k">processed</span>[where data is stored and processed]</div>
+        <div class="env-l"><span class="env-k">connects</span>[systems it reads, and with which identity]</div>
+      </div>
+    </div>
+
+    <div class="joint s-j2" aria-hidden="true"><span class="pulse"></span></div>
+
+    <div class="s-a3 node">
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-share"/></svg></span><h2>Deliverable</h2><span class="node-meta">[files · message]</span></div>
+      <div class="node-body" data-slot="Deliverables.items">
+        <div class="field-k">[reader group]</div>
+        <div class="dl"><span class="dl-i"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><div class="dl-b"><div class="dl-h"><b>[Deliverable]</b></div><div class="dl-s"><span class="who">[reader role]</span> · [what is in it]</div></div></div>
+      </div>
+    </div>
+
+    <div class="s-b2">
+      <div class="attach-grid" data-slot="Agent.parts">
+        <!-- one card per part; a part not used is .attach.ghost with "not set" -->
+        <div class="attach ghost"><h3><svg class="gl" aria-hidden="true"><use href="#g-chain"/></svg> Connectors<span class="where w-none">not set</span></h3>
+          <ul class="plist"><li class="empty"><b>[connector]</b><span class="sub">[what for · later]</span></li></ul></div>
+        <div class="attach ghost"><h3><svg class="gl" aria-hidden="true"><use href="#g-lock"/></svg> Vaults<span class="where w-none">not set</span></h3>
+          <ul class="plist"><li class="empty"><b>none</b><span class="sub">[where sign-ins stay]</span></li></ul></div>
+        <div class="attach ghost"><h3><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg> Skills<span class="where w-none">not set</span></h3>
+          <ul class="plist"><li class="empty"><b>[skill]</b><span class="sub">[later]</span></li></ul></div>
+        <div class="attach"><h3><svg class="gl" aria-hidden="true"><use href="#g-gear"/></svg> Custom tools · [n]<span class="where w-bridge">[via bridge]</span></h3>
+          <div class="toolrow"><div class="k"><b>[n]</b>read</div><div class="small">[what each read gives, in plain words]</div></div>
+          <div class="toolrow"><div class="k"><b>[n]</b>write</div><div class="small">[none · what it may change, after whose yes]</div></div></div>
+        <div class="attach ghost"><h3><svg class="gl" aria-hidden="true"><use href="#g-undo"/></svg> Memory store<span class="where w-none">not set</span></h3>
+          <ul class="plist"><li class="empty"><b>[memory]</b><span class="sub">[read-only · later]</span></li></ul></div>
+        <div class="attach"><h3><svg class="gl" aria-hidden="true"><use href="#g-code"/></svg> Built-in tools<span class="where w-box">in sandbox</span></h3>
+          <div class="toggles"><span class="tg off">bash</span><span class="tg">read</span><span class="tg">write</span><span class="tg off">web search</span><span class="tg off">web fetch</span></div></div>
+      </div>
+    </div>
+
+    <div class="s-b3 node key">
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-medal"/></svg></span><h2>Outcome</h2><span class="node-meta">definition of done</span></div>
+      <div class="node-body" data-slot="Outcome.groups">
+        <!-- one .og per outcome group, one li per pass-or-fail check; extra groups fold into details.oc-more -->
+        <div class="og">[outcome group]</div>
+        <ol class="oc">
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>[Check]</b></span><span class="cd">[what passes, measurably]</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-x"/></svg></span><span class="cn"><b>[Never]</b></span><span class="cd">[what it never does]</span></li>
+        </ol>
+        <div class="cfoot" data-slot="Outcome.method"><span class="cf-i"><svg class="gl" aria-hidden="true"><use href="#g-medal"/></svg></span><span>[How each check is graded]</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── evidence for reviewers: one closed fold; status, grades and the run report live in the agent's narrative docs ── -->
+  <details class="appendix">
+    <summary>Evidence for reviewers · how it is graded and the latest runs</summary>
+    <p class="report-link" data-slot="Proof.report">[Where the full status and every graded run are kept]</p>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><h2>Evals</h2><span class="lane-meta" data-slot="Proof.count">[n] cases · [n] runs each</span></div>
+      <div class="lane-body">
+        <div class="lastgrade" data-slot="Proof.grade"><div class="lg-k">latest grade</div><div class="lg-v">[pass · n of n cases · not yet]</div><div class="lg-s">[runs per case, and what the grade cannot tell you]</div></div>
+        <div class="overflow"><table>
+          <thead><tr><th>Case</th><th>Brief</th><th>Known-good answer</th><th>Verified by</th><th>Last verdict</th></tr></thead>
+          <tbody data-slot="Proof.evals"><tr><td class="mono">[ID]</td><td>[brief]</td><td>[expected result]</td><td>[grader · second source]</td><td><span class="tag">[n of n · not yet]</span></td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg></span><h2>Sessions · run log</h2><span class="lane-meta">newest run per case</span></div>
+      <div class="lane-body"><div class="overflow"><table>
+        <thead><tr><th>When</th><th>Case</th><th>Session</th><th>Agent version</th><th>Verdict</th><th>Note</th></tr></thead>
+        <tbody data-slot="Proof.runs"><tr><td>[date]</td><td class="mono">[ID]</td><td class="mono">[session]</td><td>[version]</td><td><span class="tag">[pass · fail]</span></td><td class="sub">[checks · reads · seconds · cost]</td></tr></tbody>
+      </table></div></div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-road"/></svg></span><h2>What comes next</h2><span class="lane-meta">the version rail</span></div>
+      <div class="lane-body">
+        <div class="rail" data-slot="Next.rail">
+          <div class="ver now"><div class="ver-tag">v0 · now</div><div class="ver-what">[what]</div><div class="ver-why">[why not more yet]</div><div class="ver-how">[how it gets there]</div></div>
+          <div class="ver"><div class="ver-tag">v1</div><div class="ver-what">[what]</div><div class="ver-why">[why]</div><div class="ver-how">[gate before it reaches a reader]</div></div>
+        </div>
+      </div>
+    </div>
+  </details>
+  <footer class="brand-foot"><span data-slot="Brand.legal">[Legal line]</span><span>made with 1xops</span></footer>
+  <!-- source of truth for builders: the agent's build sheet, its definition and its graded runs; kept in sync by /1xops:overview -->
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, buttons = document.querySelectorAll('[data-theme-choice]');
+    function show(choice) {
+      if (choice) root.dataset.theme = choice; else delete root.dataset.theme;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice)); });
+      try { choice ? localStorage.setItem('agent-overview-theme', choice) : localStorage.removeItem('agent-overview-theme'); } catch (e) {}
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.themeChoice); }); });
+    show(root.dataset.theme || '');
+
+    /* capabilities: a domain chip outlines its cards and dims the rest (nothing hidden); group by domain or by reader */
+    var grid = document.querySelector('.caps'), bar = document.querySelector('.cap-tools');
+    if (!grid) return;
+    var cards = [].slice.call(grid.querySelectorAll('.cap')), doms = document.querySelectorAll('.dom[data-domain]');
+    doms.forEach(function (d) { d.addEventListener('click', function () {
+      var on = d.getAttribute('aria-pressed') !== 'true';
+      doms.forEach(function (x) { x.setAttribute('aria-pressed', String(on && x === d)); });
+      cards.forEach(function (c) { c.classList.toggle('dim', on && c.dataset.domain !== d.dataset.domain); });
+    }); });
+    if (!bar) return;
+    function render(group) {
+      grid.querySelectorAll('.cap-group').forEach(function (h) { h.remove(); });
+      if (group !== 'reader') { cards.forEach(function (c) { grid.appendChild(c); }); return; }
+      var keys = [], by = {};
+      cards.forEach(function (c) {
+        var rd = c.querySelector('.who .rd'), k = rd ? rd.textContent.trim() : '';
+        if (!by[k]) { by[k] = { rd: rd, cs: [] }; keys.push(k); }
+        by[k].cs.push(c);
+      });
+      keys.forEach(function (k) {
+        var h = document.createElement('p'); h.className = 'cap-group';
+        if (by[k].rd) h.appendChild(by[k].rd.cloneNode(true));
+        h.appendChild(document.createTextNode(' · ' + by[k].cs.length));
+        grid.appendChild(h); by[k].cs.forEach(function (c) { grid.appendChild(c); });
+      });
+    }
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-group]'); if (!b) return;
+      bar.querySelectorAll('button[data-group]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render(b.dataset.group);
+    });
+    bar.hidden = false;
+  })();
+</script>
+</body>
+</html>

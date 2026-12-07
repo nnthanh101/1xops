@@ -23,6 +23,8 @@ Copied from the workbook's Business sheet; the workbook wins when they differ.
 - Decision it supports:
 - Who acts on it (named owner):
 - Trigger and frequency:
+- Kind of job: helps one person in their own work · runs a whole process from start to finish · part of what we sell
+- Who uses it: <who starts it, who reads the result>
 - Current artefact:
 - Baseline: <minutes per run> by <role>, <runs per month>, reviewer <role>, cost per run <figure or "not measured">
 
@@ -53,6 +55,9 @@ Copied from the workbook's Business sheet; the workbook wins when they differ.
 ## 6. Proof of the first run
 - Compared with: <previous artefact>
 - Reviewer and pass mark:
+- Pilot: <the one measure agreed before it starts> · agreed by <role> · for <how long>, or "open"
+  - Group: <who takes part> · Rounds: two, measured in the second · Checked by: <role> · Weekly check-in: <role>
+  - Today's process, written down first: <steps and time per run, with its source> · Approvers told at the start: <security, legal, IT roles>
 - Known differences:
 - Result: accepted · rejected · open
 

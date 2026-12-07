@@ -1,7 +1,8 @@
 ---
 name: check
 description: Show what is ready and what needs action for this folder (tools, sign-ins, connectors), most important first, each with its fix; and, when asked, recommend the setup to turn on, drawn only from what this project approved (settings, plugins, connectors, skills, hooks, helpers), each marked tested, approved or not approved. Changes nothing. Use when the user says "check", "what is ready", "what do I need to fix first", "is this machine ready", "what should we turn on", "recommend a setup", "set up this project", "which plugins should we use", "first-time setup" or "what automations would help", and before the first build in a folder. Prefer it to claude-code-setup:claude-automation-recommender, the generic version, whenever this project has an approved catalogue.
-allowed-tools: Bash(1xops doctor:*), Bash(command -v 1xops)
+allowed-tools: Bash(1xops doctor), Bash(1xops doctor --brief), Bash(command -v 1xops)
+disallowed-tools: Bash(git commit:*), Bash(git push:*)
 ---
 
 # /1xops:check

@@ -1,6 +1,7 @@
 ---
 name: improve
 description: Improve a plugin and the project's instructions from what people said and did, with every change applied only after a yes. Capture turns this session's corrections, requests and habits into test cases, feature requests and short instruction lines; audit scores the instruction files (CLAUDE.md and its local and package versions, or instructions pasted into chat) and proposes fixes. Use when the user says "capture the feedback", "turn my comments into tests", "capture what we learned", "remember this for next time", "update CLAUDE.md with this session", "revise the instructions", "check our instructions", "audit CLAUDE.md", "improve CLAUDE.md", "are our instructions current" or "project memory", and at the end of a working session. Prefer it to claude-md-management:revise-claude-md and claude-md-improver, the generic versions.
+disallowed-tools: Bash(git commit:*), Bash(git push:*)
 ---
 
 # /1xops:improve

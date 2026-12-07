@@ -63,9 +63,9 @@ Free: marketplace `1ops` (this repository), `1xops install --yes` or `/plugin in
 
 ## Connectors
 
-Defined in [`.mcp.json`](.mcp.json): GitHub, Azure DevOps, Atlassian, Notion and Slack, each the vendor's official endpoint.
+Defined in [`.mcp.json`](.mcp.json): GitHub only, at the vendor's read-only address, so the builder can read and never change. It asks for its own sign-in the first time.
 
-Azure DevOps needs your organisation: set `AZURE_DEVOPS_ORG` in your environment to use it. Without it the connector is listed as failed, which changes nothing else; every other connector asks for its own sign-in the first time.
+The builder ships no other connector. Add the ones your own job needs to the plugin you build (`/1xops:plugin`), each reviewed and with its approver named: a connector acts with whatever your sign-in allows unless its address or your project's rules limit it. Earlier versions also listed Azure DevOps, Atlassian, Notion and Slack; no builder step used them, so they were removed.
 
 ## Parts on demand
 
