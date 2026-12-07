@@ -1,0 +1,3280 @@
+{
+  "library": {
+    "repository": "https://github.com/aws/tools-for-devops-agent",
+    "commit": "03e7c244d683d8a0862a64dc8ba7a17cae218779"
+  },
+  "parts": [
+    {
+      "kind": "connector",
+      "name": "arize-ax",
+      "group": "Arize AX",
+      "vendor": "Arize AI, Inc.",
+      "what": "Query LLM and agent traces, monitors, evals and prompt versions in Arize AX during investigations.",
+      "category": "telemetry",
+      "path": "library/connectors/arize-ax",
+      "endpoints": [
+        {
+          "label": "Global (US)",
+          "address": "https://api.arize.com/mcp"
+        },
+        {
+          "label": "EU (eu-west-1a)",
+          "address": "https://api.eu-west-1a.arize.com/mcp"
+        },
+        {
+          "label": "Canada (ca-central-1a)",
+          "address": "https://api.ca-central-1a.arize.com/mcp"
+        }
+      ],
+      "auth": [
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "Bearer "
+        }
+      ],
+      "skills": [
+        "arize-incident-investigation"
+      ],
+      "needs": [
+        "connector:arize-ax"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "atlassian",
+      "group": "Atlassian",
+      "vendor": "Atlassian",
+      "what": "Search Jira, Confluence and connected source code for runbooks, prior incidents and delivery context, and create approved follow-up work through Atlassian apps.",
+      "category": "cloud",
+      "path": "library/connectors/atlassian",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://mcp.atlassian.com/v2/mcp"
+        }
+      ],
+      "auth": [
+        "dynamic_client_registration",
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "Bearer "
+        }
+      ],
+      "skills": [
+        "atlassian-capture-tasks-from-meeting-notes",
+        "atlassian-generate-status-report",
+        "atlassian-jira-sprint-dashboard",
+        "atlassian-search-company-knowledge",
+        "atlassian-spec-to-backlog",
+        "atlassian-triage-issue",
+        "atlassian-mcp-code-search"
+      ],
+      "needs": [
+        "connector:atlassian"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "bluebox",
+      "group": "Bluebox",
+      "vendor": "Dynatrace",
+      "what": "Ask Bluebox about live service health, errors, latency and dependencies during investigations, changes and releases, with evidence from your telemetry.",
+      "category": "telemetry",
+      "path": "library/connectors/bluebox",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://app.bluebox.ai/v1/mcp"
+        }
+      ],
+      "auth": [
+        "api_key",
+        "dynamic_client_registration"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "Bearer "
+        },
+        {
+          "header": "X-Workspace-Id",
+          "prefix": ""
+        }
+      ],
+      "skills": [
+        "bluebox-observability"
+      ],
+      "needs": [
+        "connector:bluebox"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "bronto",
+      "group": "Bronto",
+      "vendor": "Bronto",
+      "what": "Search Bronto logs, metrics, traces and monitors during investigations.",
+      "category": "telemetry",
+      "path": "library/connectors/bronto",
+      "endpoints": [
+        {
+          "label": "EU",
+          "address": "https://mcp.eu.bronto.io/mcp"
+        },
+        {
+          "label": "US",
+          "address": "https://mcp.us.bronto.io/mcp"
+        }
+      ],
+      "auth": [
+        "dynamic_client_registration",
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "X-BRONTO-API-KEY",
+          "prefix": ""
+        }
+      ],
+      "skills": [
+        "bronto-error-investigation",
+        "bronto-dataset-discovery",
+        "bronto-log-search"
+      ],
+      "needs": [
+        "connector:bronto"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "celonis",
+      "group": "Celonis",
+      "vendor": "Celonis SE",
+      "what": "Query process data, get insights, and run orchestrations.",
+      "category": "devops",
+      "path": "library/connectors/celonis",
+      "endpoints": [
+        {
+          "label": "ae-1",
+          "address": "https://{{config.tenant}}.ae-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "au-1",
+          "address": "https://{{config.tenant}}.au-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "br-1",
+          "address": "https://{{config.tenant}}.br-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "ca-1",
+          "address": "https://{{config.tenant}}.ca-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "ch-1",
+          "address": "https://{{config.tenant}}.ch-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "eu-1",
+          "address": "https://{{config.tenant}}.eu-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "eu-2",
+          "address": "https://{{config.tenant}}.eu-2.celonis.cloud/mcp"
+        },
+        {
+          "label": "eu-3",
+          "address": "https://{{config.tenant}}.eu-3.celonis.cloud/mcp"
+        },
+        {
+          "label": "eu-5",
+          "address": "https://{{config.tenant}}.eu-5.celonis.cloud/mcp"
+        },
+        {
+          "label": "jp-1",
+          "address": "https://{{config.tenant}}.jp-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "sa-1",
+          "address": "https://{{config.tenant}}.sa-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "uk-1",
+          "address": "https://{{config.tenant}}.uk-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "us-1",
+          "address": "https://{{config.tenant}}.us-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "us-2",
+          "address": "https://{{config.tenant}}.us-2.celonis.cloud/mcp"
+        },
+        {
+          "label": "in-1",
+          "address": "https://{{config.tenant}}.in-1.celonis.cloud/mcp"
+        },
+        {
+          "label": "us-3",
+          "address": "https://{{config.tenant}}.us-3.celonis.cloud/mcp"
+        },
+        {
+          "label": "kr-2",
+          "address": "https://{{config.tenant}}.kr-2.celonis.cloud/mcp"
+        },
+        {
+          "label": "try",
+          "address": "https://{{config.tenant}}.try.celonis.cloud/mcp"
+        }
+      ],
+      "auth": [
+        "oauth_3lo"
+      ],
+      "headers": [],
+      "skills": [],
+      "needs": [
+        "connector:celonis"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "checkly",
+      "group": "Checkly",
+      "vendor": "Checkly",
+      "what": "Query Checkly synthetic checks, uptime monitors, check results and root cause analyses during investigations.",
+      "category": "telemetry",
+      "path": "library/connectors/checkly",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://api.checklyhq.com/mcp"
+        }
+      ],
+      "auth": [
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "Bearer "
+        },
+        {
+          "header": "X-Checkly-Account",
+          "prefix": ""
+        }
+      ],
+      "skills": [],
+      "needs": [
+        "connector:checkly"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "clickhouse-observability",
+      "group": "ClickHouse Observability",
+      "vendor": "ClickHouse, Inc.",
+      "what": "Investigate logs, traces and metrics in ClickHouse Observability, the managed ClickStack service in ClickHouse Cloud.",
+      "category": "telemetry",
+      "path": "library/connectors/clickhouse-observability",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://mcp.clickhouse.cloud/clickstack"
+        }
+      ],
+      "auth": [
+        "dynamic_client_registration"
+      ],
+      "headers": [],
+      "skills": [
+        "clickstack-investigation"
+      ],
+      "needs": [
+        "connector:clickhouse-observability"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "cloudaware",
+      "group": "Cloudaware",
+      "vendor": "Cloudaware",
+      "what": "Query your Cloudaware CMDB during investigations.",
+      "category": "devops",
+      "path": "library/connectors/cloudaware",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://inbound.prod.cloudaware.com/mcp"
+        }
+      ],
+      "auth": [
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "Bearer "
+        },
+        {
+          "header": "X-CA-ExportProject",
+          "prefix": ""
+        },
+        {
+          "header": "X-CA-SObjectsDataset",
+          "prefix": ""
+        }
+      ],
+      "skills": [],
+      "needs": [
+        "connector:cloudaware"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "coralogix",
+      "group": "Coralogix",
+      "vendor": "Coralogix",
+      "what": "Query Coralogix logs, metrics and traces during investigations.",
+      "category": "telemetry",
+      "path": "library/connectors/coralogix",
+      "endpoints": [
+        {
+          "label": "EU1",
+          "address": "https://api.eu1.coralogix.com/mgmt/api/v1/mcp"
+        },
+        {
+          "label": "EU2",
+          "address": "https://api.eu2.coralogix.com/mgmt/api/v1/mcp"
+        },
+        {
+          "label": "US1",
+          "address": "https://api.us1.coralogix.com/mgmt/api/v1/mcp"
+        },
+        {
+          "label": "US2",
+          "address": "https://api.us2.coralogix.com/mgmt/api/v1/mcp"
+        },
+        {
+          "label": "US3",
+          "address": "https://api.us3.coralogix.com/mgmt/api/v1/mcp"
+        },
+        {
+          "label": "AP1",
+          "address": "https://api.ap1.coralogix.com/mgmt/api/v1/mcp"
+        },
+        {
+          "label": "AP2",
+          "address": "https://api.ap2.coralogix.com/mgmt/api/v1/mcp"
+        },
+        {
+          "label": "AP3",
+          "address": "https://api.ap3.coralogix.com/mgmt/api/v1/mcp"
+        }
+      ],
+      "auth": [
+        "dynamic_client_registration",
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "Bearer "
+        }
+      ],
+      "skills": [
+        "coralogix-alerts",
+        "coralogix-ai-center",
+        "coralogix-case-analytics",
+        "coralogix-case-management",
+        "coralogix-cases",
+        "coralogix-docs",
+        "coralogix-logs",
+        "coralogix-rum",
+        "coralogix-spans",
+        "coralogix-dashboards",
+        "coralogix-dataprime",
+        "coralogix-data-usage",
+        "coralogix-datasets",
+        "coralogix-infrastructure",
+        "coralogix-metrics-query",
+        "coralogix-olly",
+        "coralogix-service-catalog",
+        "coralogix-single-case",
+        "coralogix-views"
+      ],
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "cribl",
+      "group": "Cribl",
+      "vendor": "Cribl",
+      "what": "Query Cribl Sources, Destinations, Pipelines, Worker Groups, metrics, alerts and Search data during investigations.",
+      "category": "telemetry",
+      "path": "library/connectors/cribl",
+      "endpoints": [
+        {
+          "label": "Cribl.Cloud",
+          "address": "https://{{config.tenant}}.cribl.cloud/api/v1/mcp"
+        },
+        {
+          "label": "On-prem Leader",
+          "address": "https://{{config.leader}}:{{config.port}}/api/v1/mcp"
+        }
+      ],
+      "auth": [
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "Bearer "
+        }
+      ],
+      "skills": [
+        "cribl-investigation"
+      ],
+      "needs": [
+        "connector:cribl"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "elastic",
+      "group": "Elastic",
+      "vendor": "Elastic",
+      "what": "Query Elastic logs, metrics, and traces during investigations.",
+      "category": "telemetry",
+      "path": "library/connectors/elastic",
+      "endpoints": [
+        {
+          "label": "AWS us-east-1 (N. Virginia)",
+          "address": "https://{{config.project}}.kb.us-east-1.aws.elastic.cloud/api/agent_builder/mcp"
+        },
+        {
+          "label": "AWS us-east-2 (Ohio)",
+          "address": "https://{{config.project}}.kb.us-east-2.aws.elastic.cloud/api/agent_builder/mcp"
+        },
+        {
+          "label": "AWS us-west-2 (Oregon)",
+          "address": "https://{{config.project}}.kb.us-west-2.aws.elastic.cloud/api/agent_builder/mcp"
+        },
+        {
+          "label": "AWS ca-central-1 (Canada)",
+          "address": "https://{{config.project}}.kb.ca-central-1.aws.elastic.cloud/api/agent_builder/mcp"
+        },
+        {
+          "label": "AWS eu-west-1 (Ireland)",
+          "address": "https://{{config.project}}.kb.eu-west-1.aws.elastic.cloud/api/agent_builder/mcp"
+        },
+        {
+          "label": "AWS eu-west-2 (London)",
+          "address": "https://{{config.project}}.kb.eu-west-2.aws.elastic.cloud/api/agent_builder/mcp"
+        },
+        {
+          "label": "AWS eu-central-1 (Frankfurt)",
+          "address": "https://{{config.project}}.kb.eu-central-1.aws.elastic.cloud/api/agent_builder/mcp"
+        },
+        {
+          "label": "AWS ap-northeast-1 (Tokyo)",
+          "address": "https://{{config.project}}.kb.ap-northeast-1.aws.elastic.cloud/api/agent_builder/mcp"
+        },
+        {
+          "label": "AWS ap-southeast-1 (Singapore)",
+          "address": "https://{{config.project}}.kb.ap-southeast-1.aws.elastic.cloud/api/agent_builder/mcp"
+        },
+        {
+          "label": "AWS ap-southeast-2 (Sydney)",
+          "address": "https://{{config.project}}.kb.ap-southeast-2.aws.elastic.cloud/api/agent_builder/mcp"
+        }
+      ],
+      "auth": [
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "ApiKey "
+        }
+      ],
+      "skills": [
+        "elastic-csp-investigation",
+        "elastic-k8s-investigation",
+        "elastic-llm-obs",
+        "elastic-sre-triage",
+        "elastic-onboarding",
+        "elastic-service-reliability"
+      ],
+      "needs": [
+        "connector:elastic"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "grafana-cloud",
+      "group": "Grafana Cloud",
+      "vendor": "Grafana Labs",
+      "what": "Query metrics, logs, traces and profiles, and work with dashboards, alerts and incidents in your Grafana Cloud stack through Grafana's hosted MCP server.",
+      "category": "telemetry",
+      "path": "library/connectors/grafana-cloud",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://mcp.grafana.com/mcp"
+        }
+      ],
+      "auth": [
+        "dynamic_client_registration"
+      ],
+      "headers": [],
+      "skills": [
+        "grafana-cloud-investigation"
+      ],
+      "needs": [
+        "connector:grafana-cloud"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "halo",
+      "group": "Halo",
+      "vendor": "Halo Service Solutions",
+      "what": "Trigger investigations from Halo tickets, then allow the agent to search knowledge and assets, send updates back to the ticket and more.",
+      "category": "communication",
+      "path": "library/connectors/halo",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://{{config.host}}:{{config.port}}/api/VirtualAgent/{{config.toolset_id}}/mcp"
+        }
+      ],
+      "auth": [
+        "oauth_client_credentials"
+      ],
+      "headers": [],
+      "skills": [],
+      "needs": [
+        "connector:halo"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "honeycomb",
+      "group": "Honeycomb",
+      "vendor": "Honeycomb.io",
+      "what": "Query Honeycomb traces, events, metrics, SLOs and triggers during investigations.",
+      "category": "telemetry",
+      "path": "library/connectors/honeycomb",
+      "endpoints": [
+        {
+          "label": "US",
+          "address": "https://mcp.honeycomb.io/mcp"
+        },
+        {
+          "label": "EU",
+          "address": "https://mcp.eu1.honeycomb.io/mcp"
+        }
+      ],
+      "auth": [
+        "dynamic_client_registration",
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "Bearer "
+        }
+      ],
+      "skills": [
+        "honeycomb-production-investigation",
+        "honeycomb-query-patterns",
+        "honeycomb-slos-and-triggers",
+        "honeycomb-metrics-queries",
+        "honeycomb-observability-fundamentals",
+        "honeycomb-verify-recent-trace",
+        "honeycomb-create-board"
+      ],
+      "needs": [
+        "connector:honeycomb"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "launchdarkly",
+      "group": "LaunchDarkly",
+      "vendor": "LaunchDarkly",
+      "what": "Investigate and mitigate incidents with LaunchDarkly: see recent flag, rollout and AgentControl changes, then switch off a risky feature or roll back an AI agent's pro…",
+      "category": "devops",
+      "path": "library/connectors/launchdarkly",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://mcp.launchdarkly.com/mcp"
+        }
+      ],
+      "auth": [
+        "dynamic_client_registration"
+      ],
+      "headers": [],
+      "skills": [
+        "launchdarkly-agent-graphs",
+        "launchdarkly-alert-investigation",
+        "launchdarkly-configs-create",
+        "launchdarkly-configs-targeting",
+        "launchdarkly-configs-update",
+        "launchdarkly-configs-variations",
+        "launchdarkly-create-graph",
+        "launchdarkly-custom-metrics",
+        "launchdarkly-experiment-setup",
+        "launchdarkly-flag-command",
+        "launchdarkly-flag-discovery",
+        "launchdarkly-flag-release",
+        "launchdarkly-flag-targeting",
+        "launchdarkly-guarded-rollout",
+        "launchdarkly-investigate",
+        "launchdarkly-metric-choose",
+        "launchdarkly-online-evals",
+        "launchdarkly-snippets",
+        "launchdarkly-tools"
+      ],
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "neo4j",
+      "group": "Neo4j",
+      "vendor": "Neo4j, Inc.",
+      "what": "Read-only diagnostics for self-managed Neo4j through the official Neo4j MCP server.",
+      "category": "devops",
+      "path": "library/connectors/neo4j",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://{{config.host}}:{{config.port}}/db/neo4j/mcp"
+        }
+      ],
+      "auth": [
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "Basic "
+        },
+        {
+          "header": "X-Neo4j-MCP-URI",
+          "prefix": ""
+        }
+      ],
+      "skills": [
+        "neo4j-support-specialist"
+      ],
+      "needs": [
+        "connector:neo4j"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "sumo-logic",
+      "group": "Sumo Logic",
+      "vendor": "Sumo Logic, Inc.",
+      "what": "Search logs, alerts, dashboards and SIEM insights in Sumo Logic during investigations.",
+      "category": "telemetry",
+      "path": "library/connectors/sumo-logic",
+      "endpoints": [
+        {
+          "label": "US1",
+          "address": "https://mcp.sumologic.com/mcp"
+        },
+        {
+          "label": "US2",
+          "address": "https://mcp.us2.sumologic.com/mcp"
+        },
+        {
+          "label": "EU",
+          "address": "https://mcp.eu.sumologic.com/mcp"
+        },
+        {
+          "label": "DE",
+          "address": "https://mcp.de.sumologic.com/mcp"
+        },
+        {
+          "label": "JP",
+          "address": "https://mcp.jp.sumologic.com/mcp"
+        },
+        {
+          "label": "AU",
+          "address": "https://mcp.au.sumologic.com/mcp"
+        },
+        {
+          "label": "KR",
+          "address": "https://mcp.kr.sumologic.com/mcp"
+        },
+        {
+          "label": "CA",
+          "address": "https://mcp.ca.sumologic.com/mcp"
+        },
+        {
+          "label": "FED",
+          "address": "https://mcp.fed.sumologic.com/mcp"
+        }
+      ],
+      "auth": [
+        "oauth_3lo"
+      ],
+      "headers": [],
+      "skills": [
+        "sumo-logic-investigator"
+      ],
+      "needs": [
+        "connector:sumo-logic"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "terraform",
+      "group": "Terraform",
+      "vendor": "HashiCorp",
+      "what": "Explore Terraform providers, modules, and policies; inspect HCP Terraform workspaces, runs, plans, and state; and perform permitted HCP Terraform operations.",
+      "category": "devops",
+      "path": "library/connectors/terraform",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://mcp.terraform.io/mcp"
+        }
+      ],
+      "auth": [
+        "api_key"
+      ],
+      "headers": [
+        {
+          "header": "Authorization",
+          "prefix": "Bearer "
+        }
+      ],
+      "skills": [],
+      "needs": [
+        "connector:terraform"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "connector",
+      "name": "wiz",
+      "group": "Wiz",
+      "vendor": "Wiz, Inc.",
+      "what": "Add Wiz security context to investigations, from vulnerabilities and misconfigurations to threats, detections and toxic combinations.",
+      "category": "security",
+      "path": "library/connectors/wiz",
+      "endpoints": [
+        {
+          "label": "",
+          "address": "https://mcp.app.wiz.io/?toolset=devops"
+        }
+      ],
+      "auth": [
+        "api_key",
+        "dynamic_client_registration"
+      ],
+      "headers": [
+        {
+          "header": "Wiz-Client-Id",
+          "prefix": ""
+        },
+        {
+          "header": "Wiz-Client-Secret",
+          "prefix": ""
+        },
+        {
+          "header": "Wiz-DataCenter",
+          "prefix": ""
+        }
+      ],
+      "skills": [
+        "wiz-security-context"
+      ],
+      "needs": [
+        "connector:wiz"
+      ],
+      "access": "partner-sign-in",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "aws-eks-operations-review",
+      "group": "AWS",
+      "what": "This custom agent is an orchestrator for the [`aws-eks-operations-review`](https://github.com/aws/tools-for-devops-agent/tree/main/skills/aws-eks-operations-review) skill. It runs a full read-only operations review of one Amazon EKS cluster and publishes the result as **multiple artifacts — one Summary plus one per pillar** rather than a single large report.",
+      "skills": [
+        "aws-eks-operations-review"
+      ],
+      "path": "library/custom-agents/aws-eks-operations-review",
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "aws-health-report",
+      "group": "AWS",
+      "what": "This custom agent generates a report of AWS Health events (service issues, scheduled changes, and account notifications) during a specified time period (last 30 days by default). It provides operations teams with visibility into AWS-side events affecting their environment.",
+      "skills": [
+        "aws-health-events"
+      ],
+      "path": "library/custom-agents/aws-health-report",
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "aws-operation-review",
+      "group": "AWS",
+      "what": "This custom agent performs comprehensive operational reviews of AWS services (EKS clusters, RDS instances, Aurora clusters, Bedrock workloads, Bedrock AgentCore workloads, and Amazon SageMaker AI workloads) against best practices and the Well-Architected Framework. It identifies gaps in security, reliability, performance, cost optimization, and operational excellence, producing actionable recommendations and a structured report artifact.",
+      "skills": [
+        "agentcore-ops-review",
+        "aws-eks-operations-review",
+        "bedrock-operation-review",
+        "rds-operation-review",
+        "sagemaker-ai-ops-review"
+      ],
+      "path": "library/custom-agents/aws-operation-review",
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "aws-systems-manager",
+      "group": "AWS",
+      "what": "This custom agent reviews how an account uses AWS Systems Manager. On a schedule or on demand, it runs one read-only review per Systems Manager capability and produces one report with a section per capability. It uses the [aws-systems-manager](../../skills/aws-systems-manager/) skill, so each review follows that skill's chapters and safety contract.",
+      "skills": [
+        "aws-systems-manager"
+      ],
+      "path": "library/custom-agents/aws-systems-manager",
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "confluence-memory-sync",
+      "group": "AWS",
+      "what": "This custom agent turns a Confluence Cloud page tree or space into memories that AWS Ops Agent (formerly AWS DevOps Agent) can recall during investigations. It distills each relevant page into one memory, keeps an `overview` memory that summarizes the tree and indexes every synced page, and on later runs updates only the pages that changed.",
+      "skills": [],
+      "path": "library/custom-agents/confluence-memory-sync",
+      "access": "changes",
+      "on": false,
+      "needs_extra": [
+        "hosted"
+      ],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "devops-agent-cost-dashboard",
+      "group": "AWS",
+      "what": "This custom agent runs the [`devops-agent-cost-insights` skill](../../skills/devops-agent-cost-insights/) on a schedule, scoped to one IAM role, and emits a fixed dashboard plus a text summary. Where the skill is the method, this agent is the persona that runs it: it pins the configuration, fixes the reporting window, executes silently, and produces the same report layout on each run.",
+      "skills": [
+        "devops-agent-cost-insights"
+      ],
+      "path": "library/custom-agents/devops-agent-cost-dashboard",
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "dx-resilience-auditor",
+      "group": "AWS",
+      "what": "Custom agent that audits **Layer-3 failover resilience** across redundant Direct Connect VIFs — on demand via chat, or on a schedule (e.g. weekly). It verifies that the prefixes exchanged over redundant VIFs actually cover each other in both directions, and reports every prefix that would be blackholed if a single VIF failed. Strictly read-only.",
+      "skills": [
+        "dx-vif-resilience"
+      ],
+      "path": "library/custom-agents/dx-resilience-auditor",
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "eos-cost-analysis",
+      "group": "AWS",
+      "what": "A dedicated custom agent that discovers AWS resources approaching or past End of Standard Support and calculates the Extended Support cost impact. Use this when you want automated, scheduled EOS posture reports without manual prompting.",
+      "skills": [
+        "eos-cost-analysis"
+      ],
+      "path": "library/custom-agents/eos-cost-analysis",
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "redshift-support-specialist",
+      "group": "AWS",
+      "what": "This custom agent is a lean orchestrator for the [`redshift-support-specialist`](https://github.com/aws/tools-for-devops-agent/tree/main/skills/redshift-support-specialist) skill. It bridges that skill's domain knowledge (query optimization, operational reviews, cost optimization) to the six tools exposed by the connected `awslabs.redshift-mcp-server` MCP server, and enforces one important behavior rule: **no scope, no run**. Custom agents execute as asynchronous invocations (there is no interactive user to answer questions mid-run), so the target cluster/workgroup and database(s) must be provided in the invocation prompt — if they're missing, the agent ends the run immediately with a \"Scope required — run not started\" report instead of guessing or defaulting.",
+      "skills": [
+        "redshift-support-specialist"
+      ],
+      "path": "library/custom-agents/redshift-support-specialist",
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "service-quotas-monitor",
+      "group": "AWS",
+      "what": "This custom agent proactively monitors AWS service quotas across all active regions, identifies quotas approaching their limits (85%+ utilization), and takes automated action — requesting quota increases via the Service Quotas API or escalating through support cases when programmatic increases are not possible.",
+      "skills": [
+        "service-quota-check"
+      ],
+      "path": "library/custom-agents/service-quotas-monitor",
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "support-cases-report",
+      "group": "AWS",
+      "what": "This custom agent generates a report of all AWS Support cases during a specified time period (last 60 days by default, unless otherwise requested by a user prompt). It provides operations teams with a consolidated view of support activity, recurring patterns, and items requiring follow-up.",
+      "skills": [
+        "support-cases"
+      ],
+      "path": "library/custom-agents/support-cases-report",
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "helper",
+      "name": "unified-security-cost-optimizer",
+      "group": "AWS",
+      "what": "This custom agent helps customers reduce spend on AWS security and governance services — Amazon CloudTrail, AWS Config, and Amazon GuardDuty — without weakening their security posture. It routes each service to its dedicated cost-optimization skill, runs entirely read-only, and produces a consolidated, severity-ranked cost-optimization report with estimated savings and explicit cost-vs-risk tradeoffs. It is designed for FinOps and security teams who want to find and prioritize security-service savings across an account or organization in one pass.",
+      "skills": [
+        "cloudtrail-cost-optimization",
+        "config-cost-optimization",
+        "guardduty-cost-optimization"
+      ],
+      "path": "library/custom-agents/unified-security-cost-optimizer",
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "server",
+      "name": "aws-eks-node-diagnostics-mcp",
+      "group": "AWS",
+      "what": "MCP Server for AWS Ops Agent (formerly AWS DevOps Agent) to collect and analyze diagnostic logs from EKS worker nodes using SSM Automation.",
+      "path": "library/mcp/aws-eks-node-diagnostics-mcp",
+      "files": [
+        "cdk.json",
+        "deploy.sh"
+      ],
+      "access": "deploys",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "server",
+      "name": "aws-redshift-mcp-server",
+      "group": "AWS",
+      "what": "Reference material for deploying the Redshift MCP server.",
+      "path": "library/mcp/aws-redshift-mcp-server",
+      "files": [
+        "deploy.sh",
+        "sam-app/samconfig.toml",
+        "sam-app/template.yaml"
+      ],
+      "access": "deploys",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "server",
+      "name": "aws-vpc-dns-diagnostics-mcp",
+      "group": "AWS",
+      "what": "MCP server for AWS Ops Agent that diagnoses VPC DNS resolution two ways no describe API can: by observing what a name **actually** resolves to from inside a subnet, an…",
+      "path": "library/mcp/aws-vpc-dns-diagnostics-mcp",
+      "files": [
+        "scoped-roles.yaml",
+        "ssm-document/dns-diagnostic-probe.yaml",
+        "template.yaml",
+        "test-infra/01-base-network.yaml",
+        "test-infra/02-mode-a-scenarios.yaml",
+        "test-infra/03-mode-b-config.yaml"
+      ],
+      "access": "deploys",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "server",
+      "name": "dx-resilience-mcp",
+      "group": "AWS",
+      "what": "MCP server for AWS Ops Agent that answers a question no describe API answers on its own: **if one of your redundant Direct Connect VIFs fails, which prefixes stop bein…",
+      "path": "library/mcp/dx-resilience-mcp",
+      "files": [
+        "network-account-role.yaml",
+        "template.yaml"
+      ],
+      "access": "deploys",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "server",
+      "name": "ecs-instance-log-mcp",
+      "group": "AWS",
+      "what": "MCP Server for AWS Ops Agent (formerly AWS DevOps Agent) to collect and analyze diagnostic logs from ECS container instances using SSM Automation.",
+      "path": "library/mcp/ecs-instance-log-mcp",
+      "files": [
+        "cdk.json",
+        "deploy.sh"
+      ],
+      "access": "deploys",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "server",
+      "name": "emr-spark-troubleshooting-mcp-connect",
+      "group": "AWS",
+      "what": "One-click CloudFormation deploy that registers the AWS-managed **Apache Spark Troubleshooting Agent for Amazon EMR** (a SageMaker Unified Studio MCP server) with **AWS…",
+      "path": "library/mcp/emr-spark-troubleshooting-mcp-connect",
+      "files": [
+        "cloudformation/integration.yaml"
+      ],
+      "access": "deploys",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "server",
+      "name": "postgresql-dba-mcp",
+      "group": "AWS",
+      "what": "A Model Context Protocol (MCP) server for read-only diagnostics of Amazon RDS for PostgreSQL and Aurora PostgreSQL.",
+      "path": "library/mcp/postgresql-dba-mcp",
+      "files": [
+        "template.yaml"
+      ],
+      "access": "deploys",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "server",
+      "name": "rds-aidba",
+      "group": "AWS",
+      "what": "Custom MCP server for AWS Ops Agent (formerly AWS DevOps Agent) providing safe, query-allowlisted diagnostic access to Aurora MySQL and Aurora PostgreSQL clusters (RDS…",
+      "path": "library/mcp/rds-aidba",
+      "files": [
+        "template.yaml"
+      ],
+      "access": "deploys",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "agentcore-observability-setup",
+      "path": "library/skills/agentcore-observability-setup",
+      "group": "AWS",
+      "what": "Validates and bootstraps Amazon Bedrock AgentCore observability so customers can trace agent reasoning, detect silent failures, and measure performance before an outage.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "agentcore-ops-review",
+      "path": "library/skills/agentcore-ops-review",
+      "group": "AWS",
+      "what": "Comprehensive operational review procedures for Amazon Bedrock AgentCore resources aligned with the AWS Well-Architected Framework.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aiml-access-diagnostics",
+      "path": "library/skills/aiml-access-diagnostics",
+      "group": "AWS",
+      "what": "Use this skill when diagnosing IAM and access failures for Bedrock and SageMaker.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aiml-gpu-training-cluster-investigation",
+      "path": "library/skills/aiml-gpu-training-cluster-investigation",
+      "group": "AWS",
+      "what": "Use this skill for GPU training or inference clusters on SageMaker HyperPod (Slurm or EKS), ParallelCluster, or self-managed EC2/EKS GPU instances.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "analytics-opensearch-expertise",
+      "path": "library/skills/analytics-opensearch-expertise",
+      "group": "AWS",
+      "what": "Amazon OpenSearch Service domain health assessment.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aurora-incident-business-context",
+      "path": "library/skills/aurora-incident-business-context",
+      "group": "AWS",
+      "what": "Adds business impact (dependent services, downtime cost, compliance exposure, recent changes) to Aurora/RDS incident investigations.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-backup-coverage-review",
+      "path": "library/skills/aws-backup-coverage-review",
+      "group": "AWS",
+      "what": "AWS Backup coverage and data protection posture review.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-eks-healthdashboard",
+      "path": "library/skills/aws-eks-healthdashboard",
+      "group": "AWS",
+      "what": "Use this skill when the user wants to know whether an Amazon EKS cluster is healthy right now, or asks you to assess, triage, or report on the state of an EKS cluster,…",
+      "compatibility": "",
+      "needs": [
+        "aws",
+        "kubectl"
+      ],
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-eks-operations-review",
+      "path": "library/skills/aws-eks-operations-review",
+      "group": "AWS",
+      "what": "Use this skill when someone wants an Amazon EKS cluster graded against best practices.",
+      "compatibility": "",
+      "needs": [
+        "aws",
+        "kubectl"
+      ],
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-elasticache-devops",
+      "path": "library/skills/aws-elasticache-devops",
+      "group": "AWS",
+      "what": "Root-cause analysis for ElastiCache incidents from OpenTelemetry and CloudWatch metrics, events and logs, with approval-gated mitigation.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-fsxn-operations-review",
+      "path": "library/skills/aws-fsxn-operations-review",
+      "group": "AWS",
+      "what": "Read-only, automated FSx for NetApp ONTAP operational review — 46 checks across Backup, Observability, Operations, Performance, and Security via public AWS APIs.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-health-events",
+      "path": "library/skills/aws-health-events",
+      "group": "AWS",
+      "what": "ALWAYS use this skill in the beginning of any incident investigation, root cause analysis, or operational troubleshooting.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-natgw-traffic-analysis",
+      "path": "library/skills/aws-natgw-traffic-analysis",
+      "group": "AWS",
+      "what": "Traces AWS NAT Gateway traffic from flow logs to find endpoint, peering, and cross-region paths that bypass NAT.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-performance-efficiency-review",
+      "path": "library/skills/aws-performance-efficiency-review",
+      "group": "AWS",
+      "what": "Finds where an AWS application spends its time and which resource limits it, then ranks fixes against the Well-Architected Performance Efficiency pillar.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-routing",
+      "path": "library/skills/aws-routing",
+      "group": "AWS",
+      "what": "Explains which path AWS picks across Cloud WAN, Transit Gateway, Direct Connect and VPN, why traffic took an unexpected route, and how to steer it.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-systems-manager",
+      "path": "library/skills/aws-systems-manager",
+      "group": "AWS",
+      "what": "Systems Manager guidance for DevOps Agent: find, run safely, diagnose and harden Automation runbooks.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "aws-vpc-dns-investigation",
+      "path": "library/skills/aws-vpc-dns-investigation",
+      "group": "AWS",
+      "what": "Use this skill when a name is not resolving as expected inside a VPC, or before applying a DNS control-plane change.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [
+        "server:aws-vpc-dns-diagnostics-mcp"
+      ],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "bedrock-adoption-readiness",
+      "path": "library/skills/bedrock-adoption-readiness",
+      "group": "AWS",
+      "what": "Amazon Bedrock production readiness assessment covering IAM governance, data retention (ZDR), quota and capacity headroom, and operational observability across Standar…",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "bedrock-operation-review",
+      "path": "library/skills/bedrock-operation-review",
+      "group": "AWS",
+      "what": "Comprehensive Amazon Bedrock review aligned with the AWS Well-Architected Framework and Bedrock best practices.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "cloudtrail-cost-optimization",
+      "path": "library/skills/cloudtrail-cost-optimization",
+      "group": "AWS",
+      "what": "Identify and quantify AWS CloudTrail cost optimization opportunities.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "config-cost-optimization",
+      "path": "library/skills/config-cost-optimization",
+      "group": "AWS",
+      "what": "Identify and quantify AWS Config cost optimization opportunities.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "crm-production-investigation-guidelines",
+      "path": "library/skills/crm-production-investigation-guidelines",
+      "group": "AWS",
+      "what": "Guidelines for investigating production incidents in the CRM application.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "a sample written for AWS's demo application: adapt it before use",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "database-migration-service-expertise",
+      "path": "library/skills/database-migration-service-expertise",
+      "group": "AWS",
+      "what": "AWS Database Migration Service (DMS) operational review and troubleshooting skill.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "database-rds-devops",
+      "path": "library/skills/database-rds-devops",
+      "group": "AWS",
+      "what": "Database-level data-plane diagnostics for Aurora MySQL and Aurora PostgreSQL.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "devops-agent-cost-insights",
+      "path": "library/skills/devops-agent-cost-insights",
+      "group": "AWS",
+      "what": "Report what the AWS DevOps Agent itself costs to run, and where that cost comes from, per Agent Space and per role on demand in chat or on a schedule through a custom …",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [
+        "hosted"
+      ],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "dx-vif-resilience",
+      "path": "library/skills/dx-vif-resilience",
+      "group": "AWS",
+      "what": "Audit Layer-3 failover coverage across redundant Direct Connect VIFs — deterministic BGP prefix-symmetry analysis in both directions.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [
+        "server:dx-resilience-mcp"
+      ],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "ecs-operation-review",
+      "path": "library/skills/ecs-operation-review",
+      "group": "AWS",
+      "what": "Performs a comprehensive Amazon ECS operations review across the 6 review pillars (Resiliency & HA, Observability, Security, Operations, Performance, Additional Analys…",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "eks-upgrade-readiness",
+      "path": "library/skills/eks-upgrade-readiness",
+      "group": "AWS",
+      "what": "Use this skill when a user asks to assess, plan, or validate an Amazon EKS cluster upgrade.",
+      "compatibility": "",
+      "needs": [
+        "aws",
+        "kubectl"
+      ],
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "enrich-with-aws-security-agent",
+      "path": "library/skills/enrich-with-aws-security-agent",
+      "group": "AWS",
+      "what": "Automatically load this skill when investigating application outages, service degradation, or errors that could have security-related root causes — including unexplain…",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "eos-cost-analysis",
+      "path": "library/skills/eos-cost-analysis",
+      "group": "AWS",
+      "what": "Finds EKS, RDS/Aurora, Lambda, ElastiCache, and OpenSearch resources near or past End of Standard Support and estimates their Extended Support cost from live AWS pricing.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "firehose-operation-review",
+      "path": "library/skills/firehose-operation-review",
+      "group": "AWS",
+      "what": "Comprehensive Amazon Data Firehose (formerly Kinesis Data Firehose) review aligned with the AWS Well-Architected Framework and Firehose best practices.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "guardduty-cost-optimization",
+      "path": "library/skills/guardduty-cost-optimization",
+      "group": "AWS",
+      "what": "Identify and quantify Amazon GuardDuty cost optimization opportunities.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "investigation-cost-guardrail",
+      "path": "library/skills/investigation-cost-guardrail",
+      "group": "AWS",
+      "what": "Cost guardrail for AWS DevOps Agent that covers ALL AWS services and native agent tools.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [
+        "hosted"
+      ],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "live-streaming-event-readiness-review",
+      "path": "library/skills/live-streaming-event-readiness-review",
+      "group": "AWS",
+      "what": "Read-only readiness review that grades a streaming/OTT platform for a large-scale live event across 9 pillars and returns PASS/FAIL/N/A scorecards with prioritized rem…",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "msk-operations",
+      "path": "library/skills/msk-operations",
+      "group": "AWS",
+      "what": "Amazon MSK Provisioned operations, troubleshooting, and health assessment for Standard and Express brokers.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "network-log-analyzer",
+      "path": "library/skills/network-log-analyzer",
+      "group": "AWS",
+      "what": "Troubleshoots connectivity from VPC Flow Logs and packet captures: SG vs NACL rejects, TCP handshake and retransmission analysis, MTU, idle resets.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "rds-operation-review",
+      "path": "library/skills/rds-operation-review",
+      "group": "AWS",
+      "what": "Comprehensive Amazon RDS and Aurora operational review aligned with the AWS Well-Architected Framework and RDS/Aurora best practices.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "redshift-support-specialist",
+      "path": "library/skills/redshift-support-specialist",
+      "group": "AWS",
+      "what": "Amazon Redshift domain expertise for query optimization, operational reviews, and cost optimization on provisioned clusters and Serverless workgroups.",
+      "compatibility": "Requires the awslabs.redshift-mcp-server MCP server (https://pypi.org/project/awslabs.redshift-mcp-server/) to be connected as a capability provider.",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [
+        "server:aws-redshift-mcp-server"
+      ],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "sagemaker-ai-ops-review",
+      "path": "library/skills/sagemaker-ai-ops-review",
+      "group": "AWS",
+      "what": "Amazon SageMaker AI Operational Review.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "service-quota-check",
+      "path": "library/skills/service-quota-check",
+      "group": "AWS",
+      "what": "Use this skill during any incident investigation, capacity planning, or operational troubleshooting when the issue may be caused by hitting AWS service limits.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "skip-scheduled-maintenance",
+      "path": "library/skills/skip-scheduled-maintenance",
+      "group": "AWS",
+      "what": "Skip low-priority incidents during a scheduled maintenance window.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [
+        "hosted"
+      ],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "storage-ebs-operations",
+      "path": "library/skills/storage-ebs-operations",
+      "group": "AWS",
+      "what": "Troubleshoot Amazon EBS performance, volume modifications, snapshots, encryption, quotas and cost, and review an account's EBS setup with read-only checks.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "storage-fsx-windows-sla-optimizer",
+      "path": "library/skills/storage-fsx-windows-sla-optimizer",
+      "group": "AWS",
+      "what": "Read-only SLA-readiness, availability, and cost review of Amazon FSx for Windows File Server.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "storage-s3-resiliency-expertise",
+      "path": "library/skills/storage-s3-resiliency-expertise",
+      "group": "AWS",
+      "what": "S3 resiliency, security, and data protection review.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "support-cases",
+      "path": "library/skills/support-cases",
+      "group": "AWS",
+      "what": "ALWAYS use this skill in the beginning of any incident investigation, root cause analysis, or operational troubleshooting.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "opsai-capacity-cost",
+      "path": "library/skills/opsai-capacity-cost",
+      "group": "AWS Support",
+      "what": "A cost and capacity review skill for Amazon Bedrock: what drives spend by model, team or IAM caller, billing that doesn't add up, quota headroom, and cheaper models an…",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "recommends",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "opsai-incident-triage",
+      "path": "library/skills/opsai-incident-triage",
+      "group": "AWS Support",
+      "what": "An incident triage skill for Bedrock, SageMaker, AgentCore and self-hosted model calls.",
+      "compatibility": "",
+      "needs": [
+        "aws"
+      ],
+      "access": "reads",
+      "on": true,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "arize-incident-investigation",
+      "path": "library/skills/arize-incident-investigation",
+      "group": "Arize AX",
+      "what": "Investigate LLM and agent incidents with Arize AX traces, monitors, evals and prompt versions over MCP.",
+      "compatibility": "",
+      "needs": [
+        "connector:arize-ax"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "atlassian-capture-tasks-from-meeting-notes",
+      "path": "library/skills/atlassian-capture-tasks-from-meeting-notes",
+      "group": "Atlassian",
+      "what": "Turn meeting action items into Jira tasks with resolved assignees.",
+      "compatibility": "Requires AWS DevOps Agent with the Atlassian MCP connector and authorized Atlassian Cloud access.",
+      "needs": [
+        "connector:atlassian"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "atlassian-generate-status-report",
+      "path": "library/skills/atlassian-generate-status-report",
+      "group": "Atlassian",
+      "what": "Summarize Jira delivery progress and publish approved Confluence reports.",
+      "compatibility": "Requires AWS DevOps Agent with the Atlassian MCP connector and authorized Atlassian Cloud access.",
+      "needs": [
+        "connector:atlassian"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "atlassian-jira-sprint-dashboard",
+      "path": "library/skills/atlassian-jira-sprint-dashboard",
+      "group": "Atlassian",
+      "what": "Show sprint progress, work in progress, ownership and delivery risks.",
+      "compatibility": "Requires AWS DevOps Agent with the Atlassian MCP connector and authorized Atlassian Cloud access.",
+      "needs": [
+        "connector:atlassian"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "atlassian-mcp-code-search",
+      "path": "library/skills/atlassian-mcp-code-search",
+      "group": "Atlassian",
+      "what": "Find source code, callers and API consumers through Atlassian MCP.",
+      "compatibility": "Requires AWS DevOps Agent with the Atlassian MCP connector and authorized Atlassian Cloud access.",
+      "needs": [
+        "connector:atlassian"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "atlassian-search-company-knowledge",
+      "path": "library/skills/atlassian-search-company-knowledge",
+      "group": "Atlassian",
+      "what": "Find runbooks, prior incidents and technical context across Jira and Confluence.",
+      "compatibility": "Requires AWS DevOps Agent with the Atlassian MCP connector and authorized Atlassian Cloud access.",
+      "needs": [
+        "connector:atlassian"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "atlassian-spec-to-backlog",
+      "path": "library/skills/atlassian-spec-to-backlog",
+      "group": "Atlassian",
+      "what": "Convert an approved Confluence specification into a Jira epic and child work.",
+      "compatibility": "Requires AWS DevOps Agent with the Atlassian MCP connector and authorized Atlassian Cloud access.",
+      "needs": [
+        "connector:atlassian"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "atlassian-triage-issue",
+      "path": "library/skills/atlassian-triage-issue",
+      "group": "Atlassian",
+      "what": "Find duplicate bugs, previous fixes and regressions before creating Jira work.",
+      "compatibility": "Requires AWS DevOps Agent with the Atlassian MCP connector and authorized Atlassian Cloud access.",
+      "needs": [
+        "connector:atlassian"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "bluebox-observability",
+      "path": "library/skills/bluebox-observability",
+      "group": "Bluebox",
+      "what": "Ask Bluebox, the Dynatrace observability agent, about live service health, errors, latency and dependencies during investigations, changes and releases.",
+      "compatibility": "",
+      "needs": [
+        "connector:bluebox"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "bronto-dataset-discovery",
+      "path": "library/skills/bronto-dataset-discovery",
+      "group": "Bronto",
+      "what": "Find the Bronto datasets, filter keys and data coverage for an affected service before searching its logs.",
+      "compatibility": "",
+      "needs": [
+        "connector:bronto"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "bronto-error-investigation",
+      "path": "library/skills/bronto-error-investigation",
+      "group": "Bronto",
+      "what": "Find when an error started and what it is concentrated on - version, host, customer, endpoint or region - from Bronto logs.",
+      "compatibility": "",
+      "needs": [
+        "connector:bronto"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "bronto-log-search",
+      "path": "library/skills/bronto-log-search",
+      "group": "Bronto",
+      "what": "Write Bronto search filters and choose between error summaries, aggregates and raw events when searching logs.",
+      "compatibility": "",
+      "needs": [
+        "connector:bronto"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "clickstack-investigation",
+      "path": "library/skills/clickstack-investigation",
+      "group": "ClickHouse Observability",
+      "what": "Investigate incidents with ClickHouse Observability logs, traces and metrics through the ClickStack MCP server.",
+      "compatibility": "",
+      "needs": [
+        "connector:clickhouse-observability"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-ai-center",
+      "path": "library/skills/coralogix-ai-center",
+      "group": "Coralogix",
+      "what": "Investigate, evaluate, and manage Coralogix AI Center applications, models, and GenAI telemetry.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-alerts",
+      "path": "library/skills/coralogix-alerts",
+      "group": "Coralogix",
+      "what": "Shared Coralogix alert and case terminology, IDs, alert types, and routing guidance.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-case-analytics",
+      "path": "library/skills/coralogix-case-analytics",
+      "group": "Coralogix",
+      "what": "Analyze case counts, trends, distributions, and lifecycle metrics across a Coralogix case fleet.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-case-management",
+      "path": "library/skills/coralogix-case-management",
+      "group": "Coralogix",
+      "what": "Create and manage Coralogix Cases, including assignment, acknowledgement, resolution, muting, and links.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-cases",
+      "path": "library/skills/coralogix-cases",
+      "group": "Coralogix",
+      "what": "Inspect and manage Coralogix Cases, including events, notifications, comments, assignments, and status.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-dashboards",
+      "path": "library/skills/coralogix-dashboards",
+      "group": "Coralogix",
+      "what": "Analyze, create, and edit Coralogix dashboards, including dashboard JSON, filters, variables, and time ranges.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-data-usage",
+      "path": "library/skills/coralogix-data-usage",
+      "group": "Coralogix",
+      "what": "Analyze Coralogix data usage, billing units, quotas, anomalies, and consumption trends.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-dataprime",
+      "path": "library/skills/coralogix-dataprime",
+      "group": "Coralogix",
+      "what": "Write and troubleshoot DataPrime queries for Coralogix logs, spans, and custom datasets.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-datasets",
+      "path": "library/skills/coralogix-datasets",
+      "group": "Coralogix",
+      "what": "Discover Coralogix system and user-defined datasets and select sources for DataPrime queries.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-docs",
+      "path": "library/skills/coralogix-docs",
+      "group": "Coralogix",
+      "what": "Find and read official Coralogix documentation for platform features, setup, and integrations.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-infrastructure",
+      "path": "library/skills/coralogix-infrastructure",
+      "group": "Coralogix",
+      "what": "Find and inspect Coralogix infrastructure resources, health history, source data, and configuration changes.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-logs",
+      "path": "library/skills/coralogix-logs",
+      "group": "Coralogix",
+      "what": "Investigate Coralogix logs with log-specific fields, discovery guidance, and troubleshooting patterns.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-metrics-query",
+      "path": "library/skills/coralogix-metrics-query",
+      "group": "Coralogix",
+      "what": "Discover Coralogix metrics and write PromQL queries for custom and infrastructure investigations.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-olly",
+      "path": "library/skills/coralogix-olly",
+      "group": "Coralogix",
+      "what": "Use Olly to investigate Coralogix observability data, incidents, alerts, errors, and performance issues.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-rum",
+      "path": "library/skills/coralogix-rum",
+      "group": "Coralogix",
+      "what": "Query and troubleshoot Coralogix RUM telemetry, frontend performance, errors, sessions, and SDK setup.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-service-catalog",
+      "path": "library/skills/coralogix-service-catalog",
+      "group": "Coralogix",
+      "what": "Analyze service health, RED metrics, saturation, dependencies, and inventory through Coralogix Service Catalog.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-single-case",
+      "path": "library/skills/coralogix-single-case",
+      "group": "Coralogix",
+      "what": "Investigate one Coralogix Case in depth, including its lifecycle, comments, events, and notification deliveries.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-spans",
+      "path": "library/skills/coralogix-spans",
+      "group": "Coralogix",
+      "what": "Investigate individual Coralogix spans and traces using span attributes, timing, and DataPrime queries.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "coralogix-views",
+      "path": "library/skills/coralogix-views",
+      "group": "Coralogix",
+      "what": "Create, inspect, update, organize, and delete Coralogix saved log views and folders.",
+      "compatibility": "",
+      "needs": [
+        "connector:coralogix"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "cribl-investigation",
+      "path": "library/skills/cribl-investigation",
+      "group": "Cribl",
+      "what": "Investigate whether Cribl caused, witnessed, or is unrelated to an incident, and gather evidence from pipeline health, config, and Cribl Search data.",
+      "compatibility": "",
+      "needs": [
+        "connector:cribl"
+      ],
+      "access": "recommends",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "elastic-csp-investigation",
+      "path": "library/skills/elastic-csp-investigation",
+      "group": "Elastic",
+      "what": "Investigate AWS service issues (RDS, Lambda, SQS, ALB, EC2) from OpenTelemetry cloud metrics in Elastic.",
+      "compatibility": "Reads Elastic through Agent Builder MCP tools. Requires cloud-provider metrics ingested through EDOT (the OpenTelemetry `awscloudwatch` receiver) into `metrics-aws.<service>.otel-*` data streams. Base floor is Elasticsearch 8.11 or later, or Serverless; every query is ES|QL. Alert-state and SLO lookups access the Kibana Alerting and SLO APIs. Read-only.",
+      "needs": [
+        "connector:elastic"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "elastic-k8s-investigation",
+      "path": "library/skills/elastic-k8s-investigation",
+      "group": "Elastic",
+      "what": "Diagnose Kubernetes workload, node, and cluster issues.",
+      "compatibility": "Reads Elastic through Agent Builder MCP tools. Requires Kubernetes telemetry ingested through EDOT / the OpenTelemetry kube-stack collector into OTel-receiver-namespaced data streams. Base floor is Elasticsearch 8.11 or later, or Serverless. One query uses the `VALUES()` aggregation, which is GA on Serverless but preview from 8.14 and GA only in 9.4 on Stack; a `VALUES()`-free rewrite is given at the point of use. Alert-state lookups access the Kibana Alerting API.",
+      "needs": [
+        "connector:elastic"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "elastic-llm-obs",
+      "path": "library/skills/elastic-llm-obs",
+      "group": "Elastic",
+      "what": "Monitor and debug LLM applications and inference performance.",
+      "compatibility": "Reads Elastic through Agent Builder MCP tools. Requires an Elasticsearch deployment holding LLM telemetry from APM/OTLP traces or an Elastic LLM integration. Base floor is Elasticsearch 8.11+ or Serverless. The time-series path for integration metrics needs `TS` (Stack GA 9.4) and `TRANGE` (Stack GA 9.3); both are GA on Serverless. Below Stack 9.4 fall back to `FROM` with `BUCKET`. SLO and alerting lookups access the Kibana SLO and Alerting APIs.",
+      "needs": [
+        "connector:elastic"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "elastic-onboarding",
+      "path": "library/skills/elastic-onboarding",
+      "group": "Elastic",
+      "what": "Guide onboarding for new applications and services.",
+      "compatibility": "Reads Elastic through Agent Builder MCP tools for the verification step. Requires an OTLP destination reachable from the application — either the Elastic managed OTLP endpoint or an EDOT Collector. ES|QL verification requires Elasticsearch 8.11 or later. Covers Java, Python, .NET, and PHP runtimes.",
+      "needs": [
+        "connector:elastic"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "elastic-service-reliability",
+      "path": "library/skills/elastic-service-reliability",
+      "group": "Elastic",
+      "what": "Define and tune SLOs, burn-rate rules, and alert thresholds.",
+      "compatibility": "Reads Elastic through Agent Builder MCP tools. Requires Kibana 8.x or 9.x with a matching Elasticsearch cluster (self-managed, Elastic Cloud Hosted, or Serverless) and the Observability solution enabled. The cluster must have nodes carrying both the `transform` and `ingest` roles, since every SLO is backed by a continuous transform. Synthetics SLIs additionally require the Synthetics app and at least one configured monitor location.",
+      "needs": [
+        "connector:elastic"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "elastic-sre-triage",
+      "path": "library/skills/elastic-sre-triage",
+      "group": "Elastic",
+      "what": "Triage a degraded service in Elastic from SLOs, alerts, golden signals, dependencies and logs.",
+      "compatibility": "Reads Elastic through Agent Builder MCP tools. Base floor is Elasticsearch 8.11+ or Serverless. Three ES|QL features have fallbacks at their point of use: `FORK` (Stack GA 9.4), `CATEGORIZE` (Stack GA 9.1, Platinum licence) and `TS` (Stack GA 9.4); all are GA on Serverless. Reads APM/OTel traces, metrics and logs, the Kibana SLO and Alerting APIs, and the Elasticsearch ML APIs. Read-only.",
+      "needs": [
+        "connector:elastic"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "grafana-cloud-investigation",
+      "path": "library/skills/grafana-cloud-investigation",
+      "group": "Grafana Cloud",
+      "what": "Investigate incidents with Grafana Cloud metrics, logs, traces, dashboards, alerts and Grafana Assistant.",
+      "compatibility": "",
+      "needs": [
+        "connector:grafana-cloud"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "honeycomb-create-board",
+      "path": "library/skills/honeycomb-create-board",
+      "group": "Honeycomb",
+      "what": "Design a Honeycomb board from SLOs and queries, and create it after the operator approves the plan.",
+      "compatibility": "",
+      "needs": [
+        "connector:honeycomb"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "honeycomb-metrics-queries",
+      "path": "library/skills/honeycomb-metrics-queries",
+      "group": "Honeycomb",
+      "what": "Query Honeycomb OpenTelemetry metrics datasets with the right temporal and spatial aggregation.",
+      "compatibility": "",
+      "needs": [
+        "connector:honeycomb"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "honeycomb-observability-fundamentals",
+      "path": "library/skills/honeycomb-observability-fundamentals",
+      "group": "Honeycomb",
+      "what": "Explain the first principles behind Honeycomb: wide events, high cardinality and the core analysis loop.",
+      "compatibility": "",
+      "needs": [
+        "connector:honeycomb"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "honeycomb-production-investigation",
+      "path": "library/skills/honeycomb-production-investigation",
+      "group": "Honeycomb",
+      "what": "Investigate latency, errors, regressions and dependency failures with Honeycomb queries, BubbleUp and traces.",
+      "compatibility": "",
+      "needs": [
+        "connector:honeycomb"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "honeycomb-query-patterns",
+      "path": "library/skills/honeycomb-query-patterns",
+      "group": "Honeycomb",
+      "what": "Build and interpret Honeycomb queries on trace, log and event datasets.",
+      "compatibility": "",
+      "needs": [
+        "connector:honeycomb"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "honeycomb-slos-and-triggers",
+      "path": "library/skills/honeycomb-slos-and-triggers",
+      "group": "Honeycomb",
+      "what": "Interpret Honeycomb SLO compliance, budget burn and trigger status, and decide what to do.",
+      "compatibility": "",
+      "needs": [
+        "connector:honeycomb"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "honeycomb-verify-recent-trace",
+      "path": "library/skills/honeycomb-verify-recent-trace",
+      "group": "Honeycomb",
+      "what": "Find and summarize the Honeycomb traces a recent test or deployment produced.",
+      "compatibility": "",
+      "needs": [
+        "connector:honeycomb"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-agent-graphs",
+      "path": "library/skills/launchdarkly-agent-graphs",
+      "group": "LaunchDarkly",
+      "what": "Build and manage LaunchDarkly agent graphs: AgentControl configs connected by edges that hand off between agents.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-alert-investigation",
+      "path": "library/skills/launchdarkly-alert-investigation",
+      "group": "LaunchDarkly",
+      "what": "Diagnose a triggered LaunchDarkly observability alert: likely cause, scope and next steps.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-configs-create",
+      "path": "library/skills/launchdarkly-configs-create",
+      "group": "LaunchDarkly",
+      "what": "Create a LaunchDarkly AgentControl config in agent or completion mode, add its first variation and verify it.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-configs-targeting",
+      "path": "library/skills/launchdarkly-configs-targeting",
+      "group": "LaunchDarkly",
+      "what": "Choose which AgentControl config variation each context gets: default rule, percentage split, rules and individual targets.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-configs-update",
+      "path": "library/skills/launchdarkly-configs-update",
+      "group": "LaunchDarkly",
+      "what": "Change, retire or delete a LaunchDarkly AgentControl config or variation, such as its model, parameters or prompts.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-configs-variations",
+      "path": "library/skills/launchdarkly-configs-variations",
+      "group": "LaunchDarkly",
+      "what": "Add and compare AgentControl config variations to test models, prompts and parameters side by side.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-create-graph",
+      "path": "library/skills/launchdarkly-create-graph",
+      "group": "LaunchDarkly",
+      "what": "Chart LaunchDarkly logs, traces, errors, sessions and metrics, preview the graphs and save them to a dashboard.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-custom-metrics",
+      "path": "library/skills/launchdarkly-custom-metrics",
+      "group": "LaunchDarkly",
+      "what": "Define custom business metrics for AgentControl configs, check that their events arrive and read the results.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server. SDK examples use `launchdarkly-ai-server` 0.3.0+ (Python) or `@launchdarkly/ai-node` 0.3.0+ (Node.js).",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-experiment-setup",
+      "path": "library/skills/launchdarkly-experiment-setup",
+      "group": "LaunchDarkly",
+      "what": "Create, start and stop LaunchDarkly experiments with metrics, treatments and flag configuration, then pick a winner.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-flag-command",
+      "path": "library/skills/launchdarkly-flag-command",
+      "group": "LaunchDarkly",
+      "what": "Find a LaunchDarkly flag by name or key, tell similar flags apart and summarize its state.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-flag-discovery",
+      "path": "library/skills/launchdarkly-flag-discovery",
+      "group": "LaunchDarkly",
+      "what": "Audit LaunchDarkly flags for stale, launched or unused ones and check whether each is ready to remove.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "recommends",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-flag-release",
+      "path": "library/skills/launchdarkly-flag-release",
+      "group": "LaunchDarkly",
+      "what": "Record an automated, policy-aware rollout for the LaunchDarkly flag that guards a pull request's change.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server. Operates on a flag that already exists; does not create flags or edit code.",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-flag-targeting",
+      "path": "library/skills/launchdarkly-flag-targeting",
+      "group": "LaunchDarkly",
+      "what": "Turn LaunchDarkly flags on or off, change rollouts, rules and individual targets, or copy targeting between environments.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-guarded-rollout",
+      "path": "library/skills/launchdarkly-guarded-rollout",
+      "group": "LaunchDarkly",
+      "what": "Roll out a LaunchDarkly flag in guarded stages that watch metrics and roll back automatically on a regression.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-investigate",
+      "path": "library/skills/launchdarkly-investigate",
+      "group": "LaunchDarkly",
+      "what": "Find the root cause of a bug or anomaly in LaunchDarkly logs, traces, errors, sessions and metrics.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-metric-choose",
+      "path": "library/skills/launchdarkly-metric-choose",
+      "group": "LaunchDarkly",
+      "what": "Pick the primary and guardrail metrics for a LaunchDarkly experiment, guarded rollout or release policy.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-online-evals",
+      "path": "library/skills/launchdarkly-online-evals",
+      "group": "LaunchDarkly",
+      "what": "Attach LLM-as-a-judge evaluators to AgentControl config variations, set sampling rates and track quality scores.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server. SDK examples use `launchdarkly-ai-server` 0.3.0+ (Python) or `@launchdarkly/ai-node` 0.3.0+ (Node.js).",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-snippets",
+      "path": "library/skills/launchdarkly-snippets",
+      "group": "LaunchDarkly",
+      "what": "Create and manage reusable prompt snippets that keep instructions and guardrails consistent across AgentControl configs.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "launchdarkly-tools",
+      "path": "library/skills/launchdarkly-tools",
+      "group": "LaunchDarkly",
+      "what": "Define tools (function calling) for AgentControl configs and attach them to config variations.",
+      "compatibility": "Requires the remotely hosted LaunchDarkly MCP server",
+      "needs": [
+        "connector:launchdarkly"
+      ],
+      "access": "changes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "neo4j-support-specialist",
+      "path": "library/skills/neo4j-support-specialist",
+      "group": "Neo4j",
+      "what": "Diagnoses self-managed Neo4j 2026.x on EKS, ECS or EC2 from container output, orchestrator state, configuration and CloudWatch, using runbooks built from common Neo4j …",
+      "compatibility": "",
+      "needs": [
+        "connector:neo4j"
+      ],
+      "access": "recommends",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "sumo-logic-investigator",
+      "path": "library/skills/sumo-logic-investigator",
+      "group": "Sumo Logic",
+      "what": "Query Sumo Logic logs, alerts, dashboards and SIEM insights to investigate incidents.",
+      "compatibility": "",
+      "needs": [
+        "connector:sumo-logic"
+      ],
+      "access": "acts-after-yes",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "skill",
+      "name": "wiz-security-context",
+      "path": "library/skills/wiz-security-context",
+      "group": "Wiz",
+      "what": "Tell operational issues from security incidents with the affected resource's Wiz security context.",
+      "compatibility": "",
+      "needs": [
+        "connector:wiz"
+      ],
+      "access": "reads",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "template",
+      "name": "devops-agent-alarm-investigations",
+      "group": "AWS",
+      "what": "Forwards Amazon CloudWatch alarms to an AWS Ops Agent (formerly AWS DevOps Agent) generic webhook, so each alarm opens an investigation.",
+      "path": "library/cloudformation/devops-agent-alarm-investigations",
+      "files": [
+        "devops-agent-alarm-investigations.yaml"
+      ],
+      "access": "deploys",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    },
+    {
+      "kind": "template",
+      "name": "devops-agent-skill-policies",
+      "group": "AWS",
+      "what": "Adds the extra IAM permissions individual skills need to an AWS Ops Agent (formerly AWS DevOps Agent) role, on top of the AWS managed policy [`AIDevOpsAgentAccessPolic…",
+      "path": "library/cloudformation/devops-agent-skill-policies",
+      "files": [
+        "devops-agent-skill-policies.yaml"
+      ],
+      "access": "deploys",
+      "on": false,
+      "needs_extra": [],
+      "reason": "",
+      "approved_by": "",
+      "approved_on": ""
+    }
+  ]
+}

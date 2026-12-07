@@ -2,20 +2,31 @@
 # Copy a catalogue plugin into its own folder under a new name, keep its licence and origin,
 # and list everything in it that can run commands or change things. Never edits marketplace.json.
 # Usage: fork.sh <source-plugin-folder> <new-name> [--dest <parent-folder>] [--notice <NOTICE file>]
+#        fork.sh --library <vendor-library-folder> <new-name> [--exclude <path-ending>]... [--dest ...] [--notice ...]
+# --library: the source is a vendor's library with no plugin manifest (skills, helpers, connectors as plain folders).
+#   It is copied unchanged into <new-name>/library/, and a minimal plugin.json is written beside it; nothing in the
+#   library loads until the plugin's manifest names it. --exclude leaves out every path ending in the given text
+#   (for example recorded test output); each one is recorded in UPSTREAM.md.
 # Exit: 0 copied · 2 bad input · 3 destination exists · 4 no licence · 5 a link leaves the plugin
 #       6 a file name holds a control character
 set -eu
 # Text from the source (names, keys, commands) never carries control characters into the output.
 clean() { LC_ALL=C tr -d '\001-\010\013-\037\177'; }
 
-usage() { echo "usage: fork.sh <source-plugin-folder> <new-name> [--dest <parent>] [--notice <NOTICE>]" >&2; exit 2; }
+usage() { echo "usage: fork.sh [--library] <source-folder> <new-name> [--exclude <path-ending>]... [--dest <parent>] [--notice <NOTICE>]" >&2; exit 2; }
+library=0
+[ "${1:-}" = "--library" ] && { library=1; shift; }
 [ $# -ge 2 ] || usage
 src_in=$1; name=$2; shift 2
-dest_parent=""; notice=""
+dest_parent=""; notice=""; excludes=""
 while [ $# -gt 0 ]; do
   case $1 in
     --dest) [ $# -ge 2 ] || usage; dest_parent=$2; shift 2 ;;
     --notice) [ $# -ge 2 ] || usage; notice=$2; shift 2 ;;
+    --exclude)
+      [ $# -ge 2 ] && [ "$library" = 1 ] || usage
+      case $2 in (""|/*|*..*|*[!A-Za-z0-9._/-]*) echo "--exclude '$2' must be a plain path ending (letters, digits, . _ - /)" >&2; exit 2 ;; esac
+      excludes="$excludes ${2%/}"; shift 2 ;;
     *) usage ;;
   esac
 done
@@ -40,10 +51,17 @@ if [ -L "$src_in" ] && [ ! -e "$src_in" ]; then
 fi
 [ -d "$src_in" ] || { echo "source '$src_in' is not a folder" >&2; exit 2; }
 src=$(cd -P "$src_in" && pwd -P)
-[ -f "$src/.claude-plugin/plugin.json" ] || { echo "source '$src_in' has no .claude-plugin/plugin.json: not a plugin" >&2; exit 2; }
+if [ "$library" = 1 ]; then
+  [ ! -f "$src/.claude-plugin/plugin.json" ] || { echo "source '$src_in' is already a plugin: copy it without --library" >&2; exit 2; }
+else
+  [ -f "$src/.claude-plugin/plugin.json" ] || { echo "source '$src_in' has no .claude-plugin/plugin.json: not a plugin (a vendor library with no manifest is copied with --library)" >&2; exit 2; }
+fi
 [ -n "$dest_parent" ] || dest_parent=$(dirname "$src_in")
 dest="$dest_parent/$name"
 [ ! -e "$dest" ] || { echo "'$dest' already exists: choose another name or remove it first" >&2; exit 3; }
+[ -z "$notice" ] || [ -f "$notice" ] || { echo "NOTICE file '$notice' not found: nothing written" >&2; exit 2; }
+# From here on the copy is all or nothing: a step that fails removes what was written, so the next run is not refused.
+copied=0; trap '[ "$copied" = 1 ] || rm -rf "$dest"' EXIT
 
 # A file name with a new line or an escape could forge or hide a line of the review list: refuse it.
 bad=$(LC_ALL=C find "$src" -name "$(printf '*[\001-\037\177]*')" | wc -l | tr -d ' ')
@@ -82,16 +100,35 @@ if top=$(git -C "$src" rev-parse --show-toplevel 2>/dev/null); then
   commit=$(git -C "$src" rev-parse HEAD)
   repo_url=$(git -C "$src" remote get-url origin 2>/dev/null || echo unknown)
   repo_url=$(printf '%s' "$repo_url" | sed -E 's#^([A-Za-z][A-Za-z0-9+.-]*://)[^/@]*@#\1#' | clean)
-  rel=$(printf '%s' "${src#"$top"/}" | clean | tr -d '|`')
+  if [ "$src" = "$top" ]; then rel="."; else rel=$(printf '%s' "${src#"$top"/}" | clean | tr -d '|`'); fi
 fi
-old_name=$(sed -n 's/^[[:space:]]*"name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$src/.claude-plugin/plugin.json" | head -n 1 | clean | tr -d '|`')
-
-mkdir -p "$dest_parent"
-cp -RL "$src" "$dest"
+left_out=""
+if [ "$library" = 1 ]; then
+  old_name=$(basename "$src" | clean | tr -d '|`"\\')
+  mkdir -p "$dest/.claude-plugin"
+  cp -RL "$src" "$dest/library"
+  rm -rf "$dest/library/.git"
+  for e in $excludes; do
+    # matched from inside the copy, so an ending can never name the copy itself or anything outside it
+    n=$(cd "$dest/library" && find . -path "*/$e" -prune -print | wc -l | tr -d ' ')
+    (cd "$dest/library" && find . -path "*/$e" -prune -exec rm -rf {} +)
+    left_out="$left_out\`$e\` ($n), "
+  done
+  left_out=${left_out%, }
+else
+  old_name=$(sed -n 's/^[[:space:]]*"name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$src/.claude-plugin/plugin.json" | head -n 1 | clean | tr -d '|`')
+  mkdir -p "$dest_parent"
+  cp -RL "$src" "$dest"
+fi
 
 # Licence: keep the plugin's own; else take the repository's, cut at the end of the licence text.
 licence_file=""
-for f in LICENSE LICENSE.txt LICENSE.md COPYING; do
+if [ "$library" = 1 ]; then # the library's own licence file is also the copy's
+  for f in LICENSE LICENSE.txt LICENSE.md COPYING; do
+    [ -f "$dest/library/$f" ] && { cp "$dest/library/$f" "$dest/$f"; licence_file="$f (the library's own)"; break; }
+  done
+fi
+[ -n "$licence_file" ] || for f in LICENSE LICENSE.txt LICENSE.md COPYING; do
   [ -f "$dest/$f" ] && { licence_file="$f (the plugin's own)"; break; }
 done
 if [ -z "$licence_file" ] && [ -n "${top:-}" ] && [ -f "$top/LICENSE" ]; then
@@ -108,8 +145,20 @@ licence_name=$(head -n 5 "$dest/LICENSE"* 2>/dev/null | grep -o -m 1 -E "Apache 
 [ "$licence_name" = "Apache License" ] && licence_name="Apache-2.0"
 
 # Rename: only the plugin's own name, the first "name" key in plugin.json.
+# A library has no manifest: write the least one that names the plugin; the library loads nothing until it is named there.
 pj="$dest/.claude-plugin/plugin.json"
-awk -v n="$name" 'done==0 && /"name"[[:space:]]*:/ { sub(/"name"[[:space:]]*:[[:space:]]*"[^"]*"/, "\"name\": \"" n "\""); done=1 } { print }' "$pj" > "$pj.tmp" && mv "$pj.tmp" "$pj"
+if [ "$library" = 1 ]; then
+  cat > "$pj" <<MAN
+{
+  "name": "$name",
+  "version": "0.1.0",
+  "description": "Copied from the $old_name library; origin and review list in UPSTREAM.md.",
+  "license": "$licence_name"
+}
+MAN
+else
+  awk -v n="$name" 'done==0 && /"name"[[:space:]]*:/ { sub(/"name"[[:space:]]*:[[:space:]]*"[^"]*"/, "\"name\": \"" n "\""); done=1 } { print }' "$pj" > "$pj.tmp" && mv "$pj.tmp" "$pj"
+fi
 
 # Review list: everything that can run a command, reach a service or change files. It never fails open:
 # a file that cannot be read is listed as "check by hand", never left out.
@@ -196,17 +245,23 @@ review=$(printf '%s\n' "$review" | clean | awk 'NF && !seen[$0]++')
 [ -n "$review" ] || review="- nothing found that runs commands, reaches a service or changes files"
 
 today=$(date +%Y-%m-%d)
+source_kind=plugin; left_out_row=""
+if [ "$library" = 1 ]; then
+  source_kind="library, copied unchanged into \`library/\`,"
+  [ -z "$left_out" ] || left_out_row="
+| Left out | $left_out |"
+fi
 notice_line="  $name  derived on $today from $repo_url ($rel, commit $commit)  $licence_name  $dest"
 cat > "$dest/UPSTREAM.md" <<REC
 # Origin of $name
 
 | | |
 |---|---|
-| Copied from | \`$rel\` (plugin \`$old_name\`) |
+| Copied from | \`$rel\` ($source_kind \`$old_name\`) |
 | Repository | $repo_url |
 | Pinned commit | \`$commit\` |
 | Copied on | $today |
-| Licence | $licence_name, $licence_file |
+| Licence | $licence_name, $licence_file |$left_out_row
 
 Changes from the source are this team's own. To take an upstream update, compare the source at the commit above with
 the new pin, and apply only what the team approves. This folder never changes by itself.
@@ -230,6 +285,7 @@ if [ -n "$notice" ]; then
   fi
 fi
 
+copied=1
 echo "Copied $src_in to $dest as '$name' (was '$old_name')."
 echo "Origin: $repo_url, $rel, commit $commit. Licence: $licence_name ($licence_file)."
 echo "Review before it ships:"

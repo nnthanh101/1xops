@@ -48,6 +48,7 @@ jobs:
           v="$RUNNER_TEMP/v/node_modules/.bin/claude"
           "$v" plugin validate --strict .
           "$v" plugin validate --strict plugins/1xops
+          "$v" plugin validate --strict plugins/1ops
       - name: Upstream link resolves
         run: |
           for p in plugins/*/; do
