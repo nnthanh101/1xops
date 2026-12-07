@@ -36,7 +36,7 @@ sh plugins/1ops/scripts/switch.sh off aws-routing --by "Head of Platform"
 ```
 
 - `switch.json` is the one record: every part, what it needs, what it can do, whether it is on, and who approved it.
-- The switch writes what a session reads: the two lists in `.claude-plugin/plugin.json`, `.mcp.json`, the helper
+- The switch writes what a session reads: the two lists in the plugin manifest (`plugin.json`), `.mcp.json`, the helper
   files in `agents/`, and the two tables. `switch.sh status` fails if any of them was edited by hand.
 - A group turns on only its read-only parts. A part that can change things is turned on by name, with the approving role.
 - Nothing in `library/` is edited, moved or deployed.
@@ -61,6 +61,7 @@ AWS wrote these files for its own hosted service. Here they run in your workspac
 | `UPSTREAM.md` | Origin, pinned commit, what was left out, and the list to review before it ships |
 | `plugin-overview.html` | The plugin on one page: what it answers, the decision asked, what is proven and what is not. Open it in a browser |
 | `agent-overview-<review>.html` | One page per review that is on (seven): what it answers, how to ask, what it needs |
+| `pages/` | The pages' source: two layouts and one data file per page. Change a data file or a layout, then run `python3 ../1xops/skills/overview/scripts/pages.py build .`; the pages are output and are never edited by hand |
 | `plugin.xlsx`, `overview.css`, `agent.css` | The facts behind the pages, and their styles |
 
 ## Licence and governance

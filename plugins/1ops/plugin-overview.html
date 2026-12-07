@@ -252,7 +252,7 @@
         </div>
         <div class="og">checks</div>
         <ol class="oc" data-slot="Proof.checks">
-          <li><span class="ci">✅</span><span class="cn"><b>Strict validation</b><span class="st">passed</span></span><span class="cd">claude plugin validate --strict · 2026-12-08, on a fresh clone of develop · the files are well formed</span></li>
+          <li><span class="ci">✅</span><span class="cn"><b>Strict validation</b><span class="st">passed</span></span><span class="cd">the plugin validator in strict mode · 2026-12-08, on a fresh clone of develop · the files are well formed</span></li>
           <li><span class="ci">✅</span><span class="cn"><b>Switch tables</b><span class="st">tables: current</span></span><span class="cd">scripts/switch.sh status · 2026-12-08, on a fresh clone of develop · the lists and tables match the record</span></li>
           <li><span class="ci">✅</span><span class="cn"><b>Load check</b><span class="st">3 of 3 match</span></span><span class="cd">what a new session listed: by default, with one partner group on, and with it off again · 2026-12-07; the default list again on 2026-12-08 from a fresh clone · not a real case</span></li>
           <li><span class="ci">➖</span><span class="cn"><b>Copy check</b><span class="st">drift: ok (0 compared)</span></span><span class="cd">plugin/scripts/drift-check.sh · 2026-12-07 · it compared nothing for this plugin</span></li>
@@ -299,7 +299,7 @@
       <table>
         <thead><tr><th>Place</th><th>What runs there</th><th>Sign-in and record</th><th>State</th></tr></thead>
         <tbody data-slot="Plugin.surfaces_rows">
-          <tr><td>Claude Code, project folder</td><td>38 skills, 7 agents and the switch script, loaded from a clone</td><td>the organisation's AWS read-only sign-in (planned); the record is switch.json in the team's own repository</td><td><span class="tag">🟡 built · loads; no case has run</span></td></tr>
+          <tr><td>Coding assistant, project folder</td><td>38 skills, 7 agents and the switch script, loaded from a clone</td><td>the organisation's AWS read-only sign-in (planned); the record is switch.json in the team's own repository</td><td><span class="tag">🟡 built · loads; no case has run</span></td></tr>
           <tr><td>Chat and desktop, no shell</td><td>not tried</td><td>not yet</td><td><span class="tag">not yet</span></td></tr>
           <tr><td>Hosted agent</td><td>not tried; schedules, memories and approval cards are not provided</td><td>not yet</td><td><span class="tag">not yet</span></td></tr>
         </tbody>
@@ -380,7 +380,7 @@
         <details><summary>"running cost not yet measured"; no business case</summary><p>Not yet measured, because no run on a real account is on file. One read-only review of AWS health events on a real organisation, compared line by line with an earlier record, will measure it; the run reports its own cost.</p></details>
         <details><summary>"The read-only AWS sign-in is the boundary"; "not changing a cloud resource is an instruction"</summary><p>Each agent file opens with a 1ops note: "Never run a command that creates, changes or deletes anything". The agents keep a command line (tools: Read, Grep, Glob, Bash, Skill), so the plugin does not block a write; the read-only identity does (CONNECTORS.md, SKILLS.md: "The identity is the boundary"). 1xops doctor on 2026-12-08 showed both AWS sign-ins signed out: no cloud call was made.</p></details>
         <details><summary>"No part that can change things is turned on without a named role"</summary><p>scripts/switch.sh: a part that is not read-only is skipped with "say who approved it with --by &lt;role&gt;"; in a group it is skipped unless named or --all is given. Editing switch.json by hand is not blocked; "switch.sh status" then fails.</p></details>
-        <details><summary>Version "0.1.0 · not released"; Shipped "draft"</summary><p>.claude-plugin/plugin.json: version 0.1.0. On 2026-12-08 plugins/1ops is on the develop branch and has no release tag. .claude-plugin/marketplace.json lists one plugin, and it is not 1ops.</p></details>
+        <details><summary>Version "0.1.0 · not released"; Shipped "draft"</summary><p>The plugin manifest (plugin.json): version 0.1.0. On 2026-12-08 plugins/1ops is on the develop branch and has no release tag. The marketplace list (marketplace.json) lists one plugin, and it is not 1ops.</p></details>
         <details><summary>Copy check</summary><p>plugin/scripts/drift-check.sh plugins/1ops, 2026-12-07: "drift: ok (0 compared)". It compared nothing, so it says nothing about copied rules.</p></details>
       </div>
     </div>

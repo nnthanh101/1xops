@@ -190,7 +190,7 @@
     <div class="joint s-j2" aria-hidden="true"><span class="pulse"></span></div>
 
     <div class="s-a3 node">
-      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-share"/></svg></span><h2>Deliverable</h2><span class="node-meta">one report · in the reply</span></div>
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-share"/></svg></span><h2>Deliverable</h2><span class="node-meta" data-slot="Deliverable.meta">one report · in the reply</span></div>
       <div class="node-body" data-slot="Deliverables.items">
         <div class="field-k">operations team · Head of Platform · finance lead</div>
         <div class="dl"><span class="dl-i"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><div class="dl-b"><div class="dl-h"><b>EOS Cost Impact Report — [date]</b></div><div class="dl-s"><span class="who">section 1</span> · Executive Summary: total monthly and annual Extended Support cost, affected resource count, top impacted accounts</div><div class="dl-s"><span class="who">section 2</span> · Cost Breakdown by Service: totals with resource counts</div><div class="dl-s"><span class="who">section 3</span> · Resource Detail Table: ARN, version, EOS status, monthly cost, urgency, recommended upgrade target</div><div class="dl-s"><span class="who">section 4</span> · Upgrade Recommendations: one path per version, with AWS documentation links</div><div class="dl-s"><span class="who">section 5</span> · Security Risk, if any: deprecated Lambda runtimes</div></div></div>
@@ -271,7 +271,7 @@
       <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><h2>Where each statement comes from</h2><span class="lane-meta">read 2026-12-07</span></div>
       <div class="lane-body"><div class="overflow"><table>
         <thead><tr><th>Statement</th><th>Source</th></tr></thead>
-        <tbody>
+        <tbody data-slot="Proof.sources">
           <tr><td>What it finds and calculates, the seven steps, read-only, never guess a date or price, skip an unreadable account, the five report sections, the summary message</td><td class="mono">agents/eos-cost-analysis.md · library/custom-agents/eos-cost-analysis/SYSTEM_PROMPT.md (UPSTREAM.md: same text)</td></tr>
           <tr><td>Reading tools only; Write, Edit and NotebookEdit removed; changes written out for a person; the report returned in the reply</td><td class="mono">agents/eos-cost-analysis.md (tools, disallowedTools, the 1ops note)</td></tr>
           <tr><td>On, reads, one skill, no approving role recorded</td><td class="mono">switch.json (helper eos-cost-analysis; skill eos-cost-analysis) · SKILLS.md</td></tr>

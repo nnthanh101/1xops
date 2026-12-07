@@ -30,3 +30,6 @@ each report and may warn, edit or remove content, or remove a person from the pr
 Files copied from a vendor keep that vendor's own rules for the vendor's repository. For AWS's library in
 `plugins/1ops/library/`, contributions to AWS's project follow the
 [Amazon Open Source Code of Conduct](https://aws.github.io/code-of-conduct).
+
+---
+Copyright 2026 Nhat-Thanh Nguyen (nnthanh101@gmail.com), OceanSoft.io. Apache-2.0.

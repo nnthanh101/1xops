@@ -1,0 +1,310 @@
+<!doctype html>
+<!-- Brand sheet: no colours given, so the neutral defaults stay. Every fact below names its source in "Evidence behind the claims". -->
+<html lang="en" data-slot="Brand.colours">
+<head>
+<meta charset="utf-8">
+<!-- Plugin board page from 1xops /1xops:overview. Copyright 2026 Nhat-Thanh Nguyen (nnthanh101@gmail.com), OceanSoft.io.
+     Apache-2.0; design derived from 1xOps/managed-agents and Anthropic's reference skill (see UPSTREAM.md). -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title data-slot="Brand.title"></title>
+<!-- overview.css is copied once next to this page; the link stays relative, never inline a <style> block -->
+<link rel="stylesheet" href="overview.css">
+<script>
+  /* theme: system by default; the switch stores the reader's choice for this page only */
+  (function () { try { var t = localStorage.getItem('plugin-overview-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+</head>
+<body>
+<!-- Every fact on this page comes from plugin.xlsx (sheet · column named in each data-slot) or a plugin file.
+     A slot with no source says "not yet" or "open"; never a guess. Edit slots in place; never rewrite the page. -->
+<div class="wrap">
+
+  <!-- ── 1 · identity, state, four stat cells ── -->
+  <div class="topbar">
+    <div class="ident">
+      <div class="sigil brand-mark" data-slot="Brand.logo"></div>
+      <div>
+        <div class="title-row">
+          <h1 data-slot="Plugin.name"></h1>
+          <span class="statepill live" data-slot="Plugin.state" title="Listed: the plugin has an entry in the marketplace file of this repository"></span>
+        </div>
+        <div class="byline"><span class="brand-name" data-slot="Brand.name"></span> · <span data-slot="Job.owner"></span> · <span data-slot="Job.domain"></span> · updated <span data-slot="Plugin.updated"></span></div>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-choice="" aria-pressed="true">auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">dark</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-k">Version</div><div class="stat-v" data-slot="Plugin.version"></div></div>
+      <div class="stat"><div class="stat-k">Runs in</div><div class="stat-v" data-slot="Plugin.surfaces"></div></div>
+      <div class="stat"><div class="stat-k">Can change things</div><div class="stat-v" data-slot="Access.count_change"></div></div>
+      <div class="stat"><div class="stat-k">Shipped</div><div class="stat-v" data-slot="Plugin.listed"></div></div>
+    </div>
+  </div>
+
+  <!-- ── 2 · the value ── -->
+  <div class="value">
+    <p class="value-lede" data-slot="Job.value"></p>
+    <div class="chips fit" data-slot="Job.fit"></div>
+    <p class="value-sub" data-slot="Access.summary"></p>
+    <p class="value-sub" data-slot="Plugin.fit"></p>
+    <p class="value-sub" data-slot="Job.cost"></p>
+  </div>
+
+  <!-- ── 3 · business case: left out. No baseline, target or measured result is on file; the gap is said once, in "Not yet" below. ── -->
+
+  <!-- ── 4 · the decision asked ── -->
+  <div class="lane decision">
+    <div class="lane-head"><span class="node-icon">🧭</span><h2>Decision asked</h2><span class="lane-meta" data-slot="Job.reviewed"></span></div>
+    <div class="lane-body">
+      <p class="value-proof" data-slot="Job.decision"></p>
+      <p class="value-sub" data-slot="Job.decision_terms"></p>
+      <p class="value-sub" data-slot="Job.pilot_why"></p>
+      <div class="chips" data-slot="Job.pilot_terms"></div>
+      <div class="cfoot" data-slot="Proof.proven"></div>
+      <div class="cfoot" data-slot="Proof.not_yet"></div>
+    </div>
+  </div>
+
+  <!-- ── 4b · what you can build from: the lines catalogue-count.sh printed ── -->
+  <p class="lane-label" data-slot="Catalogue.label"></p>
+  <div class="figures" data-slot="Catalogue.kinds"></div>
+
+  <!-- ── 5 · how it works ── -->
+  <p class="lane-label">How it works · for the CTO</p>
+  <div class="schema3">
+    <p class="col-title s-t1">Starts</p>
+    <p class="col-title s-t2">Plugin</p>
+    <p class="col-title s-t3">Hands over</p>
+
+    <div class="s-a1 node key">
+      <div class="node-head"><span class="node-icon">▶️</span><h2>Trigger</h2></div>
+      <div class="node-body">
+        <div class="mode">
+          <div class="mode-h">💬 A person types a step <span class="chip good">0.4.5</span></div>
+          <dl class="kv">
+            <dt>runs</dt><dd><code data-slot="Components.trigger"></code></dd>
+            <dt>when</dt><dd data-slot="Job.trigger"></dd>
+          </dl>
+        </div>
+        <div class="mode">
+          <div class="mode-h">🪝 Session start <span class="chip">runs without being asked</span></div>
+          <dl class="kv">
+            <dt>runs</dt><dd><code>1xops doctor --hook --within 4</code></dd>
+            <dt>when</dt><dd>a session starts, resumes or is cleared; it speaks only in a folder with a <code>.env.1xops</code></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="joint s-j1" aria-hidden="true"><span class="pulse"></span></div>
+
+    <div class="s-a2">
+      <div class="node key">
+        <div class="node-head"><span class="node-icon">🧩</span><h2>Plugin · <span data-slot="Plugin.name"></span></h2></div>
+        <div class="node-body">
+          <div class="field"><div class="field-k">What it does</div>
+            <p class="job" data-slot="Job.description"></p></div>
+          <div class="field"><div class="field-k">How · Business rules sheet</div>
+            <div class="steps" data-slot="Rules.steps"></div></div>
+          <div class="field"><div class="field-k">Never · Access sheet</div>
+            <div class="chips" data-slot="Access.never"></div></div>
+          <p class="note proof" data-slot="Access.stop"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-e env-band">
+      <div class="node-foot env-foot">
+        <div class="env-l"><span class="env-k">runs</span><span data-slot="Plugin.host"></span></div>
+        <div class="env-l"><span class="env-k">reads</span><span data-slot="Integrations.reads"></span></div>
+        <div class="env-l"><span class="env-k">identity</span><span data-slot="Integrations.identity"></span></div>
+      </div>
+    </div>
+    <div class="joint s-j2" aria-hidden="true"><span class="pulse"></span></div>
+
+    <div class="s-a3 node">
+      <div class="node-head"><span class="node-icon">📤</span><h2>Deliverables</h2></div>
+      <div class="node-body" data-slot="Job.deliverables"></div>
+    </div>
+
+    <div class="s-b2">
+      <div class="attach-grid">
+        <div class="attach">
+          <h3>📄 Skills<span class="where w-box">5 + 5 earlier names</span></h3>
+          <ul class="plist stack" data-slot="Components.skills"></ul>
+          <div class="cfoot"><span class="cf-i">🧪</span><span>Replay the evals before a new version ships</span></div>
+        </div>
+        <div class="attach ghost">
+          <h3>💬 Commands<span class="where w-none">none</span></h3>
+          <ul class="plist stack" data-slot="Components.commands"></ul>
+        </div>
+        <div class="attach">
+          <h3>🔌 Connectors<span class="where w-plat">own sign-in, first use</span></h3>
+          <ul class="plist stack" data-slot="Integrations.connectors"></ul>
+          <div class="cfoot"><span class="cf-i">✋</span><span>The builder's one connector can only read</span></div>
+        </div>
+        <div class="attach">
+          <h3>🪝 Hooks<span class="where w-box">1</span></h3>
+          <ul class="plist stack" data-slot="Components.hooks"></ul>
+        </div>
+        <div class="attach ghost">
+          <h3>🤖 Agents<span class="where w-none">none</span></h3>
+          <ul class="plist stack" data-slot="Components.agents"></ul>
+        </div>
+        <div class="attach">
+          <h3>🧭 Origin<span class="where w-box">licence kept</span></h3>
+          <ul class="plist stack" data-slot="Origin.parts"></ul>
+          <div class="cfoot"><span class="cf-i">📜</span><span>Copied parts keep their licence, NOTICE line and pinned commit</span></div>
+        </div>
+      </div>
+      <p class="lights-legend" aria-label="Status lights"><span>🟢 proven on a real case</span><span>🟡 built, not proven</span><span>🔵 planned</span></p>
+    </div>
+
+    <div class="s-b3 node key">
+      <div class="node-head"><span class="node-icon">🎯</span><h2>Proof</h2><span class="node-meta">pass mark</span></div>
+      <div class="node-body">
+        <div class="og">ready · what each sign-in needs</div>
+        <div data-slot="Readiness.rows"></div>
+        <div class="og">checks</div>
+        <ol class="oc" data-slot="Proof.checks"></ol>
+        <div class="cfoot"><span class="cf-i">🧾</span><span>Proof comes from a real case, never made-up data</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 6 · architecture ── -->
+  <p class="lane-label">Architecture · for the head of architecture</p>
+  <div class="lane">
+    <div class="lane-head"><span class="node-icon">🗺️</span><h2 data-slot="Arch.title"></h2><span class="lane-meta" data-slot="Arch.record"></span></div>
+    <div class="lane-body">
+      <div class="overflow">
+        <svg viewBox="0 0 960 220" role="img" aria-labelledby="arch-t arch-d" style="display:block;min-width:720px;width:100%;height:auto;color:var(--ink);font-family:var(--sans)">
+          <title id="arch-t">1xops data flow</title>
+          <desc id="arch-d">The builder reads the last real run of a job and the catalogue of approved parts. It writes a workflow spec and a workbook with one sheet per role. It builds a plugin folder from approved parts and checks it. A person reviews, commits and lists it.</desc>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor" opacity=".55"/></marker></defs>
+          <g fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.2">
+            <rect x="8" y="46" width="208" height="150" rx="10"/><rect x="250" y="46" width="208" height="150" rx="10"/><rect x="492" y="46" width="208" height="150" rx="10"/><rect x="734" y="46" width="208" height="150" rx="10"/>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#ah)"><path d="M216 121H248"/><path d="M458 121H490"/><path d="M700 121H732"/></g>
+          <g fill="currentColor" font-size="11" opacity=".6" style="font-family:var(--mono);letter-spacing:.06em"><text x="8" y="32">1 · READ</text><text x="250" y="32">2 · DECIDE BY ROLE</text><text x="492" y="32">3 · BUILD AND CHECK</text><text x="734" y="32">4 · A PERSON</text></g>
+          <g fill="currentColor" font-size="14" font-weight="600"><text x="22" y="72">Last run and catalogue</text><text x="264" y="72">Spec and workbook</text><text x="506" y="72">Plugin folder</text><text x="748" y="72">Decides</text></g>
+          <g fill="currentColor" font-size="12" opacity=".8">
+            <text x="22" y="96">the job as it was last done</text><text x="22" y="114">39 plugins of approved parts</text>
+            <text x="264" y="96">one sheet per role</text><text x="264" y="114">rules, sources, approvals</text>
+            <text x="506" y="96">approved parts only</text><text x="506" y="114">origin and licence kept</text><text x="506" y="132">validation and copy check</text>
+            <text x="748" y="96">reviews and commits</text><text x="748" y="114">the owner lists what ships</text>
+          </g>
+          <g font-size="11" style="font-family:var(--mono);fill:var(--live-bright)"><text x="22" y="184">reads only</text><text x="506" y="184">files stay in the folder</text><text x="748" y="184">commit and push blocked</text></g>
+        </svg>
+      </div>
+      <div class="cfoot" data-slot="Arch.note"></div>
+    </div>
+  </div>
+
+  <!-- ── 7 · where it runs ── -->
+  <div class="lane">
+    <div class="lane-head"><span class="node-icon">🖥️</span><h2>Where it runs</h2><span class="lane-meta">one plugin, five places · state on 7 Dec 2026</span></div>
+    <div class="lane-body"><div class="overflow">
+      <table>
+        <thead><tr><th>Place</th><th>What runs there</th><th>Sign-in and record</th><th>State</th></tr></thead>
+        <tbody data-slot="Plugin.surfaces_rows"></tbody>
+      </table>
+    </div></div>
+  </div>
+
+  <!-- ── 8 · who approves what ── -->
+  <div class="lane">
+    <div class="lane-head"><span class="node-icon">✋</span><h2>Who approves what</h2><span class="lane-meta">Access sheet · the team's Head of Platform · connectors: the security lead</span></div>
+    <div class="lane-body"><div class="overflow">
+      <table>
+        <thead><tr><th>Operation</th><th>Permission</th><th>Approver</th><th>Where it lands</th><th>Enforced by</th></tr></thead>
+        <tbody data-slot="Access.rows"></tbody>
+      </table>
+    </div></div>
+  </div>
+
+  <!-- ── 9 · next versions and open questions ── -->
+  <div class="lane">
+    <div class="lane-head"><span class="node-icon">🧭</span><h2>Next versions</h2><span class="lane-meta">open: <span data-slot="Next.open_count"></span></span></div>
+    <div class="lane-body">
+      <div class="rail" data-slot="Next.rail"></div>
+      <div class="cfoot" data-slot="Next.open"></div>
+    </div>
+  </div>
+
+  <!-- ── 10 · evidence for reviewers ── -->
+  <details class="appendix">
+    <summary>Evidence for reviewers <span>· evals, runs, data, access and what each part can use</span></summary>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon">🧪</span><h2>Evals and runs</h2><span class="lane-meta" data-slot="Proof.count"></span></div>
+      <div class="lane-body"><div class="overflow">
+        <table>
+          <thead><tr><th>Case</th><th>Input</th><th>Known-good answer</th><th>Verdict</th></tr></thead>
+          <tbody data-slot="Proof.evals"></tbody>
+        </table>
+      </div>
+      <div class="cfoot"><span class="cf-i">🧾</span><span>Replay on 7 Dec 2026: full score on 13 of 15 cases with the plugin, 8 without; mean score 0.87, mean gain 0.33; model cost 2.92 USD in 157 s. It ran before the four connectors were removed: its log names five. The released 0.4.5 scored 14 of 15 (2.82 USD).</span></div>
+      </div>
+    </div>
+
+    <div class="lane evidence">
+      <div class="lane-head"><span class="node-icon">🧾</span><h2>Evidence behind the claims</h2><span class="lane-meta" data-slot="Proof.evidence_date"></span></div>
+      <div class="lane-body" data-slot="Proof.evidence"></div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon">🗂️</span><h2>What data it uses</h2><span class="lane-meta">Integrations sheet</span></div>
+      <div class="lane-body"><div class="overflow">
+        <table>
+          <thead><tr><th>Source</th><th>What it reads</th><th>Scope</th><th>Period</th><th>Standard</th><th>Results go to</th><th>Data stays in</th></tr></thead>
+          <tbody data-slot="Integrations.data"></tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon">🔐</span><h2>Who can access what</h2><span class="lane-meta">Access sheet</span></div>
+      <div class="lane-body"><div class="overflow">
+        <table>
+          <thead><tr><th>Connector</th><th>Used for</th><th>People sign in</th><th>Assistant signs in as</th><th>Ready now</th><th>Reads or changes</th></tr></thead>
+          <tbody data-slot="Integrations.signins"></tbody>
+        </table>
+      </div>
+      <div class="cfoot" data-slot="Access.revoke"></div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon">🧰</span><h2>What each part can use</h2><span class="lane-meta">from the plugin folder</span></div>
+      <div class="lane-body"><div class="overflow">
+        <table>
+          <thead><tr><th>Part</th><th>Does</th><th>Built-in tools</th><th>Connectors</th><th>Own tools</th><th>Can change</th><th>Approved by</th></tr></thead>
+          <tbody data-slot="Components.tools"></tbody>
+        </table>
+      </div>
+      <div class="cfoot"><span class="cf-i">🛠️</span><span>For the builder: the five earlier-name skills have no commit-and-push block of their own; the hosts each part reaches are not declared in <code>plugin.json</code>; the directory check asks for an icon and a privacy policy address; a <code>.DS_Store</code> file is on disk in the folder.</span></div>
+      </div>
+    </div>
+  </details>
+
+  <footer class="brand-foot"><span data-slot="Brand.legal"></span><span>made with 1xops</span></footer>
+  <!-- source of truth for builders: plugin.xlsx (one sheet per role) and the plugin folder; kept in sync by /1xops:overview -->
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, buttons = document.querySelectorAll('[data-theme-choice]');
+    function show(choice) {
+      if (choice) root.dataset.theme = choice; else delete root.dataset.theme;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice)); });
+      try { choice ? localStorage.setItem('plugin-overview-theme', choice) : localStorage.removeItem('plugin-overview-theme'); } catch (e) {}
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.themeChoice); }); });
+    show(root.dataset.theme || '');
+  })();
+</script>
+</body>
+</html>

@@ -199,7 +199,7 @@
     <div class="joint s-j2" aria-hidden="true"><span class="pulse"></span></div>
 
     <div class="s-a3 node">
-      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-share"/></svg></span><h2>Deliverable</h2><span class="node-meta">a summary and one report per area · in the reply</span></div>
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-share"/></svg></span><h2>Deliverable</h2><span class="node-meta" data-slot="Deliverable.meta">a summary and one report per area · in the reply</span></div>
       <div class="node-body" data-slot="Deliverables.items">
         <div class="field-k">operations team · Head of Platform</div>
         <div class="dl"><span class="dl-i"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><div class="dl-b"><div class="dl-h"><b>EKS Operations Review — [cluster] — Summary</b></div><div class="dl-s"><span class="who">read first</span> · executive summary, cluster snapshot, prioritised action plan, index of Critical and High findings</div><div class="dl-s"><span class="who">coverage</span> · applicable alarms, what was not assessed, and one line of checks graded against checks expected</div></div></div>
@@ -280,7 +280,7 @@
       <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><h2>Where each statement comes from</h2><span class="lane-meta">read 2026-12-07</span></div>
       <div class="lane-body"><div class="overflow"><table>
         <thead><tr><th>Statement</th><th>Source</th></tr></thead>
-        <tbody>
+        <tbody data-slot="Proof.sources">
           <tr><td>One cluster per run, named in the request; the steps; the summary and per-area reports; evidence rules; the completeness check; what a finding contains; cut-short runs declared</td><td class="mono">agents/aws-eks-operations-review.md · library/custom-agents/aws-eks-operations-review/SYSTEM_PROMPT.md (same text)</td></tr>
           <tr><td>Reading tools only; Write, Edit and NotebookEdit removed; kubectl reading verbs; changes written out for a person</td><td class="mono">agents/aws-eks-operations-review.md (tools, disallowedTools, the 1ops note)</td></tr>
           <tr><td>On, reads, one skill, no approving role recorded; needs AWS and kubectl</td><td class="mono">switch.json (helper and skill aws-eks-operations-review) · SKILLS.md</td></tr>

@@ -28,7 +28,7 @@ Thank you for helping. This page is the one contribution guide for the whole rep
 | `upstream/` | Pinned vendor repositories. A change belongs in the vendor's own repository; here only the pin moves |
 | `plugins/1ops/library/` | AWS's files, copied unchanged. Send a fix to [aws/tools-for-devops-agent](https://github.com/aws/tools-for-devops-agent); `plugins/1ops/UPSTREAM.md` explains how an update is taken |
 | `plugins/<link>` | A catalogue link. The maintainer adds or removes these |
-| `.claude-plugin/marketplace.json` | What ships. The maintainer changes it after review |
+| The marketplace list (`marketplace.json`) | What ships. The maintainer changes it after review |
 
 ## Keep it safe
 
@@ -44,3 +44,6 @@ under the same terms (Apache-2.0, section 5), and that you have the right to sub
 ## Conduct
 
 Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+---
+Copyright 2026 Nhat-Thanh Nguyen (nnthanh101@gmail.com), OceanSoft.io. Apache-2.0.

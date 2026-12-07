@@ -193,7 +193,7 @@
     <div class="joint s-j2" aria-hidden="true"><span class="pulse"></span></div>
 
     <div class="s-a3 node">
-      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-share"/></svg></span><h2>Deliverable</h2><span class="node-meta">one report · in the reply</span></div>
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-share"/></svg></span><h2>Deliverable</h2><span class="node-meta" data-slot="Deliverable.meta">one report · in the reply</span></div>
       <div class="node-body" data-slot="Deliverables.items">
         <div class="field-k">operations team · Head of Platform</div>
         <div class="dl"><span class="dl-i"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><div class="dl-b"><div class="dl-h"><b>Systems Manager review — [Regions], [period]</b></div><div class="dl-s"><span class="who">section 1</span> · Summary: account, Regions, period, and for each capability what was checked and how many findings</div><div class="dl-s"><span class="who">section 2</span> · Automation: problem executions; rate-control and alarm findings; runbook findings by severity; suggested AWS-owned runbooks</div><div class="dl-s"><span class="who">section 3</span> · Not checked: Regions, capabilities or calls that could not be read</div></div></div>
@@ -273,7 +273,7 @@
       <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><h2>Where each statement comes from</h2><span class="lane-meta">read 2026-12-07</span></div>
       <div class="lane-body"><div class="overflow"><table>
         <thead><tr><th>Statement</th><th>Source</th></tr></thead>
-        <tbody>
+        <tbody data-slot="Proof.sources">
           <tr><td>What it reviews, the 7-day default, the first read call, the four Automation checks and their thresholds, the 20-runbook limit, one retry, secrets never printed, the report's three sections, read-only</td><td class="mono">agents/aws-systems-manager.md · library/custom-agents/aws-systems-manager/SYSTEM_PROMPT.md (same text)</td></tr>
           <tr><td>Reading tools only; Write, Edit and NotebookEdit removed; changes written out for a person</td><td class="mono">agents/aws-systems-manager.md (tools, disallowedTools, the 1ops note)</td></tr>
           <tr><td>On, reads, one skill, no approving role recorded</td><td class="mono">switch.json (helper and skill aws-systems-manager) · SKILLS.md</td></tr>
