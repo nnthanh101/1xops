@@ -6,8 +6,8 @@
 | Repository | https://github.com/aws/tools-for-devops-agent |
 | Pinned commit | `03e7c244d683d8a0862a64dc8ba7a17cae218779` |
 | Copied on | 2026-12-07 |
-| Licence | Apache-2.0, LICENSE (the library's own) |
-| Left out | `evals/functional` (22) |
+| Licence | Apache-2.0: the repository's one [LICENSE](../../LICENSE); AWS's notice is kept word for word in the repository's one [NOTICE](../../NOTICE) |
+| Left out | `evals/functional` (22) · `LICENSE`, `NOTICE`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md` (4, kept once at the repository root) |
 
 Changes from the source are this team's own. To take an upstream update, compare the source at the commit above with
 the new pin, and apply only what the team approves. This folder never changes by itself.
@@ -19,7 +19,8 @@ Compared with the source at the pinned commit. Counts are in `SKILLS.md` and `CO
 | | What | Check |
 |---|---|---|
 | Kept unchanged | Every file under `library/`: the skills, the helper instructions (`custom-agents/`), the connector definitions, the servers and the templates, in the source's own layout | `diff -r` of `library/` against the source shows only the paths under "Left out" |
-| Kept unchanged | The source's `LICENSE` and `NOTICE`, and the partners' terms (`library/connectors/TERMS.md`) | the files are there |
+| Kept once | The licence and the notice: the repository's `LICENSE` holds the same Apache-2.0 text, and its `NOTICE` holds AWS's notice in full. The source's contribution guide and code of conduct are about AWS's own repository, so they are not copied: the repository's `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md` point to them | `ls ../../LICENSE ../../NOTICE ../../CONTRIBUTING.md ../../CODE_OF_CONDUCT.md` |
+| Kept unchanged | The partners' terms (`library/connectors/TERMS.md`) | the file is there |
 | Added | A plugin manifest: the library loads in a team's own workspace as one folder. In the source, each skill is added by hand and each helper is created in an eight-step form (`library/custom-agents/<name>/README.md`, "Creating the Agent") | `claude plugin validate --strict plugins/1ops` |
 | Added | The switch (`switch.json`, `scripts/switch.sh`): every part on or off, by name or by group, with the approving role and the date. The source has no on/off control | `sh scripts/switch.sh status` |
 | Added | `SKILLS.md` and `CONNECTORS.md`: what is on, what each part needs, what it can do, and the reason for every part that is off | written by the switch; `status` fails when one is edited by hand |
@@ -128,7 +129,6 @@ check accepts only folders, never links. The list is plain text, so a name in it
 - script: library/.github/scripts/validate_skill_evals.py
 - script: library/.github/scripts/validate_skills.py
 - script: library/.github/scripts/check_partner_skill_approval.py
-- runs a shell command when loaded: library/CONTRIBUTING.md
 - runs a shell command when loaded: library/skills/coralogix-ai-center/SKILL.md
 - runs a shell command when loaded: library/skills/network-log-analyzer/references/wireshark-analysis.md
 ```
@@ -138,5 +138,6 @@ check accepts only folders, never links. The list is plain text, so a name in it
 | Date | Lines | Result |
 |---|---|---|
 | 2026-12-07 | the three "runs a shell command when loaded" lines | Read each match. All three are an exclamation mark inside inline code in ordinary text (`CONTRIBUTING.md` lines 86 and 95, `coralogix-ai-center/SKILL.md` line 348, `wireshark-analysis.md` line 208). None runs a command. The check stays strict on purpose: it flags the two characters wherever they meet |
+| 2026-12-08 | `library/CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `LICENSE`, `NOTICE` | No longer copied: kept once at the repository root (see "Left out"). The two matches of 2026-12-07 in `CONTRIBUTING.md` no longer apply |
 
 Every other line above is still to review before 1ops is listed.

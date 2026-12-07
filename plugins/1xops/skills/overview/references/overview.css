@@ -431,3 +431,64 @@ details.appendix > .lane { margin-top:12px; }
 .chips.fit { margin:10px 0 8px; } .chips.fit .chip { white-space:normal; border-radius:12px; max-width:100%; }   /* where it fits: kind of job, who uses it, the pilot measure */
 .cfoot + .cfoot { border-top:0; padding-top:2px; margin-top:2px; }   /* proven, then not yet: two lines, one rule above */
 .decision .chips .chip { white-space:normal; border-radius:12px; max-width:100%; }   /* a pilot term wraps on a phone, never runs off the card */
+
+/* ── the board's first screen: the claim in large type, one figure tile per board seat, lettered decision cards.
+      Opt-in: scoped to .value.board, .figures.board and .dcards, so a page that does not use them is unchanged. ── */
+.value.board { margin-top:22px; gap:10px; }
+.value.board .value-lede { font-size:clamp(23px, 2.7vw, 36px); line-height:1.17; font-weight:700; letter-spacing:-.022em; max-width:30ch; border-left-width:4px; padding-left:16px; text-wrap:balance; }
+.value.board .value-lede.wide { max-width:46ch; }
+.value-sub.lead { font-size:16.5px; line-height:1.5; max-width:90ch; }
+.figures.board { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:8px; }   /* four seats: four across, or two by two; never three and one */
+.figures.board .figure { padding:14px 16px; display:grid; align-content:start; gap:4px; }
+.figure-seat { font:10.5px/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--brand-c); }
+.figures.board .figure-v { font-family:var(--sans); font-weight:700; font-size:clamp(28px, 2.6vw, 36px); letter-spacing:-.02em; }
+.figures.board .figure-k { margin-top:0; font-size:14px; color:var(--ink); font-weight:600; }
+.figures.board .figure-n { font-size:12.5px; line-height:1.45; color:var(--sub); }
+.dcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); grid-auto-flow:column; gap:12px; }
+.dcard { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:12px; align-content:start; background:var(--panel); border:1px solid var(--hairline); border-top:3px solid var(--brand-a); border-radius:12px; padding:12px 14px 14px; }
+.dcard-l { font:700 32px/1 var(--sans); color:var(--brand-c); }
+.dcard h3 { margin:3px 0 4px; font-size:15.5px; line-height:1.3; color:var(--ink); }
+.dcard .dk { margin-top:8px; font:10px/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--mut); }
+.dcard p { margin:2px 0 0; font-size:13px; line-height:1.45; color:var(--body); }
+.dcard p.yes::before { content:"✓  "; color:var(--live-bright); font-weight:700; }
+.dcard p.no::before { content:"✕  "; color:var(--risk); font-weight:700; }
+.lane.decision .dcards + .chips { margin-top:12px; }
+.reviews { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:10px; }
+.reviews a { display:grid; gap:3px; padding:11px 14px; background:var(--panel); border:1px solid var(--hairline); border-radius:12px; color:inherit; text-decoration:none; }
+.reviews a:hover, .reviews a:focus-visible { border-color:var(--brand-c); }
+.reviews b { color:var(--ink); font-size:14px; }
+.reviews span { font-size:12.5px; line-height:1.45; color:var(--sub); }
+@media screen and (max-width:1020px) { .figures.board { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media screen and (max-width:900px) { .dcards { grid-auto-flow:row; grid-template-columns:minmax(0,1fr); } }
+@media screen and (max-width:560px) {
+  .value.board .value-lede { font-size:23px; padding-left:12px; }
+  .value-sub.lead { font-size:15.5px; }
+  .chips .chip { white-space:normal; max-width:100%; border-radius:12px; }
+  /* phone: the four seats stay side by side, two by two, so the claim and its figures share the first screen */
+  .figures.board { gap:8px; }
+  .figures.board .figure { padding:10px 12px; } .figures.board .figure-v { font-size:26px; }
+  .figures.board .figure-k { font-size:13px; } .figures.board .figure-n { font-size:12px; }
+  /* phone: a lane's title keeps its line; the note beside it moves under it */
+  .lane-head { flex-wrap:wrap; row-gap:2px; } .lane-head h2 { flex:1 1 0; }
+  .lane-head .lane-meta { flex-basis:100%; margin-left:0; }
+  /* phone: the "why buy it" comparison reads as one card per row, each cell under its own label */
+  .lane.why table, .lane.why tbody, .lane.why tr, .lane.why td { display:block; inline-size:auto; }
+  .lane.why thead { display:none; }
+  .lane.why tr { padding:10px 0; border-top:1px solid var(--hairline-soft); } .lane.why tr:first-child { border-top:0; padding-top:2px; }
+  .lane.why td { padding:2px 0; border:0; }
+  .lane.why td:first-child { font-size:14.5px; }
+  .lane.why td:nth-child(2)::before, .lane.why td:nth-child(3)::before { display:block; margin-top:5px; font:10px/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--mut); }
+  .lane.why td:nth-child(2)::before { content:"Today"; } .lane.why td:nth-child(3)::before { content:"With the plugin"; }
+  .lane.why td:last-child { margin-top:5px; }
+  /* phone: any other wide table keeps readable columns and scrolls sideways inside its lane */
+  .lane:not(.why) .overflow > table { min-inline-size:620px; }
+}
+/* a long name in a parts list (a permission, a command) wraps inside its card at every width */
+.plist li > .sub { min-width:0; } .plist .sub, .plist code { overflow-wrap:anywhere; }
+.lane.why td:last-child { color:var(--ink); }
+@media (min-width:561px), print { .lane.why th:first-child, .lane.why td:first-child { width:16%; } }
+@media print {
+  .value.board { margin-top:8px; gap:6px; } .value.board .value-lede { font-size:28px; }
+  .figures.board .figure { padding:9px 12px; } .figures.board .figure-v { font-size:26px; }
+  .dcard { break-inside:avoid; padding:9px 12px 10px; }
+}

@@ -58,7 +58,16 @@ AWS wrote these files for its own hosted service. Here they run in your workspac
 | `SKILLS.md`, `CONNECTORS.md` | The tables the switch writes |
 | `agents/` | One file per helper: reading tools only, then AWS's instructions word for word |
 | `skills/setup/` | `/1ops:setup` |
-| `UPSTREAM.md`, `LICENSE` | Origin, pinned commit, licence, and the list to review before it ships |
+| `UPSTREAM.md` | Origin, pinned commit, what was left out, and the list to review before it ships |
+| `plugin-overview.html` | The plugin on one page: what it answers, the decision asked, what is proven and what is not. Open it in a browser |
+| `agent-overview-<review>.html` | One page per review that is on (seven): what it answers, how to ask, what it needs |
+| `plugin.xlsx`, `overview.css`, `agent.css` | The facts behind the pages, and their styles |
+
+## Licence and governance
+
+Kept once, at the repository root, for every plugin: [LICENSE](../../LICENSE) (Apache-2.0), [NOTICE](../../NOTICE) (AWS's notice in full),
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md). A link to one of these inside AWS's own
+files in `library/` refers to AWS's repository. If you copy this folder on its own, copy `LICENSE` and `NOTICE` with it.
 
 ## Take an update from AWS
 

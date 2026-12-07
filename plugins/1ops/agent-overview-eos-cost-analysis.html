@@ -1,0 +1,339 @@
+<!doctype html>
+<!-- No Brand sheet values: neutral defaults. Every slot is filled from the agent's own files, or says "not yet" or "open". -->
+<html lang="en" data-slot="Brand.colours">
+<head>
+<meta charset="utf-8">
+<!-- Agent board template from 1xops /1xops:overview. Copyright 2026 Nhat-Thanh Nguyen (nnthanh101@gmail.com), OceanSoft.io.
+     Apache-2.0; buyer shape generalised from the owner's 1xOps/managed-agents agent pages (see UPSTREAM.md). -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title data-slot="Brand.title">End of Standard Support cost analysis · 1ops</title>
+<!-- overview.css and agent.css are copied once next to this page; links stay relative, never inline a <style> block -->
+<link rel="stylesheet" href="overview.css">
+<link rel="stylesheet" href="agent.css">
+<script>
+  /* theme: system by default; the switch stores the reader's choice for this page only */
+  (function () { try { var t = localStorage.getItem('agent-overview-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+</head>
+<body class="agent-board">
+<!-- One page per agent: an agent that runs on its own, or one agent inside a plugin (then the file is
+     agent-overview-[agent].html, next to plugin-overview.html, and the plugin page's Agents card links to it).
+     A buyer page answers four questions: what problem goes away, what it is worth, why they can trust it, and how to
+     use it well: when to ask, what to give it, and which skills, commands and connectors it works with.
+     Above the closed evidence fold: no file, tool, model or scaffold names, no status words, no session IDs or build dates.
+     Planned items carry the clock glyph and "Planned:" for screen readers. Every block stays under 40 words. -->
+<!-- glyphs: the owner's monochrome set (landing-zone/adlc/plans, Apache-2.0, same owner) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/><path d="M10 12.3l1.4 1.4 2.8-2.9"/></symbol><symbol id="g-users" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="9.5" r="2.2"/><circle cx="19" cy="9.5" r="2.2"/><path d="M6.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M1.5 19c0-2.3 1.6-4.2 3.6-4.2M22.5 19c0-2.3-1.6-4.2-3.6-4.2"/></symbol><symbol id="g-doc" viewBox="0 0 24 24"><path d="M6 2.5h8.5l4 4V21.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6M9 9h3"/></symbol><symbol id="g-shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6l-8-3z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></symbol><symbol id="g-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4"/><path d="M14.5 10h4"/><path d="M14.5 13.5h3"/></symbol><symbol id="g-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8A6 6 0 0 0 6.6 9 4.8 4.8 0 0 0 7 18.5z"/></symbol><symbol id="g-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.3c-.6-.8-1.6-1.3-2.7-1.3-1.5 0-2.6.8-2.6 2s1 1.7 2.7 2.1c1.7.4 2.7 1 2.7 2.2s-1.1 2-2.7 2c-1.2 0-2.2-.5-2.9-1.4M12 6.4V8m0 8v1.6"/></symbol><symbol id="g-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16V5"/></symbol><symbol id="g-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></symbol><symbol id="g-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></symbol><symbol id="g-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol><symbol id="g-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 19h19l-2-4h-15z"/></symbol><symbol id="g-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol><symbol id="g-chain" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="8" height="7" rx="3.5"/><rect x="13.5" y="8.5" width="8" height="7" rx="3.5"/><path d="M8 12h8"/></symbol><symbol id="g-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></symbol><symbol id="g-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></symbol><symbol id="g-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="g-hex" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="m3.8 7.4 8.2 4.7 8.2-4.7M12 12.1v9.2"/></symbol><symbol id="g-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2"/></symbol><symbol id="g-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></symbol><symbol id="g-medal" viewBox="0 0 24 24"><path d="M8 2.5h3l1 4.5M16 2.5h-3l-1 4.5"/><circle cx="12" cy="14.5" r="7"/><circle cx="12" cy="14.5" r="3.5"/></symbol><symbol id="g-road" viewBox="0 0 24 24"><path d="M8 3 4 21"/><path d="m16 3 4 18"/><path d="M12 4v3"/><path d="M12 10.5v3"/><path d="M12 17v3"/></symbol><symbol id="g-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol><symbol id="g-undo" viewBox="0 0 24 24"><path d="M9 4 4.5 8.5 9 13"/><path d="M5 8.5h9a5.5 5.5 0 0 1 0 11h-2"/></symbol><symbol id="g-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol><symbol id="g-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol></svg>
+<div class="wrap">
+
+  <!-- ── approved header: identity, state, four stat cells (model, trigger, agent, spend cap) ── -->
+  <div class="topbar">
+    <div class="ident">
+      <div class="sigil brand-mark" data-slot="Brand.logo"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg></div>
+      <div>
+        <div class="title-row">
+          <h1 data-slot="Agent.name">End of Standard Support cost analysis</h1>
+          <span class="statepill live" data-slot="Agent.state" title="Same state as the plugin: its files passed strict validation on 2026-12-07. No review has run on a real account, so nothing is proven yet."><span class="led live"></span>VALIDATED</span>
+        </div>
+        <div class="byline"><a class="up" href="plugin-overview.html" data-slot="Plugin.name"><span class="brand-name" data-slot="Brand.name">1ops</span></a> · <span data-slot="Agent.owner">Head of Platform</span> · <span data-slot="Agent.domain">Cloud operations</span></div>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-choice="" aria-pressed="true">auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">dark</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-k">Model</div><div class="stat-v" data-slot="Agent.model" title="The review names no model of its own; it uses the one the team's workspace is set to.">the workspace's own</div></div>
+      <div class="stat"><div class="stat-k">Trigger</div><div class="stat-v" data-slot="Agent.trigger">when a person asks</div></div>
+      <div class="stat"><div class="stat-k">Agent</div><div class="stat-v" data-slot="Agent.id" title="On in the plugin's own record. No approving role is recorded: the default rule turned it on because it only reads.">on <span class="dim">· default rule</span></div></div>
+      <div class="stat"><div class="stat-k">Spend cap</div><div class="stat-v" data-slot="Agent.spend_cap" title="No file sets a spend cap for this review.">not set</div></div>
+    </div>
+  </div>
+
+  <!-- ── value: the reader's outcome, then what goes away, what it is worth, why trust it ── -->
+  <div class="value">
+    <p class="value-lede" data-slot="Job.value">One report of every AWS resource near or past End of Standard Support, with the Extended Support charge it carries now and the charge that starts within six months.</p>
+    <p class="value-sub" data-slot="Job.problem"><b>What goes away:</b> not knowing which resources carry an Extended Support charge, or soon will. Each review covers EKS, RDS and Aurora, ElastiCache and OpenSearch, and lists Lambda functions on deprecated runtimes as a security risk.</p>
+    <p class="value-proof" data-slot="Job.worth"><b>What it is worth:</b> nothing is measured yet. One read-only review on a real account, with each resource's charge compared line by line with the Extended Support lines of that account's AWS bill, will measure it. Free to use and change; running cost not yet measured.</p>
+    <p class="value-sub" data-slot="Job.trust"><b>Why trust it:</b> it reads and reports. Writing a file is blocked; upgrading or changing a resource is forbidden by AWS's own instructions. It never guesses a date or a price: what it cannot confirm is labelled and kept out of the totals.</p>
+    <p class="value-sub" data-slot="Job.use"><b>Use it well:</b> name the services and Regions, or name none for all five services and all Regions. Check each figure before acting, as AWS's instructions require; then plan upgrades from the top of the list.</p>
+  </div>
+
+  <!-- ── capabilities: grouped by the reader's own domains, each with the reader's question ── -->
+  <p class="lane-label">Capabilities</p>
+  <div class="cap-head">
+    <p class="cap-legend" data-slot="Caps.domains"><span class="cl-k">What it answers</span><button type="button" class="dom" data-domain="d1" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-coin"/></svg>What it costs</button><button type="button" class="dom" data-domain="d2" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-gear"/></svg>What to upgrade</button><button type="button" class="dom" data-domain="d3" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>Can we rely on it</button></p>
+    <div class="cap-tools" hidden><span class="ct-k">Group by</span><span class="seg" role="group" aria-label="Group by"><button type="button" data-group="domain" aria-pressed="true"><svg class="gl" aria-hidden="true"><use href="#g-chart"/></svg> Domain</button><button type="button" data-group="reader" aria-pressed="false"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg> Reader</button></span></div>
+  </div>
+  <div class="caps" data-slot="Caps.cards">
+    <div class="cap" data-domain="d1">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-coin"/></svg></span>The charge today</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>Finance lead</span></span>"What are we paying for Extended Support now, and on which services?"</p>
+      <p class="cap-get">The current monthly and annual charge, by service and by account, at the rate AWS publishes that day.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+    <div class="cap" data-domain="d1">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-chart"/></svg></span>The charge that is coming</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>Finance lead</span></span>"What starts costing us in the next six months if we upgrade nothing?"</p>
+      <p class="cap-get">The projected monthly charge, the date each one starts, and the difference from today's.</p>
+      <p class="cap-risk"><b>Without it:</b> AWS's guide notes the rate doubles for RDS and ElastiCache from month 24 past the end date, and that AWS may force an upgrade after Year 3.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+    <div class="cap" data-domain="d2">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-gear"/></svg></span>Which resources, how urgent</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg>Operations team</span></span>"Which clusters and databases do we upgrade first, and to what?"</p>
+      <p class="cap-get">Every affected resource with its version, status, urgency, upgrade target and AWS's upgrade guide.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+    <div class="cap" data-domain="d2">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg></span>Deprecated Lambda runtimes</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>Security lead</span></span>"Which functions run on a runtime AWS no longer patches?"</p>
+      <p class="cap-get">A separate list: function, runtime, last change, account. No charge applies to these.</p>
+      <p class="cap-risk"><b>Without it:</b> AWS's guide states these runtimes no longer receive security patches.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+    <div class="cap" data-domain="d3">
+      <h3 class="cap-h"><span class="cap-i"><svg class="gl" aria-hidden="true"><use href="#g-eye"/></svg></span>What was not counted</h3>
+      <p class="cap-q"><span class="who"><span class="rd"><svg class="gl" aria-hidden="true"><use href="#g-person"/></svg>Head of Platform</span></span>"Is the total complete, or did the review miss something?"</p>
+      <p class="cap-get">Resources with an unconfirmed date or no price are listed apart. Skipped accounts and supported resources are named.</p>
+      <div class="cap-foot"><span class="chip">on request</span></div>
+    </div>
+  </div>
+
+  <!-- ── one scenario: agent steps left of the spine (thinking partner), the reader's team right (decides) ── -->
+  <section class="road" aria-labelledby="road-h">
+    <div class="road-h"><h2 id="road-h" data-slot="Scenario.title">A cost exposure review <em>start to finish</em></h2><p data-slot="Scenario.line">As AWS's instructions describe it; no real case is recorded yet. You check every figure against AWS's own record; your team makes every upgrade.</p></div>
+    <div class="road-b">
+      <p class="start" data-slot="Scenario.standards"><span class="ring" aria-hidden="true"></span><span><strong>Built on:</strong> AWS's own version records and the AWS Pricing API, read with <a href="library/custom-agents/eos-cost-analysis/README.md">AWS's published instructions for this review</a>, unchanged.</span></p>
+      <div class="lanes" aria-hidden="true"><span class="ln agt"><span class="wi agt"><svg class="gl"><use href="#g-chip"/></svg></span>Agent · thinking partner</span><span class="ln fin"><span class="wi fin"><svg class="gl"><use href="#g-person"/></svg></span>Your team · decides</span></div>
+      <ol class="pp" data-slot="Scenario.stations">
+        <li class="stn" data-owner="team"><span class="dot fin" aria-hidden="true"></span><div class="card fin">
+          <div class="sh3"><h3><span class="sn fin">1</span>Ask for the review</h3><span class="rp fin"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg>Operations team</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>"What's my EOS cost exposure?"</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>Name no service or Region and it takes all five services and all Regions.</p>
+          <p class="tbs"><span class="tb">when you need it</span></p></div></li>
+        <li class="stn" data-owner="agent"><span class="dot agt" aria-hidden="true"></span><div class="card agt">
+          <div class="sh3"><h3><span class="sn agt">2</span>States the scope, finds the resources</h3><span class="rp agt"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg>Agent</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>It says what it will scan and roughly how many calls, then lists every resource, page by page.</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>An account it cannot read is skipped and named.</p>
+          <p class="tbs"><span class="tb">same request</span></p></div></li>
+        <li class="stn" data-owner="agent"><span class="dot agt" aria-hidden="true"></span><div class="card agt">
+          <div class="sh3"><h3><span class="sn agt">3</span>Confirms dates and prices</h3><span class="rp agt"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg>Agent</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>Each version's end date is checked on its own; each rate is read live from the AWS Pricing API.</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>Not confirmed: "UNVERIFIED" or "PRICING_UNAVAILABLE", never an estimate.</p>
+          <p class="tbs"><span class="tb">same request</span></p></div></li>
+        <li class="stn" data-owner="agent"><span class="dot agt" aria-hidden="true"></span><div class="card agt">
+          <div class="sh3"><h3><span class="sn agt">4</span>Calculates and reports</h3><span class="rp agt"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg>Agent</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>Each resource gets a status, an urgency, a charge now and a projected charge.</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>One report, "EOS Cost Impact Report" with its date, in the reply.</p>
+          <p class="tbs"><span class="tb">same request</span></p></div></li>
+        <li class="stn" data-owner="team"><span class="dot fin" aria-hidden="true"></span><div class="card fin">
+          <div class="sh3"><h3><span class="sn fin">5</span>Decides and acts</h3><span class="rp fin"><svg class="gl" aria-hidden="true"><use href="#g-users"/></svg>Head of Platform</span></div>
+          <p class="res"><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>People make every upgrade</p>
+          <p class="dlv"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg>Check the figures, then plan upgrades from the highest projected charge down.</p>
+          <p class="tbs"><span class="tb">their own change process</span></p></div></li>
+        <li class="pp-check" aria-labelledby="chk-h" data-slot="Scenario.check"><h3 id="chk-h"><svg class="gl" aria-hidden="true"><use href="#g-eye"/></svg>Check it yourself</h3>
+          <p>Take one resource from the report and compare it with AWS's own record, reading only:</p>
+          <ol><li>Open the resource in the AWS console (EKS, RDS, ElastiCache or OpenSearch) and read its version. Or run AWS's own command, for example <code>aws eks describe-cluster --name &lt;cluster&gt; --query cluster.version</code>.</li><li>Read the rate: <code>aws pricing get-products --region us-east-1 --service-code AmazonEKS</code>, filtered to the report's usage type.</li><li>Multiply billed units per hour by the rate by 730. The result should equal the report's monthly charge for that resource.</li></ol></li>
+      </ol>
+    </div>
+    <ul class="road-rail" aria-label="Controls that hold for every step" data-slot="Scenario.controls"><li><svg class="gl" aria-hidden="true"><use href="#g-shield"/></svg>Reads only; upgrades and changes nothing</li><li><svg class="gl" aria-hidden="true"><use href="#g-id"/></svg>Read-only role, never a person's own login</li><li><svg class="gl" aria-hidden="true"><use href="#g-cloud"/></svg>Runs in your team's workspace; the report comes back in the reply</li><li><svg class="gl" aria-hidden="true"><use href="#g-coin"/></svg>Spend cap: not set</li></ul>
+  </section>
+
+  <!-- ── system schema, visible: Trigger → Agent → Deliverable, then the agent's parts | Outcome ── -->
+  <p class="lane-label">System schema</p>
+  <div class="schema3">
+    <p class="col-title s-t1">Trigger</p>
+    <p class="col-title s-t2">Agent</p>
+    <p class="col-title s-t3">Deliverable &amp; outcome</p>
+
+    <div class="s-a1 node key">
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-bolt"/></svg></span><h2 data-slot="Agent.trigger_title">A person asks</h2></div>
+      <div class="node-body" data-slot="Agent.trigger_modes">
+        <div class="mode">
+          <div class="mode-h"><svg class="gl" aria-hidden="true"><use href="#g-laptop"/></svg> In the team's workspace <span class="chip good">on</span></div>
+          <dl class="kv"><dt>starts</dt><dd>an operations person asks for an End of Standard Support cost review, with or without services and Regions</dd><dt>reads</dt><dd>the five services and the AWS Pricing API, with the read-only role named by <code>AWS_OPERATIONS_PROFILE</code></dd></dl>
+        </div>
+        <div class="mode">
+          <div class="mode-h"><svg class="gl" aria-hidden="true"><use href="#g-clock"/></svg> On a schedule <span class="chip warn">not here</span></div>
+          <dl class="kv"><dt>schedule</dt><dd>AWS wrote this review for weekly or monthly runs in its own hosted service. 1ops has no schedules.</dd></dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="joint s-j1" aria-hidden="true"><span class="pulse"></span></div>
+
+    <div class="s-a2">
+      <div class="node key">
+        <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-chip"/></svg></span><h2>Agent · <span data-slot="Agent.name">eos-cost-analysis</span></h2><span class="node-meta" data-slot="Agent.version">on · default rule</span></div>
+        <div class="node-body">
+          <div class="field"><div class="field-k">What it does</div>
+            <p class="job" data-slot="Agent.description">Finds resources near or past End of Standard Support and calculates the Extended Support charge for each one, now and projected. It never upgrades or changes a resource; a change is written out for a person to run.</p></div>
+          <div class="field"><div class="field-k">How it works</div>
+            <div class="steps" data-slot="Agent.steps"><span class="chip">load AWS's method for this review</span><span class="chip">set the scope: services, Regions, accounts</span><span class="chip">list every resource, page by page</span><span class="chip">confirm each version's end date</span><span class="chip">read the live rate</span><span class="chip">classify and calculate each charge</span><span class="chip">write the report and the resource list</span></div></div>
+          <div class="field"><div class="field-k">Never</div>
+            <div class="chips" data-slot="Agent.never"><span class="chip never">write or edit a file · blocked</span><span class="chip never">modify, upgrade or delete a resource · by instruction</span><span class="chip never">guess an end date or a price · by instruction</span><span class="chip never">reuse one version's date for another · by instruction</span><span class="chip never">stop the whole review for one unreadable account</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-e env-band" data-slot="Agent.environment">
+      <div class="node-foot env-foot">
+        <div class="env-l"><svg class="gl" aria-hidden="true"><use href="#g-hex"/></svg>&nbsp;Runs in the team's own workspace, outside AWS's hosted service</div>
+        <div class="env-l"><span class="env-k">processed</span>the report and the resource list are returned in the reply; there is no artifacts page</div>
+        <div class="env-l"><span class="env-k">connects</span>the list and describe calls of EKS, RDS, Lambda, ElastiCache and OpenSearch, and the AWS Pricing API (its <code>us-east-1</code> endpoint), through the AWS command line and the tenant's read-only role</div>
+      </div>
+    </div>
+
+    <div class="joint s-j2" aria-hidden="true"><span class="pulse"></span></div>
+
+    <div class="s-a3 node">
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-share"/></svg></span><h2>Deliverable</h2><span class="node-meta">one report · in the reply</span></div>
+      <div class="node-body" data-slot="Deliverables.items">
+        <div class="field-k">operations team · Head of Platform · finance lead</div>
+        <div class="dl"><span class="dl-i"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><div class="dl-b"><div class="dl-h"><b>EOS Cost Impact Report — [date]</b></div><div class="dl-s"><span class="who">section 1</span> · Executive Summary: total monthly and annual Extended Support cost, affected resource count, top impacted accounts</div><div class="dl-s"><span class="who">section 2</span> · Cost Breakdown by Service: totals with resource counts</div><div class="dl-s"><span class="who">section 3</span> · Resource Detail Table: ARN, version, EOS status, monthly cost, urgency, recommended upgrade target</div><div class="dl-s"><span class="who">section 4</span> · Upgrade Recommendations: one path per version, with AWS documentation links</div><div class="dl-s"><span class="who">section 5</span> · Security Risk, if any: deprecated Lambda runtimes</div></div></div>
+        <div class="dl"><span class="dl-i"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg></span><div class="dl-b"><div class="dl-h"><b>Resource list, as CSV text</b></div><div class="dl-s">19 columns for each affected resource, highest projected monthly charge first. Returned in the reply: here the review cannot write a file.</div></div></div>
+      </div>
+    </div>
+
+    <div class="s-b2">
+      <div class="attach-grid" data-slot="Agent.parts">
+        <div class="attach"><h3><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg> Skills · 1<span class="where w-box">on · reads</span></h3>
+          <ul class="plist"><li><b>eos-cost-analysis</b><span class="sub">AWS's method for this review: which calls find the resources, how each end date is checked, which price applies, what counts as a billed unit, and what to report when something cannot be confirmed. Loads as <code>1ops:eos-cost-analysis</code>.</span></li></ul></div>
+        <div class="attach"><h3><svg class="gl" aria-hidden="true"><use href="#g-bolt"/></svg> Commands · questions<span class="where w-box">a person asks</span></h3>
+          <ul class="plist"><li><b>"Analyze EKS EOS only in us-east-1 and eu-west-1"</b><span class="sub">one service, two Regions (AWS's own sample request)</span></li><li><b>"Check RDS and Aurora Extended Support costs in ap-south-1"</b><span class="sub">one service, one Region (AWS's own sample request)</span></li><li><b>"What's my EOS cost exposure?"</b><span class="sub">all five services, all Regions</span></li><li><b>/1ops:setup</b><span class="sub">shows whether this review is on; turns it off or on only after a recorded yes <span class="chip change">change · approver: Head of Platform</span></span></li></ul></div>
+        <div class="attach"><h3><svg class="gl" aria-hidden="true"><use href="#g-chain"/></svg> Connectors · 0 servers<span class="where w-plat">AWS command line</span></h3>
+          <ul class="plist"><li><b>AWS services and the AWS Pricing API</b><span class="sub">read through the AWS command line with the ReadOnlyAccess role named by <code>AWS_OPERATIONS_PROFILE</code>; <code>1xops doctor</code> checks it before the first call</span></li><li><b>Needs</b><span class="sub"><code>pricing:GetProducts</code>, <code>pricing:GetAttributeValues</code> and <code>pricing:DescribeServices</code>, which AWS's guide lists as extra to its own policy; OpenSearch reads sit under the <code>es:</code> prefix. Not yet checked on a real account.</span></li><li><b>More than one account</b><span class="sub">AWS's guide covers every account linked to its hosted service. Here the review reads what the read-only sign-in reaches; an account it cannot read is skipped and named.</span></li><li><b>Messaging</b><span class="sub">none attached, so no summary message is sent; the report says "Notification skipped"</span></li><li><b>Partner connectors</b><span class="sub">none used by this review; every one is off</span></li></ul></div>
+        <div class="attach"><h3><svg class="gl" aria-hidden="true"><use href="#g-code"/></svg> Built-in tools<span class="where w-box">reading tools</span></h3>
+          <div class="toggles"><span class="tg">Read</span><span class="tg">Grep</span><span class="tg">Glob</span><span class="tg">Bash</span><span class="tg">Skill</span><span class="tg off">Write</span><span class="tg off">Edit</span><span class="tg off">NotebookEdit</span></div>
+          <ul class="plist"><li><b>Bash</b><span class="sub">runs the AWS command line. What a command can do is bounded by the read-only role, not by this list.</span></li><li><b>AWS documentation search</b><span class="sub">open: AWS's method checks each end date with a documentation search tool of its hosted service. This list has none, so a date it cannot confirm is reported "UNVERIFIED" and kept out of the totals.</span></li></ul></div>
+        <div class="attach ghost"><h3><svg class="gl" aria-hidden="true"><use href="#g-undo"/></svg> Memory store<span class="where w-none">not used</span></h3>
+          <ul class="plist"><li class="empty"><b>none</b><span class="sub">1ops has no memories and keeps no earlier report; each review starts fresh</span></li></ul></div>
+        <div class="attach ghost"><h3><svg class="gl" aria-hidden="true"><use href="#g-lock"/></svg> Vaults<span class="where w-none">not used</span></h3>
+          <ul class="plist"><li class="empty"><b>none</b><span class="sub">no key is stored; the read-only sign-in stays with the tenant</span></li></ul></div>
+      </div>
+    </div>
+
+    <div class="s-b3 node key">
+      <div class="node-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-medal"/></svg></span><h2>Outcome</h2><span class="node-meta">definition of done</span></div>
+      <div class="node-body" data-slot="Outcome.groups">
+        <div class="og">The report, as AWS's instructions define it</div>
+        <ol class="oc">
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>One report</b></span><span class="cd">titled "EOS Cost Impact Report" with its date, plus the resource list</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>Two charges</b></span><span class="cd">for each resource: now and projected, never one number</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>Dates</b></span><span class="cd">confirmed for the exact engine and version, or "UNVERIFIED"</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>Prices</b></span><span class="cd">read live from the AWS Pricing API, or "PRICING_UNAVAILABLE"</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><span class="cn"><b>Coverage</b></span><span class="cd">supported resources and skipped accounts are listed, not dropped</span></li>
+          <li><span class="ci"><svg class="gl" aria-hidden="true"><use href="#g-x"/></svg></span><span class="cn"><b>Never</b></span><span class="cd">modifies, upgrades or deletes a resource</span></li>
+        </ol>
+        <div class="cfoot" data-slot="Outcome.method"><span class="cf-i"><svg class="gl" aria-hidden="true"><use href="#g-medal"/></svg></span><span>Pass mark: not yet set. First measure: one read-only review on a real account, each charge compared line by line with the Extended Support lines of that account's AWS bill.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── evidence for reviewers: one closed fold ── -->
+  <details class="appendix">
+    <summary>Evidence for reviewers · how it is graded and the latest runs</summary>
+    <p class="report-link" data-slot="Proof.report">No status page or graded run is kept for this review in 1ops yet. State, read 2026-12-07: strict validation of the plugin passed (<code>tmp/1ops/validate.log</code>, "Validation passed"); it shows the files are well formed, not that the review works. Copy check: <code>drift: ok (0 compared)</code>, so it compared nothing. The plugin folder is not committed to git and is not in <code>marketplace.json</code>.</p>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-check"/></svg></span><h2>Evals</h2><span class="lane-meta" data-slot="Proof.count">0 cases for this review · 13 AWS's own cases for its skill, not run here</span></div>
+      <div class="lane-body">
+        <div class="lastgrade" data-slot="Proof.grade"><div class="lg-k">latest grade</div><div class="lg-v">not yet</div><div class="lg-s">No eval exists for this review in 1ops. AWS's skill folder holds 13 recorded test cases (<code>library/skills/eos-cost-analysis/evals/evals.json</code>); none was run here and no score is claimed for them.</div></div>
+        <div class="overflow"><table>
+          <thead><tr><th>Case</th><th>Brief</th><th>Known-good answer</th><th>Verified by</th><th>Last verdict</th></tr></thead>
+          <tbody data-slot="Proof.evals"><tr><td class="mono">not yet</td><td>one read-only End of Standard Support cost review on a real account</td><td>the Extended Support lines of that account's AWS bill, compared line by line</td><td>not yet</td><td><span class="tag">not yet</span></td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-list"/></svg></span><h2>Sessions · run log</h2><span class="lane-meta">newest run per case</span></div>
+      <div class="lane-body"><div class="overflow"><table>
+        <thead><tr><th>When</th><th>Case</th><th>Session</th><th>Agent version</th><th>Verdict</th><th>Note</th></tr></thead>
+        <tbody data-slot="Proof.runs"><tr><td>not yet</td><td class="mono">not yet</td><td class="mono">not yet</td><td>not yet</td><td><span class="tag">not yet</span></td><td class="sub">No run on a real account yet: the read-only AWS sign-in is signed out. Running cost not yet measured.</td></tr></tbody>
+      </table></div></div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-road"/></svg></span><h2>What comes next</h2><span class="lane-meta">the version rail</span></div>
+      <div class="lane-body">
+        <div class="rail" data-slot="Next.rail">
+          <div class="ver now"><div class="ver-tag">now</div><div class="ver-what">On, reading only, started by a person; AWS's instructions (1.0.0) and skill (1.0.0) unchanged</div><div class="ver-why">No real case yet. Not available outside AWS's hosted service: schedules, the artifacts page, updating an earlier report, the summary message, and its documentation search tool.</div><div class="ver-how">plugin 0.1.0, strict validation passed</div></div>
+          <div class="ver"><div class="ver-tag">next</div><div class="ver-what">The first real case: one read-only review on a real account</div><div class="ver-why">It gives the first measured result and running cost, and shows whether the read-only role reaches the AWS Pricing API and how many end dates the review can confirm</div><div class="ver-how">the Head of Platform approves the read-only sign-in; each charge is compared line by line with the Extended Support lines of the AWS bill</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="node-icon"><svg class="gl" aria-hidden="true"><use href="#g-doc"/></svg></span><h2>Where each statement comes from</h2><span class="lane-meta">read 2026-12-07</span></div>
+      <div class="lane-body"><div class="overflow"><table>
+        <thead><tr><th>Statement</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>What it finds and calculates, the seven steps, read-only, never guess a date or price, skip an unreadable account, the five report sections, the summary message</td><td class="mono">agents/eos-cost-analysis.md · library/custom-agents/eos-cost-analysis/SYSTEM_PROMPT.md (UPSTREAM.md: same text)</td></tr>
+          <tr><td>Reading tools only; Write, Edit and NotebookEdit removed; changes written out for a person; the report returned in the reply</td><td class="mono">agents/eos-cost-analysis.md (tools, disallowedTools, the 1ops note)</td></tr>
+          <tr><td>On, reads, one skill, no approving role recorded</td><td class="mono">switch.json (helper eos-cost-analysis; skill eos-cost-analysis) · SKILLS.md</td></tr>
+          <tr><td>The five services, default scope, paging, per-version date checks, live prices, the 730-hour formula, charge now and projected, the six-month window, urgency levels, the 19 columns, what is kept out of the totals, the Year 3 rule</td><td class="mono">library/skills/eos-cost-analysis/SKILL.md</td></tr>
+          <tr><td>Sample requests; schedules and linked accounts in AWS's own service; the extra Pricing API permissions; "Notification skipped" without a messaging tool</td><td class="mono">library/custom-agents/eos-cost-analysis/README.md</td></tr>
+          <tr><td>Read-only role, no connector servers, every partner connector off</td><td class="mono">CONNECTORS.md · .mcp.json</td></tr>
+          <tr><td>No schedules, memories, approval cards or artifacts page</td><td class="mono">README.md · UPSTREAM.md ("What 1ops changed")</td></tr>
+          <tr><td>Owner, domain, approver, price</td><td>the owner's answers for this page</td></tr>
+          <tr><td>The first measure for this review (comparison with the AWS bill)</td><td>open: proposed on this page; no file names a measure for this review</td></tr>
+          <tr><td>Confirming end dates outside AWS's hosted service</td><td>open: AWS's method uses a documentation search tool; the review's tool list here has none, and no file names a replacement</td></tr>
+          <tr><td>Covering every account of an organisation in one review</td><td>open: AWS's guide relies on accounts linked to its hosted service; no file states how the read-only sign-in here reaches more than one account</td></tr>
+        </tbody>
+      </table></div></div>
+    </div>
+  </details>
+  <footer class="brand-foot"><span data-slot="Brand.legal">Built from AWS's open-source Tools for AWS Ops Agent (Apache-2.0). Not an AWS product; not affiliated with or endorsed by AWS.</span><span>made with 1xops</span></footer>
+  <!-- source of truth for builders: the agent's own files and the plugin's on/off record; kept in sync by /1xops:overview -->
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, buttons = document.querySelectorAll('[data-theme-choice]');
+    function show(choice) {
+      if (choice) root.dataset.theme = choice; else delete root.dataset.theme;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice)); });
+      try { choice ? localStorage.setItem('agent-overview-theme', choice) : localStorage.removeItem('agent-overview-theme'); } catch (e) {}
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.themeChoice); }); });
+    show(root.dataset.theme || '');
+
+    /* capabilities: a domain chip outlines its cards and dims the rest (nothing hidden); group by domain or by reader */
+    var grid = document.querySelector('.caps'), bar = document.querySelector('.cap-tools');
+    if (!grid) return;
+    var cards = [].slice.call(grid.querySelectorAll('.cap')), doms = document.querySelectorAll('.dom[data-domain]');
+    doms.forEach(function (d) { d.addEventListener('click', function () {
+      var on = d.getAttribute('aria-pressed') !== 'true';
+      doms.forEach(function (x) { x.setAttribute('aria-pressed', String(on && x === d)); });
+      cards.forEach(function (c) { c.classList.toggle('dim', on && c.dataset.domain !== d.dataset.domain); });
+    }); });
+    if (!bar) return;
+    function render(group) {
+      grid.querySelectorAll('.cap-group').forEach(function (h) { h.remove(); });
+      if (group !== 'reader') { cards.forEach(function (c) { grid.appendChild(c); }); return; }
+      var keys = [], by = {};
+      cards.forEach(function (c) {
+        var rd = c.querySelector('.who .rd'), k = rd ? rd.textContent.trim() : '';
+        if (!by[k]) { by[k] = { rd: rd, cs: [] }; keys.push(k); }
+        by[k].cs.push(c);
+      });
+      keys.forEach(function (k) {
+        var h = document.createElement('p'); h.className = 'cap-group';
+        if (by[k].rd) h.appendChild(by[k].rd.cloneNode(true));
+        h.appendChild(document.createTextNode(' · ' + by[k].cs.length));
+        grid.appendChild(h); by[k].cs.forEach(function (c) { grid.appendChild(c); });
+      });
+    }
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-group]'); if (!b) return;
+      bar.querySelectorAll('button[data-group]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render(b.dataset.group);
+    });
+    bar.hidden = false;
+  })();
+</script>
+</body>
+</html>

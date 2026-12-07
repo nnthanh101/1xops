@@ -138,7 +138,8 @@ The read-only container check is described in [setup](docs/setup.md).
 
 ## Contributing
 
-Ideas and bugs: [open an issue](https://github.com/nnthanh101/1xops/issues). To contribute code, start with [setup](docs/setup.md).
+Ideas and bugs: [open an issue](https://github.com/nnthanh101/1xops/issues). To contribute code, read [CONTRIBUTING.md](CONTRIBUTING.md);
+everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 

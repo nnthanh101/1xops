@@ -54,7 +54,7 @@ body.agent-board .seg button + button { border-left:1px solid var(--hairline); }
 body.agent-board .seg button[aria-pressed="true"] { background:var(--ink); color:var(--panel); }
 body.agent-board .caps { display:grid; grid-template-columns:1fr; gap:12px; margin:0 0 6px; }
 @media (min-width:700px) { body.agent-board .caps { grid-template-columns:repeat(2, minmax(0,1fr)); } }
-@media (min-width:1021px) { body.agent-board .caps { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+@media (min-width:1021px), print { body.agent-board .caps { grid-template-columns:repeat(3, minmax(0,1fr)); } }
 body.agent-board .cap { display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:start; gap:8px 10px; min-width:0; padding:14px 14px 12px;
   background:var(--panel); border:1px solid var(--hairline); border-top:3px solid var(--hairline); border-radius:6px; transition:opacity .2s; }
 body.agent-board .cap > * { grid-column:1 / -1; }
@@ -132,6 +132,8 @@ body.agent-board .pp-check h3 { margin:0 0 6px; font-size:14.5px; color:var(--in
 body.agent-board .pp-check h3 .gl { width:16px; height:16px; color:var(--team); }
 body.agent-board .pp-check p { margin:0 0 6px; }
 body.agent-board .pp-check ol { margin:0; padding-left:18px; display:grid; gap:4px; }
+body.agent-board .pp-check li { min-width:0; }
+body.agent-board .pp-check code { white-space:normal; overflow-wrap:anywhere; }
 body.agent-board .road-rail { list-style:none; margin:0; padding:11px 18px; display:flex; flex-wrap:wrap; gap:8px 28px; border-top:1px solid var(--hairline); background:var(--inset); font-size:13px; color:var(--body); }
 body.agent-board .road-rail li { display:inline-flex; align-items:center; gap:7px; }
 body.agent-board .road-rail .gl { font-size:15px; color:var(--live-bright); }
@@ -143,9 +145,9 @@ body.agent-board details.oc-more { margin:6px 0 4px; }
 body.agent-board details.oc-more > summary { cursor:pointer; font-size:12.5px; color:var(--sub); padding:4px 0; }
 
 /* ── phone and tablet: one column, the spine moves to the left edge ── */
-@media (max-width:1020px) {
+@media screen and (max-width:1020px) {
   body.agent-board .lanes { display:none; }
-  body.agent-board .pp { grid-template-columns:1fr; row-gap:12px; }
+  body.agent-board .pp { grid-template-columns:minmax(0,1fr); row-gap:12px; }
   body.agent-board .pp::before { left:20px; }
   body.agent-board .pp > .stn, body.agent-board .pp > .stn[data-owner="agent"], body.agent-board .pp > .stn[data-owner="team"] { grid-column:1; grid-template-columns:42px minmax(0,1fr); }
   body.agent-board .pp > .stn[data-owner] > .card { grid-column:2; }
@@ -168,4 +170,8 @@ body.agent-board details.oc-more > summary { cursor:pointer; font-size:12.5px; c
   body.agent-board .cap-tools, body.agent-board .cap-legend button { box-shadow:none; }
   body.agent-board .cap.dim { opacity:1; }
   body.agent-board .road-h { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  /* sheet 1 is the buyer's: value and capabilities. The scenario opens sheet 2; the system and its parts follow it */
+  body.agent-board .road { break-before:page; margin-top:0; }
+  body.agent-board .cap-tools { display:none; }
+  body.agent-board .stn, body.agent-board .pp-check, body.agent-board .road-rail { break-inside:avoid; }
 }
