@@ -75,7 +75,7 @@ The builder ships no other connector. Add the ones your own job needs to the plu
 claude plugin install operations@knowledge-work-plugins
 ```
 
-1xops commands are namespaced `/1xops:*` and never replace a library plugin's commands. Each builder skill names the generic version it improves on (for example `cowork-plugin-management:cowork-plugin-customizer`).
+1xops commands are namespaced `/1xops:*` and never replace a library plugin's commands. Each builder skill names the generic version it improves on.
 
 Six builder skills are derived from library plugins and changed for 1xops. Each skill folder keeps an `UPSTREAM.md` with its origin, pinned commit and what changed. Every licence notice is in one place, the repository's [NOTICE](../../NOTICE), and installing from the marketplace brings the repository's `LICENSE` and `NOTICE` with it.
 

@@ -19,7 +19,7 @@ Merged on 2026-11-24 from two skills copied from the same repository and commit.
 ### make
 - Renamed by outcome; SKILL.md rewritten: starts from a workflow spec (/1xops:discover), reuses an approved catalogue plugin before building, adds the spec's examples as evaluation cases, delivers per place.
 - `references/component-schemas.md`: hooks example wrapped in a top-level "hooks" object; hook decisions updated to allow, deny, ask.
-- `references/example-plugins.md` kept as copied.
+- `references/example-plugins.md` kept as copied. In `component-schemas.md` and `make.md` the assistant and its desktop workspace are no longer called by their product names (2026-12-08); commands and file names are unchanged.
 
 ### copy and change
 - Renamed by outcome; SKILL.md rewritten: runs in a project folder, the desktop workspace, chat and headless runs instead of aborting outside the desktop workspace.

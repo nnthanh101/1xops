@@ -1,6 +1,6 @@
 # Hooks Recommendations
 
-Hooks automatically run commands in response to Claude Code events. They're ideal for enforcement and automation that should happen consistently.
+Hooks automatically run commands in response to the coding assistant's events. They're ideal for enforcement and automation that should happen consistently.
 
 **Note**: These are common patterns. Use web search to find hooks for tools/frameworks not listed here to recommend the best hooks for the user.
 
@@ -139,12 +139,12 @@ Hooks automatically run commands in response to Claude Code events. They're idea
 
 ## Notification Hooks
 
-Notification hooks run when Claude Code sends notifications. Use matchers to filter by notification type.
+Notification hooks run when the coding assistant sends notifications. Use matchers to filter by notification type.
 
 ### Permission Alerts
 | Matcher | Use Case |
 |---------|----------|
-| `permission_prompt` | Alert when Claude requests permissions |
+| `permission_prompt` | Alert when the assistant requests permissions |
 
 **Recommend**: Play sound, send desktop notification, or log permission requests
 **Value**: Never miss permission prompts when multitasking
@@ -152,10 +152,10 @@ Notification hooks run when Claude Code sends notifications. Use matchers to fil
 ### Idle Notifications
 | Matcher | Use Case |
 |---------|----------|
-| `idle_prompt` | Alert when Claude is waiting for input (60+ seconds idle) |
+| `idle_prompt` | Alert when the assistant is waiting for input (60+ seconds idle) |
 
-**Recommend**: Play sound or send notification when Claude needs attention
-**Value**: Know when Claude is ready for your input
+**Recommend**: Play sound or send notification when the assistant needs attention
+**Value**: Know when the assistant is ready for your input
 
 ### Example Configuration (macOS only)
 
@@ -179,7 +179,7 @@ Notification hooks run when Claude Code sends notifications. Use matchers to fil
         "hooks": [
           {
             "type": "command",
-            "command": "osascript -e 'display notification \"Claude is waiting\" with title \"Claude Code\"'"
+            "command": "osascript -e 'display notification \"The assistant is waiting\" with title \"Coding assistant\"'"
           }
         ]
       }
@@ -192,8 +192,8 @@ Notification hooks run when Claude Code sends notifications. Use matchers to fil
 
 | Matcher | Triggers When |
 |---------|---------------|
-| `permission_prompt` | Claude needs permission for a tool |
-| `idle_prompt` | Claude waiting for input (60+ seconds) |
+| `permission_prompt` | The assistant needs permission for a tool |
+| `idle_prompt` | The assistant is waiting for input (60+ seconds) |
 | `auth_success` | Authentication succeeds |
 | `elicitation_dialog` | MCP tool needs input |
 

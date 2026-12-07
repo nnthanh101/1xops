@@ -1,6 +1,6 @@
 # Skills Recommendations
 
-Skills are packaged expertise with workflows, reference materials, and best practices. Create them in `.claude/skills/<name>/SKILL.md`. Skills can be invoked by Claude automatically when relevant, or by users directly with `/skill-name`.
+Skills are packaged expertise with workflows, reference materials, and best practices. Create them in `.claude/skills/<name>/SKILL.md`. Skills can be invoked by the assistant automatically when relevant, or by users directly with `/skill-name`.
 
 Some pre-built skills are available through official plugins (install via `/plugin install`).
 
@@ -85,7 +85,7 @@ Create project-specific skills in `.claude/skills/<name>/SKILL.md`.
 name: skill-name
 description: What this skill does and when to use it
 disable-model-invocation: true  # Only user can invoke (for side effects)
-user-invocable: false           # Only Claude can invoke (for background knowledge)
+user-invocable: false           # Only the assistant can invoke (for background knowledge)
 allowed-tools: Read, Grep, Glob # Restrict tool access
 context: fork                   # Run in isolated subagent
 agent: Explore                  # Which agent type when forked
@@ -94,7 +94,7 @@ agent: Explore                  # Which agent type when forked
 
 ### Invocation Control
 
-| Setting | User | Claude | Use for |
+| Setting | User | Assistant | Use for |
 |---------|------|--------|---------|
 | (default) | ✓ | ✓ | General-purpose skills |
 | `disable-model-invocation: true` | ✓ | ✗ | Side effects (deploy, send) |
@@ -324,9 +324,9 @@ Generate release notes:
 
 ---
 
-### Project Conventions (Claude-only)
+### Project Conventions (assistant-only)
 
-Background knowledge Claude applies automatically:
+Background knowledge the assistant applies automatically:
 
 **SKILL.md:**
 ```yaml
@@ -405,4 +405,4 @@ Use `!`command`` to inject live data before the skill runs:
 - Status: !`git status --short`
 ```
 
-The command output replaces the placeholder before Claude sees the skill content.
+The command output replaces the placeholder before the assistant sees the skill content.

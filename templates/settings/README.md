@@ -39,7 +39,7 @@ Each group follows a rule the owner already runs. The credential and publishing 
 - Jira and Confluence: Atlassian groups its tools by permission and the tool names differ between versions, so every call asks. Limit the sign-in to read-only scopes to stop writes.
 - A rule matches command text, not the program. Without the sandbox, a `curl` deny is not a boundary.
 - Browser and computer tool names come from the owner's settings files and from the tools in use today. A renamed tool asks by default.
-- The org keys come from the official documentation and have not been run on a live Claude Code here. The plugin servers are named `plugin:1xops:<server>`, the registration name the docs give, and that name is not confirmed against the allowlist.
+- The org keys come from the official documentation and have not been run on a live installation here. The plugin servers are named `plugin:1xops:<server>`, the registration name the docs give, and that name is not confirmed against the allowlist.
 - Where the org file lives: macOS `/Library/Application Support/ClaudeCode/`, Linux `/etc/claude-code/`, Windows `C:\Program Files\ClaudeCode\`.
 
 Sources: [settings](https://code.claude.com/docs/en/settings), [managed settings](https://code.claude.com/docs/en/managed-settings), [permissions](https://code.claude.com/docs/en/permissions), [managed MCP](https://code.claude.com/docs/en/managed-mcp), [Atlassian supported tools](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/supported-tools/).

@@ -17,7 +17,7 @@ Merged on 2026-11-24 from two parts copied from the same repository and commit.
 
 ### audit
 - Renamed by outcome; SKILL.md rewritten: works on pasted project instructions in chat; personal file named `CLAUDE.local.md` (upstream used `.claude.local.md`); unverified keyboard tip removed.
-- `references/` kept as copied.
+- `references/` kept as copied, except that the assistant is no longer called by its product name (2026-12-08); file names are as copied.
 
 ### capture
 - Command turned into a skill so it also runs in chat and headless runs; personal file named `CLAUDE.local.md`; secrets and personal names excluded from additions.
